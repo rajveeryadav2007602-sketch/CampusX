@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CampusX | Events</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Inter", sans-serif;
+            background: #f5f7fb;
+            color: #0f172a;
+            min-height: 100vh;
+        }
+
+        /* NAVBAR */
+
+        .navbar {
+            height: 72px;
+            background: white;
+            border-bottom: 1px solid #e5e7eb;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            padding: 0 6%;
+
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 12px;
+
+            background: linear-gradient(135deg, #2563eb, #7c3aed);
+
+            color: white;
+        }
+
+        .accent {
+            color: #2563eb;
+        }
+
+        .back-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+
+            color: #64748b;
+            text-decoration: none;
+
+            font-size: 12px;
+            font-weight: 600;
+
+            transition: .25s ease;
+        }
+
+        .back-btn:hover {
+            color: #2563eb;
+        }
+
+        /* MAIN */
+
+        .container {
+            width: min(1100px, 92%);
+            margin: 40px auto 60px;
+        }
+
+        /* HEADER */
+
+        .page-header {
+            margin-bottom: 30px;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+
+            padding: 7px 12px;
+
+            border-radius: 50px;
+
+            background: #eff6ff;
+            color: #2563eb;
+
+            font-size: 10px;
+            font-weight: 700;
+
+            margin-bottom: 12px;
+        }
+
+        .page-header h1 {
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 36px;
+            margin-bottom: 8px;
+        }
+
+        .page-header h1 span {
+            color: #2563eb;
+        }
+
+        .page-header p {
+            color: #64748b;
+            font-size: 13px;
+        }
+
+        /* EVENT GRID */
+
+        .event-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .event-card {
+            background: white;
+
+            border: 1px solid #e5e7eb;
+            border-radius: 20px;
+
+            padding: 24px;
+
+            transition: .3s ease;
+
+            box-shadow: 0 8px 25px rgba(15, 23, 42, .04);
+        }
+
+        .event-card:hover {
+            transform: translateY(-5px);
+
+            box-shadow:
+                0 18px 40px rgba(15, 23, 42, .09);
+
+            border-color: #bfdbfe;
+        }
+
+        .event-top {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+
+            margin-bottom: 18px;
+        }
+
+        .event-icon {
+            width: 50px;
+            height: 50px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 14px;
+
+            background: #eff6ff;
+            color: #2563eb;
+
+            font-size: 19px;
+        }
+
+        .date {
+            text-align: right;
+        }
+
+        .date strong {
+            display: block;
+
+            font-family: "Space Grotesk", sans-serif;
+
+            font-size: 22px;
+        }
+
+        .date small {
+            color: #64748b;
+            font-size: 10px;
+        }
+
+        .event-card h2 {
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 18px;
+
+            margin-bottom: 7px;
+        }
+
+        .event-card p {
+            color: #64748b;
+            font-size: 11px;
+            line-height: 1.6;
+
+            margin-bottom: 18px;
+        }
+
+        .event-info {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .info {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+
+            padding: 7px 9px;
+
+            background: #f8fafc;
+
+            border: 1px solid #e5e7eb;
+
+            border-radius: 8px;
+
+            color: #475569;
+
+            font-size: 9px;
+            font-weight: 600;
+        }
+
+        .info i {
+            color: #2563eb;
+        }
+
+        .tag {
+            display: inline-block;
+
+            padding: 5px 8px;
+
+            border-radius: 6px;
+
+            background: #ecfdf5;
+            color: #059669;
+
+            font-size: 8px;
+            font-weight: 700;
+
+            margin-bottom: 10px;
+        }
+
+        /* FOOTER */
+
+        .footer {
+            text-align: center;
+
+            color: #94a3b8;
+
+            font-size: 10px;
+
+            margin-top: 35px;
+        }
+
+        /* MOBILE */
+
+        @media (max-width: 700px) {
+
+            .navbar {
+                padding: 0 4%;
+            }
+
+            .event-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .page-header h1 {
+                font-size: 30px;
+            }
+        }
+
+        @media (max-width: 450px) {
+
+            .container {
+                width: 94%;
+                margin-top: 28px;
+            }
+
+            .logo {
+                font-size: 20px;
+            }
+
+            .logo-icon {
+                width: 36px;
+                height: 36px;
+            }
+
+            .back-btn {
+                font-size: 10px;
+            }
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <header class="navbar">
+
+        <div class="logo">
+
+            <div class="logo-icon">
+                <i class="fa-solid fa-graduation-cap"></i>
+            </div>
+
+            Campus<span class="accent">X</span>
+
+        </div>
+
+        <a href="/dashboard" class="back-btn">
+
+            <i class="fa-solid fa-arrow-left"></i>
+
+            Back to Dashboard
+
+        </a>
+
+    </header>
+
+
+    <!-- MAIN -->
+
+    <main class="container">
+
+        <section class="page-header">
+
+            <div class="badge">
+
+                <i class="fa-solid fa-calendar-days"></i>
+
+                CAMPUS EVENTS
+
+            </div>
+
+            <h1>
+                Upcoming <span>Events</span>
+            </h1>
+
+            <p>
+                Stay updated with seminars, workshops and campus activities.
+            </p>
+
+        </section>
+
+
+        <section class="event-grid">
+
+
+            <!-- EVENT 1 -->
+
+            <div class="event-card">
+
+                <div class="event-top">
+
+                    <div class="event-icon">
+                        <i class="fa-solid fa-robot"></i>
+                    </div>
+
+                    <div class="date">
+                        <strong>25</strong>
+                        <small>AUG 2026</small>
+                    </div>
+
+                </div>
+
+                <span class="tag">
+                    SEMINAR
+                </span>
+
+                <h2>
+                    AI & Future Technology
+                </h2>
+
+                <p>
+                    Explore the latest developments in Artificial Intelligence,
+                    Machine Learning and future technologies.
+                </p>
+
+                <div class="event-info">
+
+                    <span class="info">
+                        <i class="fa-solid fa-location-dot"></i>
+                        Seminar Hall
+                    </span>
+
+                    <span class="info">
+                        <i class="fa-solid fa-clock"></i>
+                        10:00 AM
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <!-- EVENT 2 -->
+
+            <div class="event-card">
+
+                <div class="event-top">
+
+                    <div class="event-icon">
+                        <i class="fa-solid fa-lightbulb"></i>
+                    </div>
+
+                    <div class="date">
+                        <strong>02</strong>
+                        <small>SEP 2026</small>
+                    </div>
+
+                </div>
+
+                <span class="tag">
+                    CHALLENGE
+                </span>
+
+                <h2>
+                    Campus Innovation Challenge
+                </h2>
+
+                <p>
+                    Present your innovative ideas and build solutions
+                    for real-world campus problems.
+                </p>
+
+                <div class="event-info">
+
+                    <span class="info">
+                        <i class="fa-solid fa-location-dot"></i>
+                        Innovation Lab
+                    </span>
+
+                    <span class="info">
+                        <i class="fa-solid fa-clock"></i>
+                        11:00 AM
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <!-- EVENT 3 -->
+
+            <div class="event-card">
+
+                <div class="event-top">
+
+                    <div class="event-icon">
+                        <i class="fa-solid fa-laptop-code"></i>
+                    </div>
+
+                    <div class="date">
+                        <strong>10</strong>
+                        <small>SEP 2026</small>
+                    </div>
+
+                </div>
+
+                <span class="tag">
+                    WORKSHOP
+                </span>
+
+                <h2>
+                    Modern Technology Workshop
+                </h2>
+
+                <p>
+                    Practical workshop covering programming,
+                    development tools and modern technology.
+                </p>
+
+                <div class="event-info">
+
+                    <span class="info">
+                        <i class="fa-solid fa-location-dot"></i>
+                        Computer Lab
+                    </span>
+
+                    <span class="info">
+                        <i class="fa-solid fa-clock"></i>
+                        12:00 PM
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <!-- EVENT 4 -->
+
+            <div class="event-card">
+
+                <div class="event-top">
+
+                    <div class="event-icon">
+                        <i class="fa-solid fa-trophy"></i>
+                    </div>
+
+                    <div class="date">
+                        <strong>18</strong>
+                        <small>SEP 2026</small>
+                    </div>
+
+                </div>
+
+                <span class="tag">
+                    COMPETITION
+                </span>
+
+                <h2>
+                    Campus Coding Challenge
+                </h2>
+
+                <p>
+                    Test your programming skills and solve challenging
+                    problems in a competitive environment.
+                </p>
+
+                <div class="event-info">
+
+                    <span class="info">
+                        <i class="fa-solid fa-location-dot"></i>
+                        Programming Lab
+                    </span>
+
+                    <span class="info">
+                        <i class="fa-solid fa-clock"></i>
+                        10:30 AM
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <!-- EVENT 5 -->
+
+            <div class="event-card">
+
+                <div class="event-top">
+
+                    <div class="event-icon">
+                        <i class="fa-solid fa-users"></i>
+                    </div>
+
+                    <div class="date">
+                        <strong>24</strong>
+                        <small>SEP 2026</small>
+                    </div>
+
+                </div>
+
+                <span class="tag">
+                    MEETUP
+                </span>
+
+                <h2>
+                    Student Developer Meetup
+                </h2>
+
+                <p>
+                    Connect with fellow students, share projects
+                    and discuss technology ideas.
+                </p>
+
+                <div class="event-info">
+
+                    <span class="info">
+                        <i class="fa-solid fa-location-dot"></i>
+                        Conference Room
+                    </span>
+
+                    <span class="info">
+                        <i class="fa-solid fa-clock"></i>
+                        02:00 PM
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <!-- EVENT 6 -->
+
+            <div class="event-card">
+
+                <div class="event-top">
+
+                    <div class="event-icon">
+                        <i class="fa-solid fa-rocket"></i>
+                    </div>
+
+                    <div class="date">
+                        <strong>30</strong>
+                        <small>SEP 2026</small>
+                    </div>
+
+                </div>
+
+                <span class="tag">
+                    TECH FEST
+                </span>
+
+                <h2>
+                    Campus Tech Fest 2026
+                </h2>
+
+                <p>
+                    A complete technology celebration featuring
+                    competitions, workshops and student projects.
+                </p>
+
+                <div class="event-info">
+
+                    <span class="info">
+                        <i class="fa-solid fa-location-dot"></i>
+                        Main Campus
+                    </span>
+
+                    <span class="info">
+                        <i class="fa-solid fa-clock"></i>
+                        09:00 AM
+                    </span>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <div class="footer">
+
+            CampusX • Smart Student Hub • 2026
+
+        </div>
+
+    </main>
+
+</body>
+
+</html>

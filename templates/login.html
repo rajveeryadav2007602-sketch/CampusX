@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CampusX | Login</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/login.css') }}">
+</head>
+
+<body>
+
+<main class="login-page">
+
+    <div class="login-glow glow-one"></div>
+    <div class="login-glow glow-two"></div>
+
+    <div class="login-card">
+
+        <div class="login-brand">
+            <div class="login-brand-icon">
+                <i class="fa-solid fa-graduation-cap"></i>
+            </div>
+
+            <div>
+                Campus<span class="accent">X</span>
+            </div>
+        </div>
+
+        <div class="login-heading">
+
+            <div class="welcome-badge">
+                <span></span>
+                STUDENT PORTAL
+            </div>
+
+            <h1>
+                Welcome <span>Back</span>
+            </h1>
+
+            <p>
+                Login to continue to your CampusX account
+            </p>
+
+        </div>
+
+        <!-- LOGIN FORM -->
+        <form action="/login" method="POST">
+
+            <!-- EMAIL -->
+            <div class="login-input-group">
+
+                <label for="email">
+                    Email Address
+                </label>
+
+                <div class="login-input">
+
+                    <i class="fa-regular fa-envelope"></i>
+
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="Enter your email"
+                        required
+                    >
+
+                </div>
+
+            </div>
+
+            <!-- PASSWORD -->
+            <div class="login-input-group">
+
+                <div class="password-label">
+
+                    <label for="password">
+                        Password
+                    </label>
+
+                    <a href="#">
+                        Forgot Password?
+                    </a>
+
+                </div>
+
+                <div class="login-input">
+
+                    <i class="fa-solid fa-lock"></i>
+
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Enter your password"
+                        required
+                    >
+
+                    <i class="fa-regular fa-eye password-eye"
+                       id="togglePassword"></i>
+
+                </div>
+
+            </div>
+
+            <!-- REMEMBER -->
+            <label class="remember">
+
+                <input
+                    type="checkbox"
+                    name="remember"
+                >
+
+                Remember me
+
+            </label>
+
+            <!-- LOGIN -->
+            <button
+                type="submit"
+                class="premium-login-btn">
+
+                Login to CampusX
+
+                <i class="fa-solid fa-arrow-right"></i>
+
+            </button>
+
+        </form>
+
+        <div class="login-divider">
+            OR
+        </div>
+
+        <!-- DEMO LOGIN -->
+        <button
+            type="button"
+            class="demo-login"
+            onclick="demoLogin()">
+
+            <i class="fa-solid fa-bolt"></i>
+
+            Try Demo Login
+
+        </button>
+
+        <a href="/" class="back-campus">
+
+            <i class="fa-solid fa-arrow-left"></i>
+
+            Back to CampusX
+
+        </a>
+
+        <div class="login-bottom">
+
+            <span>Don't have an account?</span>
+
+            <a href="/register">
+                Create Account
+            </a>
+
+        </div>
+
+    </div>
+
+    <div class="login-security">
+
+        <i class="fa-solid fa-shield-halved"></i>
+
+        Secure CampusX Student Portal
+
+    </div>
+
+</main>
+
+
+<script>
+
+    // Password show / hide
+    const togglePassword =
+        document.getElementById("togglePassword");
+
+    const password =
+        document.getElementById("password");
+
+    togglePassword.addEventListener("click", function () {
+
+        if (password.type === "password") {
+
+            password.type = "text";
+
+            togglePassword.classList.remove("fa-eye");
+            togglePassword.classList.add("fa-eye-slash");
+
+        } else {
+
+            password.type = "password";
+
+            togglePassword.classList.remove("fa-eye-slash");
+            togglePassword.classList.add("fa-eye");
+
+        }
+
+    });
+
+
+    // Demo Login
+    function demoLogin() {
+
+        document.getElementById("email").value =
+            "demo@campusx.com";
+
+        document.getElementById("password").value =
+            "demo123";
+
+    }
+
+</script>
+
+</body>
+</html>

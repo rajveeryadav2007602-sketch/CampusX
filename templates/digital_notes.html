@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CampusX | Digital Electronics Notes</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Inter", sans-serif;
+            background: #f5f7fb;
+            color: #0f172a;
+            min-height: 100vh;
+        }
+
+        .navbar {
+            height: 72px;
+            background: white;
+            border-bottom: 1px solid #e5e7eb;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            padding: 0 6%;
+
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 12px;
+
+            background: linear-gradient(135deg, #0891b2, #2563eb);
+            color: white;
+        }
+
+        .accent {
+            color: #2563eb;
+        }
+
+        .back-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+
+            color: #64748b;
+            text-decoration: none;
+
+            font-size: 12px;
+            font-weight: 600;
+
+            transition: .25s ease;
+        }
+
+        .back-btn:hover {
+            color: #0891b2;
+        }
+
+        .container {
+            width: min(1100px, 92%);
+            margin: 40px auto 60px;
+        }
+
+        .hero {
+            background:
+                radial-gradient(
+                    circle at 90% 20%,
+                    rgba(255,255,255,.18),
+                    transparent 30%
+                ),
+                linear-gradient(135deg, #0891b2, #2563eb);
+
+            color: white;
+
+            border-radius: 24px;
+
+            padding: 35px;
+
+            margin-bottom: 25px;
+
+            box-shadow: 0 20px 45px rgba(8, 145, 178, .20);
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+
+            padding: 7px 12px;
+
+            border-radius: 50px;
+
+            background: rgba(255,255,255,.15);
+
+            font-size: 10px;
+            font-weight: 700;
+
+            margin-bottom: 13px;
+        }
+
+        .hero h1 {
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 34px;
+            margin-bottom: 8px;
+        }
+
+        .hero p {
+            opacity: .88;
+            font-size: 13px;
+        }
+
+        .search-box {
+            position: relative;
+            margin-bottom: 25px;
+        }
+
+        .search-box i {
+            position: absolute;
+
+            left: 18px;
+            top: 50%;
+
+            transform: translateY(-50%);
+
+            color: #94a3b8;
+        }
+
+        .search-box input {
+            width: 100%;
+
+            padding: 15px 18px 15px 48px;
+
+            border: 1px solid #e2e8f0;
+            border-radius: 14px;
+
+            outline: none;
+
+            background: white;
+
+            font-family: "Inter", sans-serif;
+            font-size: 13px;
+
+            transition: .25s ease;
+        }
+
+        .search-box input:focus {
+            border-color: #67e8f9;
+
+            box-shadow: 0 0 0 4px #ecfeff;
+        }
+
+        .topics {
+            display: grid;
+
+            grid-template-columns: repeat(2, 1fr);
+
+            gap: 18px;
+        }
+
+        .topic-card {
+            background: white;
+
+            border: 1px solid #e5e7eb;
+
+            border-radius: 18px;
+
+            padding: 23px;
+
+            transition: .3s ease;
+        }
+
+        .topic-card:hover {
+            transform: translateY(-4px);
+
+            box-shadow:
+                0 18px 40px rgba(15,23,42,.08);
+
+            border-color: #a5f3fc;
+        }
+
+        .topic-icon {
+            width: 48px;
+            height: 48px;
+
+            border-radius: 13px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            margin-bottom: 15px;
+
+            background: #ecfeff;
+            color: #0891b2;
+
+            font-size: 18px;
+        }
+
+        .topic-card h2 {
+            font-family: "Space Grotesk", sans-serif;
+
+            font-size: 18px;
+
+            margin-bottom: 7px;
+        }
+
+        .topic-card p {
+            color: #64748b;
+
+            font-size: 11px;
+
+            line-height: 1.6;
+
+            margin-bottom: 15px;
+        }
+
+        .topic-list {
+            display: flex;
+
+            flex-wrap: wrap;
+
+            gap: 8px;
+        }
+
+        .topic-tag {
+            padding: 7px 10px;
+
+            background: #f8fafc;
+
+            border: 1px solid #e2e8f0;
+
+            border-radius: 8px;
+
+            color: #334155;
+
+            font-size: 10px;
+
+            font-weight: 600;
+        }
+
+        .footer {
+            text-align: center;
+
+            color: #94a3b8;
+
+            font-size: 10px;
+
+            margin-top: 40px;
+        }
+
+        @media (max-width: 700px) {
+
+            .topics {
+                grid-template-columns: 1fr;
+            }
+
+            .hero h1 {
+                font-size: 28px;
+            }
+
+            .navbar {
+                padding: 0 4%;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+<header class="navbar">
+
+    <div class="logo">
+
+        <div class="logo-icon">
+            <i class="fa-solid fa-bolt"></i>
+        </div>
+
+        Campus<span class="accent">X</span>
+
+    </div>
+
+    <a href="/study" class="back-btn">
+
+        <i class="fa-solid fa-arrow-left"></i>
+
+        Back to Study Hub
+
+    </a>
+
+</header>
+
+
+<main class="container">
+
+    <section class="hero">
+
+        <span class="hero-badge">
+
+            <i class="fa-solid fa-bolt"></i>
+
+            DIGITAL ELECTRONICS
+
+        </span>
+
+        <h1>Digital Electronics Notes</h1>
+
+        <p>
+            Learn digital logic, Boolean algebra, K-map,
+            gates and combinational circuits in simple language.
+        </p>
+
+    </section>
+
+
+    <div class="search-box">
+
+        <i class="fa-solid fa-magnifying-glass"></i>
+
+        <input
+            type="text"
+            id="topicSearch"
+            placeholder="Search digital electronics topic..."
+            onkeyup="searchTopics()">
+
+    </div>
+
+
+    <section class="topics">
+
+
+        <div class="topic-card">
+
+            <div class="topic-icon">
+                <i class="fa-solid fa-circle-nodes"></i>
+            </div>
+
+            <h2>Logic Gates</h2>
+
+            <p>
+                Basic digital logic gates and their truth tables.
+            </p>
+
+            <div class="topic-list">
+
+                <span class="topic-tag">AND Gate</span>
+
+                <span class="topic-tag">OR Gate</span>
+
+                <span class="topic-tag">NOT Gate</span>
+
+                <span class="topic-tag">NAND Gate</span>
+
+                <span class="topic-tag">NOR Gate</span>
+
+                <span class="topic-tag">XOR Gate</span>
+
+                <span class="topic-tag">XNOR Gate</span>
+
+            </div>
+
+        </div>
+
+
+        <div class="topic-card">
+
+            <div class="topic-icon">
+                <i class="fa-solid fa-table"></i>
+            </div>
+
+            <h2>Boolean Algebra</h2>
+
+            <p>
+                Important Boolean laws and simplification techniques.
+            </p>
+
+            <div class="topic-list">
+
+                <span class="topic-tag">Boolean Laws</span>
+
+                <span class="topic-tag">De Morgan's Theorem</span>
+
+                <span class="topic-tag">Duality Principle</span>
+
+                <span class="topic-tag">Logic Expressions</span>
+
+            </div>
+
+        </div>
+
+
+        <div class="topic-card">
+
+            <div class="topic-icon">
+                <i class="fa-solid fa-diagram-project"></i>
+            </div>
+
+            <h2>Karnaugh Map</h2>
+
+            <p>
+                K-map methods for simplifying Boolean expressions.
+            </p>
+
+            <div class="topic-list">
+
+                <span class="topic-tag">2 Variable K-map</span>
+
+                <span class="topic-tag">3 Variable K-map</span>
+
+                <span class="topic-tag">4 Variable K-map</span>
+
+                <span class="topic-tag">SOP</span>
+
+                <span class="topic-tag">POS</span>
+
+            </div>
+
+        </div>
+
+
+        <div class="topic-card">
+
+            <div class="topic-icon">
+                <i class="fa-solid fa-code-branch"></i>
+            </div>
+
+            <h2>Combinational Circuits</h2>
+
+            <p>
+                Digital circuits whose output depends on present inputs.
+            </p>
+
+            <div class="topic-list">
+
+                <span class="topic-tag">Half Adder</span>
+
+                <span class="topic-tag">Full Adder</span>
+
+                <span class="topic-tag">Half Subtractor</span>
+
+                <span class="topic-tag">Full Subtractor</span>
+
+                <span class="topic-tag">MUX</span>
+
+                <span class="topic-tag">DEMUX</span>
+
+            </div>
+
+        </div>
+
+
+        <div class="topic-card">
+
+            <div class="topic-icon">
+                <i class="fa-solid fa-memory"></i>
+            </div>
+
+            <h2>Sequential Circuits</h2>
+
+            <p>
+                Circuits that use memory and depend on previous states.
+            </p>
+
+            <div class="topic-list">
+
+                <span class="topic-tag">Flip-Flops</span>
+
+                <span class="topic-tag">Registers</span>
+
+                <span class="topic-tag">Counters</span>
+
+                <span class="topic-tag">Clock</span>
+
+            </div>
+
+        </div>
+
+
+        <div class="topic-card">
+
+            <div class="topic-icon">
+                <i class="fa-solid fa-star"></i>
+            </div>
+
+            <h2>Important Exam Topics</h2>
+
+            <p>
+                High-priority topics for semester examination preparation.
+            </p>
+
+            <div class="topic-list">
+
+                <span class="topic-tag">Truth Tables</span>
+
+                <span class="topic-tag">K-map Problems</span>
+
+                <span class="topic-tag">Adders</span>
+
+                <span class="topic-tag">MUX & DEMUX</span>
+
+                <span class="topic-tag">Flip-Flops</span>
+
+            </div>
+
+        </div>
+
+
+    </section>
+
+
+    <div class="footer">
+
+        CampusX • Digital Electronics • 2026
+
+    </div>
+
+</main>
+
+
+<script>
+
+function searchTopics() {
+
+    let input =
+        document
+        .getElementById("topicSearch")
+        .value
+        .toLowerCase();
+
+    let cards =
+        document.querySelectorAll(".topic-card");
+
+    cards.forEach(function(card) {
+
+        let text =
+            card.innerText.toLowerCase();
+
+        if (text.includes(input)) {
+
+            card.style.display = "";
+
+        } else {
+
+            card.style.display = "none";
+
+        }
+
+    });
+
+}
+
+</script>
+
+</body>
+</html>

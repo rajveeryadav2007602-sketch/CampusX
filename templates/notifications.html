@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CampusX | Notifications</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Inter", sans-serif;
+            background: #f5f7fb;
+            color: #0f172a;
+            min-height: 100vh;
+        }
+
+        /* =========================
+           NAVBAR
+        ========================= */
+
+        .navbar {
+            height: 72px;
+            background: white;
+            border-bottom: 1px solid #e5e7eb;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            padding: 0 6%;
+
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 12px;
+
+            background: linear-gradient(
+                135deg,
+                #2563eb,
+                #7c3aed
+            );
+
+            color: white;
+        }
+
+        .accent {
+            color: #2563eb;
+        }
+
+        .back-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+
+            color: #64748b;
+            text-decoration: none;
+
+            font-size: 12px;
+            font-weight: 600;
+
+            transition: .25s ease;
+        }
+
+        .back-btn:hover {
+            color: #2563eb;
+        }
+
+        /* =========================
+           MAIN
+        ========================= */
+
+        .container {
+            width: min(1050px, 92%);
+            margin: 40px auto 60px;
+        }
+
+        /* =========================
+           HEADER
+        ========================= */
+
+        .page-header {
+            margin-bottom: 28px;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+
+            padding: 7px 12px;
+
+            border-radius: 50px;
+
+            background: #eff6ff;
+            color: #2563eb;
+
+            font-size: 10px;
+            font-weight: 700;
+
+            margin-bottom: 12px;
+        }
+
+        .page-header h1 {
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 36px;
+
+            margin-bottom: 8px;
+        }
+
+        .page-header h1 span {
+            color: #2563eb;
+        }
+
+        .page-header p {
+            color: #64748b;
+            font-size: 13px;
+        }
+
+        /* =========================
+           NOTIFICATION BOX
+        ========================= */
+
+        .notification-box {
+            background: white;
+
+            border: 1px solid #e5e7eb;
+            border-radius: 20px;
+
+            padding: 10px 24px;
+
+            box-shadow:
+                0 8px 25px rgba(
+                    15,
+                    23,
+                    42,
+                    .04
+                );
+        }
+
+        /* =========================
+           NOTIFICATION
+        ========================= */
+
+        .notification {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+
+            padding: 19px 0;
+
+            border-bottom: 1px solid #eef2f7;
+
+            transition: .25s ease;
+        }
+
+        .notification:last-child {
+            border-bottom: none;
+        }
+
+        .notification:hover {
+            transform: translateX(3px);
+        }
+
+        .notification-icon {
+            width: 45px;
+            height: 45px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 13px;
+
+            flex-shrink: 0;
+        }
+
+        .blue {
+            background: #eff6ff;
+            color: #2563eb;
+        }
+
+        .purple {
+            background: #f5f3ff;
+            color: #7c3aed;
+        }
+
+        .green {
+            background: #ecfdf5;
+            color: #059669;
+        }
+
+        .orange {
+            background: #fff7ed;
+            color: #ea580c;
+        }
+
+        .red {
+            background: #fef2f2;
+            color: #dc2626;
+        }
+
+        .cyan {
+            background: #ecfeff;
+            color: #0891b2;
+        }
+
+        .notification-content {
+            flex: 1;
+        }
+
+        .notification-content strong {
+            display: block;
+
+            font-size: 13px;
+
+            margin-bottom: 5px;
+        }
+
+        .notification-content p {
+            color: #64748b;
+
+            font-size: 11px;
+
+            line-height: 1.6;
+        }
+
+        .notification-content small {
+            display: block;
+
+            color: #94a3b8;
+
+            font-size: 9px;
+
+            margin-top: 7px;
+        }
+
+        .new {
+            padding: 5px 8px;
+
+            border-radius: 6px;
+
+            background: #eff6ff;
+            color: #2563eb;
+
+            font-size: 8px;
+            font-weight: 700;
+
+            flex-shrink: 0;
+        }
+
+        /* =========================
+           FOOTER
+        ========================= */
+
+        .footer {
+            text-align: center;
+
+            color: #94a3b8;
+
+            font-size: 10px;
+
+            margin-top: 35px;
+        }
+
+        /* =========================
+           MOBILE
+        ========================= */
+
+        @media (max-width: 700px) {
+
+            .navbar {
+                padding: 0 4%;
+            }
+
+            .page-header h1 {
+                font-size: 30px;
+            }
+
+            .notification-box {
+                padding: 8px 18px;
+            }
+
+        }
+
+        @media (max-width: 450px) {
+
+            .container {
+                width: 94%;
+                margin-top: 28px;
+            }
+
+            .logo {
+                font-size: 20px;
+            }
+
+            .logo-icon {
+                width: 36px;
+                height: 36px;
+            }
+
+            .back-btn {
+                font-size: 10px;
+            }
+
+            .notification {
+                gap: 11px;
+            }
+
+            .notification-icon {
+                width: 40px;
+                height: 40px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- =========================
+         NAVBAR
+    ========================= -->
+
+    <header class="navbar">
+
+        <div class="logo">
+
+            <div class="logo-icon">
+                <i class="fa-solid fa-graduation-cap"></i>
+            </div>
+
+            Campus<span class="accent">X</span>
+
+        </div>
+
+        <a href="/dashboard" class="back-btn">
+
+            <i class="fa-solid fa-arrow-left"></i>
+
+            Back to Dashboard
+
+        </a>
+
+    </header>
+
+
+    <!-- =========================
+         MAIN
+    ========================= -->
+
+    <main class="container">
+
+        <section class="page-header">
+
+            <div class="badge">
+
+                <i class="fa-solid fa-bell"></i>
+
+                CAMPUS UPDATES
+
+            </div>
+
+            <h1>
+                Your <span>Notifications</span>
+            </h1>
+
+            <p>
+                Important announcements and latest CampusX updates.
+            </p>
+
+        </section>
+
+
+        <!-- =========================
+             NOTIFICATIONS
+        ========================= -->
+
+        <section class="notification-box">
+
+
+            <!-- NOTIFICATION 1 -->
+
+            <div class="notification">
+
+                <div class="notification-icon blue">
+
+                    <i class="fa-solid fa-file-lines"></i>
+
+                </div>
+
+                <div class="notification-content">
+
+                    <strong>
+                        Mid-Semester Examination Schedule
+                    </strong>
+
+                    <p>
+                        The examination schedule has been published.
+                        Check your subjects and prepare accordingly.
+                    </p>
+
+                    <small>
+                        <i class="fa-regular fa-clock"></i>
+                        18 August 2026
+                    </small>
+
+                </div>
+
+                <span class="new">
+                    NEW
+                </span>
+
+            </div>
+
+
+            <!-- NOTIFICATION 2 -->
+
+            <div class="notification">
+
+                <div class="notification-icon purple">
+
+                    <i class="fa-solid fa-book"></i>
+
+                </div>
+
+                <div class="notification-content">
+
+                    <strong>
+                        Assignment Submission Reminder
+                    </strong>
+
+                    <p>
+                        You have pending assignments.
+                        Make sure to submit them before the deadline.
+                    </p>
+
+                    <small>
+                        <i class="fa-regular fa-clock"></i>
+                        17 August 2026
+                    </small>
+
+                </div>
+
+                <span class="new">
+                    NEW
+                </span>
+
+            </div>
+
+
+            <!-- NOTIFICATION 3 -->
+
+            <div class="notification">
+
+                <div class="notification-icon green">
+
+                    <i class="fa-solid fa-calendar-days"></i>
+
+                </div>
+
+                <div class="notification-content">
+
+                    <strong>
+                        Tech Fest 2026 Registration Open
+                    </strong>
+
+                    <p>
+                        Student registrations are now open.
+                        Participate in competitions and technical events.
+                    </p>
+
+                    <small>
+                        <i class="fa-regular fa-clock"></i>
+                        15 August 2026
+                    </small>
+
+                </div>
+
+            </div>
+
+
+            <!-- NOTIFICATION 4 -->
+
+            <div class="notification">
+
+                <div class="notification-icon orange">
+
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+
+                </div>
+
+                <div class="notification-content">
+
+                    <strong>
+                        COA Assignment Due Soon
+                    </strong>
+
+                    <p>
+                        Your Computer Organization & Architecture
+                        assignment is due tomorrow.
+                    </p>
+
+                    <small>
+                        <i class="fa-regular fa-clock"></i>
+                        20 August 2026
+                    </small>
+
+                </div>
+
+                <span class="new">
+                    IMPORTANT
+                </span>
+
+            </div>
+
+
+            <!-- NOTIFICATION 5 -->
+
+            <div class="notification">
+
+                <div class="notification-icon red">
+
+                    <i class="fa-solid fa-bullhorn"></i>
+
+                </div>
+
+                <div class="notification-content">
+
+                    <strong>
+                        Campus Notice
+                    </strong>
+
+                    <p>
+                        Students are requested to check the latest
+                        academic announcements regularly.
+                    </p>
+
+                    <small>
+                        <i class="fa-regular fa-clock"></i>
+                        19 August 2026
+                    </small>
+
+                </div>
+
+            </div>
+
+
+            <!-- NOTIFICATION 6 -->
+
+            <div class="notification">
+
+                <div class="notification-icon cyan">
+
+                    <i class="fa-solid fa-laptop-code"></i>
+
+                </div>
+
+                <div class="notification-content">
+
+                    <strong>
+                        New Study Resources Added
+                    </strong>
+
+                    <p>
+                        New Python and Digital Electronics study
+                        resources are now available in the Study Hub.
+                    </p>
+
+                    <small>
+                        <i class="fa-regular fa-clock"></i>
+                        20 August 2026
+                    </small>
+
+                </div>
+
+            </div>
+
+
+        </section>
+
+
+        <div class="footer">
+
+            CampusX • Smart Student Hub • 2026
+
+        </div>
+
+    </main>
+
+</body>
+
+</html>

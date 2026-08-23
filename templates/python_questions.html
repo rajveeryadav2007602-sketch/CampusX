@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CampusX | Python Important Questions</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Inter", sans-serif;
+            background: #f5f7fb;
+            color: #0f172a;
+        }
+
+        .navbar {
+            height: 72px;
+            background: white;
+            border-bottom: 1px solid #e5e7eb;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            padding: 0 6%;
+
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+
+            border-radius: 12px;
+
+            background: linear-gradient(135deg, #ec4899, #7c3aed);
+
+            color: white;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .accent {
+            color: #2563eb;
+        }
+
+        .back {
+            text-decoration: none;
+            color: #64748b;
+
+            font-size: 12px;
+            font-weight: 600;
+
+            transition: .25s ease;
+        }
+
+        .back:hover {
+            color: #2563eb;
+        }
+
+        .container {
+            width: min(1050px, 92%);
+            margin: 40px auto 60px;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #ec4899, #7c3aed);
+
+            color: white;
+
+            border-radius: 24px;
+
+            padding: 35px;
+
+            margin-bottom: 25px;
+
+            box-shadow:
+                0 20px 45px rgba(124, 58, 237, .20);
+        }
+
+        .hero small {
+            opacity: .85;
+            font-size: 11px;
+        }
+
+        .hero h1 {
+            font-family: "Space Grotesk", sans-serif;
+
+            font-size: 34px;
+
+            margin: 8px 0;
+        }
+
+        .hero p {
+            font-size: 13px;
+            opacity: .9;
+        }
+
+        .question-list {
+            display: grid;
+            gap: 14px;
+        }
+
+        .question {
+            background: white;
+
+            border: 1px solid #e5e7eb;
+
+            border-radius: 16px;
+
+            padding: 19px 21px;
+
+            display: flex;
+            align-items: center;
+
+            gap: 15px;
+
+            transition: .25s ease;
+        }
+
+        .question:hover {
+            transform: translateY(-2px);
+
+            border-color: #f9a8d4;
+
+            box-shadow:
+                0 12px 30px rgba(15, 23, 42, .07);
+        }
+
+        .number {
+            min-width: 38px;
+            height: 38px;
+
+            border-radius: 11px;
+
+            background: #fdf2f8;
+
+            color: #db2777;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            font-family: "Space Grotesk", sans-serif;
+
+            font-weight: 700;
+            font-size: 13px;
+        }
+
+        .question-content {
+            flex: 1;
+        }
+
+        .question-content strong {
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .question-content span {
+            display: block;
+
+            color: #94a3b8;
+
+            font-size: 10px;
+
+            margin-top: 4px;
+        }
+
+        .tag {
+            padding: 6px 9px;
+
+            border-radius: 8px;
+
+            background: #eff6ff;
+
+            color: #2563eb;
+
+            font-size: 9px;
+
+            font-weight: 700;
+        }
+
+        .footer {
+            text-align: center;
+
+            color: #94a3b8;
+
+            font-size: 10px;
+
+            margin-top: 35px;
+        }
+
+        @media (max-width: 650px) {
+
+            .navbar {
+                padding: 0 4%;
+            }
+
+            .logo {
+                font-size: 20px;
+            }
+
+            .question {
+                align-items: flex-start;
+            }
+
+            .tag {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 28px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<header class="navbar">
+
+    <div class="logo">
+
+        <div class="logo-icon">
+            <i class="fa-brands fa-python"></i>
+        </div>
+
+        Campus<span class="accent">X</span>
+
+    </div>
+
+    <a href="/study" class="back">
+
+        <i class="fa-solid fa-arrow-left"></i>
+
+        Back to Study Hub
+
+    </a>
+
+</header>
+
+
+<main class="container">
+
+
+    <section class="hero">
+
+        <small>
+            <i class="fa-solid fa-star"></i>
+            EXAM PREPARATION
+        </small>
+
+        <h1>
+            Python Important Questions 🐍
+        </h1>
+
+        <p>
+            Important questions for practice,
+            viva and semester examination preparation.
+        </p>
+
+    </section>
+
+
+    <section class="question-list">
+
+
+        <div class="question">
+
+            <div class="number">01</div>
+
+            <div class="question-content">
+
+                <strong>
+                    What is Python? Explain its features and applications.
+                </strong>
+
+                <span>
+                    Basic Python Concept
+                </span>
+
+            </div>
+
+            <div class="tag">
+                IMPORTANT
+            </div>
+
+        </div>
+
+
+        <div class="question">
+
+            <div class="number">02</div>
+
+            <div class="question-content">
+
+                <strong>
+                    Explain variables and different data types in Python.
+                </strong>
+
+                <span>
+                    Variables & Data Types
+                </span>
+
+            </div>
+
+            <div class="tag">
+                IMPORTANT
+            </div>
+
+        </div>
+
+
+        <div class="question">
+
+            <div class="number">03</div>
+
+            <div class="question-content">
+
+                <strong>
+                    Explain different types of operators in Python with examples.
+                </strong>
+
+                <span>
+                    Operators
+                </span>
+
+            </div>
+
+            <div class="tag">
+                IMPORTANT
+            </div>
+
+        </div>
+
+
+        <div class="question">
+
+            <div class="number">04</div>
+
+            <div class="question-content">
+
+                <strong>
+                    Explain if, if-else and elif statements in Python.
+                </strong>
+
+                <span>
+                    Conditional Statements
+                </span>
+
+            </div>
+
+            <div class="tag">
+                IMPORTANT
+            </div>
+
+        </div>
+
+
+        <div class="question">
+
+            <div class="number">05</div>
+
+            <div class="question-content">
+
+                <strong>
+                    What are loops? Explain for loop and while loop.
+                </strong>
+
+                <span>
+                    Loops
+                </span>
+
+            </div>
+
+            <div class="tag">
+                IMPORTANT
+            </div>
+
+        </div>
+
+
+        <div class="question">
+
+            <div class="number">06</div>
+
+            <div class="question-content">
+
+                <strong>
+                    What is a function? Explain function definition,
+                    parameters and return statement.
+                </strong>
+
+                <span>
+                    Functions
+                </span>
+
+            </div>
+
+            <div class="tag">
+                IMPORTANT
+            </div>
+
+        </div>
+
+
+        <div class="question">
+
+            <div class="number">07</div>
+
+            <div class="question-content">
+
+                <strong>
+                    Explain lists in Python with suitable examples.
+                </strong>
+
+                <span>
+                    Lists
+                </span>
+
+            </div>
+
+            <div class="tag">
+                IMPORTANT
+            </div>
+
+        </div>
+
+
+        <div class="question">
+
+            <div class="number">08</div>
+
+            <div class="question-content">
+
+                <strong>
+                    Explain tuples and their difference from lists.
+                </strong>
+
+                <span>
+                    Tuples
+                </span>
+
+            </div>
+
+            <div class="tag">
+                IMPORTANT
+            </div>
+
+        </div>
+
+
+        <div class="question">
+
+            <div class="number">09</div>
+
+            <div class="question-content">
+
+                <strong>
+                    What is a dictionary in Python? Explain key-value pairs.
+                </strong>
+
+                <span>
+                    Dictionary
+                </span>
+
+            </div>
+
+            <div class="tag">
+                IMPORTANT
+            </div>
+
+        </div>
+
+
+        <div class="question">
+
+            <div class="number">10</div>
+
+            <div class="question-content">
+
+                <strong>
+                    Explain the difference between list, tuple, set and dictionary.
+                </strong>
+
+                <span>
+                    Data Structures
+                </span>
+
+            </div>
+
+            <div class="tag">
+                IMPORTANT
+            </div>
+
+        </div>
+
+
+    </section>
+
+
+    <div class="footer">
+
+        CampusX • Python Exam Preparation • 2026
+
+    </div>
+
+
+</main>
+
+</body>
+
+</html>

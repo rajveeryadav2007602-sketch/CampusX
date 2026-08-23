@@ -1,0 +1,1456 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>CampusX | Basic Computer Organization</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+
+<link rel="preconnect"
+      href="https://fonts.gstatic.com"
+      crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet">
+
+<link rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+
+<style>
+
+/* =========================
+   RESET
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+/* =========================
+   BODY
+========================= */
+
+body {
+
+    font-family: "Inter", sans-serif;
+
+    background: #f5f7fb;
+
+    color: #0f172a;
+
+    min-height: 100vh;
+}
+
+
+/* =========================
+   NAVBAR
+========================= */
+
+.navbar {
+
+    height: 72px;
+
+    background: white;
+
+    border-bottom: 1px solid #e5e7eb;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    padding: 0 6%;
+}
+
+
+.logo {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    font-family: "Space Grotesk", sans-serif;
+
+    font-size: 24px;
+
+    font-weight: 700;
+}
+
+
+.logo-icon {
+
+    width: 40px;
+
+    height: 40px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border-radius: 12px;
+
+    background: linear-gradient(
+        135deg,
+        #2563eb,
+        #06b6d4
+    );
+
+    color: white;
+}
+
+
+.accent {
+
+    color: #2563eb;
+}
+
+
+.back-btn {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    color: #64748b;
+
+    text-decoration: none;
+
+    font-size: 12px;
+
+    font-weight: 600;
+
+    transition: .25s ease;
+}
+
+
+.back-btn:hover {
+
+    color: #2563eb;
+}
+
+
+/* =========================
+   CONTAINER
+========================= */
+
+.container {
+
+    width: min(1100px, 92%);
+
+    margin: 40px auto 60px;
+}
+
+
+/* =========================
+   HEADER
+========================= */
+
+.page-header {
+
+    text-align: center;
+
+    margin-bottom: 35px;
+}
+
+
+.badge {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 7px;
+
+    padding: 7px 13px;
+
+    border-radius: 50px;
+
+    background: #eff6ff;
+
+    color: #2563eb;
+
+    font-size: 10px;
+
+    font-weight: 700;
+
+    margin-bottom: 12px;
+}
+
+
+.page-header h1 {
+
+    font-family: "Space Grotesk", sans-serif;
+
+    font-size: 38px;
+
+    margin-bottom: 8px;
+}
+
+
+.page-header h1 span {
+
+    background: linear-gradient(
+        90deg,
+        #2563eb,
+        #06b6d4
+    );
+
+    -webkit-background-clip: text;
+
+    background-clip: text;
+
+    color: transparent;
+}
+
+
+.page-header p {
+
+    color: #64748b;
+
+    font-size: 13px;
+}
+
+
+/* =========================
+   CONTENT CARD
+========================= */
+
+.content-card {
+
+    background: white;
+
+    border: 1px solid #e5e7eb;
+
+    border-radius: 20px;
+
+    padding: 25px;
+
+    margin-bottom: 20px;
+
+    box-shadow:
+        0 8px 25px rgba(
+            15,
+            23,
+            42,
+            .04
+        );
+
+    transition: .25s ease;
+}
+
+
+.content-card:hover {
+
+    border-color: #bfdbfe;
+
+    box-shadow:
+        0 15px 35px rgba(
+            15,
+            23,
+            42,
+            .08
+        );
+}
+
+
+.content-card h2 {
+
+    font-family: "Space Grotesk", sans-serif;
+
+    font-size: 21px;
+
+    margin-bottom: 12px;
+}
+
+
+.content-card h3 {
+
+    font-size: 14px;
+
+    margin-top: 18px;
+
+    margin-bottom: 8px;
+}
+
+
+.content-card p {
+
+    color: #64748b;
+
+    font-size: 12px;
+
+    line-height: 1.8;
+}
+
+
+/* =========================
+   DEFINITION
+========================= */
+
+.definition {
+
+    background: #eff6ff;
+
+    border-left: 4px solid #2563eb;
+
+    border-radius: 10px;
+
+    padding: 15px;
+
+    color: #475569;
+
+    font-size: 12px;
+
+    line-height: 1.8;
+
+    margin-top: 12px;
+}
+
+
+/* =========================
+   TOPIC GRID
+========================= */
+
+.topic-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, 1fr);
+
+    gap: 10px;
+
+    margin-top: 15px;
+}
+
+
+.topic {
+
+    background: #f8fafc;
+
+    border: 1px solid #e5e7eb;
+
+    border-radius: 11px;
+
+    padding: 13px;
+
+    font-size: 11px;
+
+    font-weight: 600;
+
+    color: #334155;
+
+    transition: .2s ease;
+}
+
+
+.topic:hover {
+
+    background: #eff6ff;
+
+    border-color: #bfdbfe;
+
+    transform: translateY(-2px);
+}
+
+
+/* =========================
+   FORMULA BOX
+========================= */
+
+.formula {
+
+    background: #f8fafc;
+
+    border: 1px solid #e2e8f0;
+
+    border-radius: 12px;
+
+    padding: 15px;
+
+    margin-top: 12px;
+
+    font-family: Consolas, monospace;
+
+    font-size: 12px;
+
+    color: #334155;
+
+    line-height: 1.8;
+}
+
+
+/* =========================
+   REGISTER BOX
+========================= */
+
+.register-box {
+
+    background: #f0fdf4;
+
+    border: 1px solid #bbf7d0;
+
+    border-radius: 12px;
+
+    padding: 15px;
+
+    margin-top: 12px;
+
+    font-size: 12px;
+
+    color: #166534;
+
+    line-height: 1.7;
+}
+
+
+/* =========================
+   IMPORTANT QUESTIONS
+========================= */
+
+.question {
+
+    background: #fff7ed;
+
+    border: 1px solid #fed7aa;
+
+    border-radius: 11px;
+
+    padding: 13px 15px;
+
+    margin-top: 9px;
+
+    font-size: 12px;
+
+    color: #7c2d12;
+
+    line-height: 1.6;
+}
+
+
+/* =========================
+   FOOTER
+========================= */
+
+.footer {
+
+    background: white;
+
+    border: 1px dashed #cbd5e1;
+
+    border-radius: 18px;
+
+    padding: 22px;
+
+    text-align: center;
+
+    color: #64748b;
+
+    font-size: 11px;
+
+    margin-top: 25px;
+}
+
+
+.footer i {
+
+    color: #2563eb;
+
+    margin-right: 6px;
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 700px) {
+
+    .navbar {
+
+        padding: 0 4%;
+    }
+
+
+    .page-header h1 {
+
+        font-size: 30px;
+    }
+
+
+    .topic-grid {
+
+        grid-template-columns: 1fr;
+    }
+
+}
+
+
+@media (max-width: 450px) {
+
+    .logo {
+
+        font-size: 20px;
+    }
+
+
+    .logo-icon {
+
+        width: 36px;
+
+        height: 36px;
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<!-- =========================
+     NAVBAR
+========================= -->
+
+<header class="navbar">
+
+
+    <div class="logo">
+
+
+        <div class="logo-icon">
+
+            <i class="fa-solid fa-microchip"></i>
+
+        </div>
+
+
+        Campus<span class="accent">X</span>
+
+
+    </div>
+
+
+
+    <a href="/coa-notes"
+       class="back-btn">
+
+
+        <i class="fa-solid fa-arrow-left"></i>
+
+
+        Back to COA Notes
+
+
+    </a>
+
+
+</header>
+
+
+
+<!-- =========================
+     MAIN
+========================= -->
+
+<main class="container">
+
+
+<!-- =========================
+     HEADER
+========================= -->
+
+<section class="page-header">
+
+
+    <span class="badge">
+
+        <i class="fa-solid fa-microchip"></i>
+
+        COMPUTER ORGANIZATION & ARCHITECTURE
+
+    </span>
+
+
+
+    <h1>
+
+        Basic Computer <span>Organization</span>
+
+    </h1>
+
+
+
+    <p>
+
+        Important concepts of basic computer
+        organization for exam preparation.
+
+    </p>
+
+
+</section>
+
+
+
+<!-- =========================
+     INTRODUCTION
+========================= -->
+
+<section class="content-card">
+
+
+    <h2>
+
+        1. Introduction to Computer Organization
+
+    </h2>
+
+
+    <div class="definition">
+
+        <strong>Definition:</strong>
+
+        Computer Organization describes how
+        the different hardware components of a
+        computer are connected and how they
+        work together to execute instructions.
+
+    </div>
+
+
+    <h3>
+
+        Major Components
+
+    </h3>
+
+
+    <div class="topic-grid">
+
+
+        <div class="topic">
+
+            <i class="fa-solid fa-microchip"></i>
+
+            Central Processing Unit
+
+        </div>
+
+
+        <div class="topic">
+
+            <i class="fa-solid fa-memory"></i>
+
+            Memory Unit
+
+        </div>
+
+
+        <div class="topic">
+
+            <i class="fa-solid fa-keyboard"></i>
+
+            Input Unit
+
+        </div>
+
+
+        <div class="topic">
+
+            <i class="fa-solid fa-display"></i>
+
+            Output Unit
+
+        </div>
+
+
+    </div>
+
+
+</section>
+
+
+
+<!-- =========================
+     CPU
+========================= -->
+
+<section class="content-card">
+
+
+    <h2>
+
+        2. Central Processing Unit
+
+    </h2>
+
+
+    <p>
+
+        CPU is the main processing unit of a
+        computer. It executes instructions and
+        performs arithmetic and logical operations.
+
+    </p>
+
+
+    <h3>
+
+        Main Parts of CPU
+
+    </h3>
+
+
+    <div class="topic-grid">
+
+
+        <div class="topic">
+
+            Arithmetic Logic Unit (ALU)
+
+        </div>
+
+
+        <div class="topic">
+
+            Control Unit (CU)
+
+        </div>
+
+
+        <div class="topic">
+
+            Registers
+
+        </div>
+
+
+        <div class="topic">
+
+            Cache Memory
+
+        </div>
+
+
+    </div>
+
+
+</section>
+
+
+
+<!-- =========================
+     ALU
+========================= -->
+
+<section class="content-card">
+
+
+    <h2>
+
+        3. Arithmetic Logic Unit
+
+    </h2>
+
+
+    <div class="definition">
+
+        ALU performs arithmetic operations such
+        as addition and subtraction and logical
+        operations such as AND, OR and comparison.
+
+    </div>
+
+
+    <h3>
+
+        Functions of ALU
+
+    </h3>
+
+
+    <div class="topic-grid">
+
+
+        <div class="topic">
+
+            Addition
+
+        </div>
+
+
+        <div class="topic">
+
+            Subtraction
+
+        </div>
+
+
+        <div class="topic">
+
+            Logical AND
+
+        </div>
+
+
+        <div class="topic">
+
+            Logical OR
+
+        </div>
+
+
+        <div class="topic">
+
+            Comparison
+
+        </div>
+
+
+        <div class="topic">
+
+            Shifting Operations
+
+        </div>
+
+
+    </div>
+
+
+</section>
+
+
+
+<!-- =========================
+     CONTROL UNIT
+========================= -->
+
+<section class="content-card">
+
+
+    <h2>
+
+        4. Control Unit
+
+    </h2>
+
+
+    <div class="definition">
+
+        The Control Unit controls and coordinates
+        all operations of the computer. It fetches
+        instructions, decodes them and generates
+        control signals.
+
+    </div>
+
+
+    <h3>
+
+        Basic Functions
+
+    </h3>
+
+
+    <div class="topic-grid">
+
+
+        <div class="topic">
+
+            Fetch Instruction
+
+        </div>
+
+
+        <div class="topic">
+
+            Decode Instruction
+
+        </div>
+
+
+        <div class="topic">
+
+            Generate Control Signals
+
+        </div>
+
+
+        <div class="topic">
+
+            Control Data Transfer
+
+        </div>
+
+
+    </div>
+
+
+</section>
+
+
+
+<!-- =========================
+     REGISTERS
+========================= -->
+
+<section class="content-card">
+
+
+    <h2>
+
+        5. Registers
+
+    </h2>
+
+
+    <p>
+
+        Registers are small and fast storage
+        locations inside the CPU used to hold
+        data, instructions and addresses.
+
+    </p>
+
+
+    <h3>
+
+        Important Registers
+
+    </h3>
+
+
+    <div class="topic-grid">
+
+
+        <div class="topic">
+
+            Program Counter (PC)
+
+        </div>
+
+
+        <div class="topic">
+
+            Instruction Register (IR)
+
+        </div>
+
+
+        <div class="topic">
+
+            Memory Address Register (MAR)
+
+        </div>
+
+
+        <div class="topic">
+
+            Memory Data Register (MDR)
+
+        </div>
+
+
+        <div class="topic">
+
+            Accumulator (AC)
+
+        </div>
+
+
+        <div class="topic">
+
+            General Purpose Registers
+
+        </div>
+
+
+    </div>
+
+
+</section>
+
+
+
+<!-- =========================
+     PROGRAM COUNTER
+========================= -->
+
+<section class="content-card">
+
+
+    <h2>
+
+        6. Program Counter
+
+    </h2>
+
+
+    <div class="definition">
+
+        Program Counter (PC) is a special CPU
+        register that stores the address of the
+        next instruction to be executed.
+
+    </div>
+
+
+    <h3>
+
+        Uses of Program Counter
+
+    </h3>
+
+
+    <div class="topic-grid">
+
+
+        <div class="topic">
+
+            Stores next instruction address
+
+        </div>
+
+
+        <div class="topic">
+
+            Helps in instruction sequencing
+
+        </div>
+
+
+        <div class="topic">
+
+            Updated after instruction fetch
+
+        </div>
+
+
+        <div class="topic">
+
+            Helps CPU execute programs sequentially
+
+        </div>
+
+
+    </div>
+
+
+</section>
+
+
+
+<!-- =========================
+     MEMORY
+========================= -->
+
+<section class="content-card">
+
+
+    <h2>
+
+        7. Memory Organization
+
+    </h2>
+
+
+    <p>
+
+        Memory stores programs, instructions
+        and data required by the CPU.
+
+    </p>
+
+
+    <h3>
+
+        Memory Hierarchy
+
+    </h3>
+
+
+    <div class="topic-grid">
+
+
+        <div class="topic">
+
+            Registers
+
+        </div>
+
+
+        <div class="topic">
+
+            Cache
+
+        </div>
+
+
+        <div class="topic">
+
+            Main Memory
+
+        </div>
+
+
+        <div class="topic">
+
+            Secondary Memory
+
+        </div>
+
+
+    </div>
+
+
+    <div class="formula">
+
+        Faster Memory
+
+        ↓
+
+        Registers
+
+        ↓
+
+        Cache
+
+        ↓
+
+        Main Memory
+
+        ↓
+
+        Secondary Memory
+
+        ↓
+
+        Slower Memory
+
+    </div>
+
+
+</section>
+
+
+
+<!-- =========================
+     BUS
+========================= -->
+
+<section class="content-card">
+
+
+    <h2>
+
+        8. System Bus
+
+    </h2>
+
+
+    <div class="definition">
+
+        A bus is a communication pathway used
+        to transfer data, addresses and control
+        signals between computer components.
+
+    </div>
+
+
+    <h3>
+
+        Types of Bus
+
+    </h3>
+
+
+    <div class="topic-grid">
+
+
+        <div class="topic">
+
+            Data Bus
+
+        </div>
+
+
+        <div class="topic">
+
+            Address Bus
+
+        </div>
+
+
+        <div class="topic">
+
+            Control Bus
+
+        </div>
+
+
+    </div>
+
+
+</section>
+
+
+
+<!-- =========================
+     INSTRUCTION CYCLE
+========================= -->
+
+<section class="content-card">
+
+
+    <h2>
+
+        9. Instruction Cycle
+
+    </h2>
+
+
+    <p>
+
+        Instruction cycle is the complete process
+        used by the CPU to execute an instruction.
+
+    </p>
+
+
+    <h3>
+
+        Main Steps
+
+    </h3>
+
+
+    <div class="topic-grid">
+
+
+        <div class="topic">
+
+            1. Fetch
+
+        </div>
+
+
+        <div class="topic">
+
+            2. Decode
+
+        </div>
+
+
+        <div class="topic">
+
+            3. Execute
+
+        </div>
+
+
+        <div class="topic">
+
+            4. Store Result
+
+        </div>
+
+
+    </div>
+
+
+    <div class="formula">
+
+        Instruction Cycle:
+
+        <br><br>
+
+        Fetch → Decode → Execute → Store
+
+    </div>
+
+
+</section>
+
+
+
+<!-- =========================
+     INPUT OUTPUT
+========================= -->
+
+<section class="content-card">
+
+
+    <h2>
+
+        10. Input and Output Organization
+
+    </h2>
+
+
+    <p>
+
+        Input devices provide data to the
+        computer, while output devices present
+        processed information to the user.
+
+    </p>
+
+
+    <div class="topic-grid">
+
+
+        <div class="topic">
+
+            Keyboard — Input
+
+        </div>
+
+
+        <div class="topic">
+
+            Mouse — Input
+
+        </div>
+
+
+        <div class="topic">
+
+            Monitor — Output
+
+        </div>
+
+
+        <div class="topic">
+
+            Printer — Output
+
+        </div>
+
+
+    </div>
+
+
+</section>
+
+
+
+<!-- =========================
+     IMPORTANT QUESTIONS
+========================= -->
+
+<section class="content-card">
+
+
+    <h2>
+
+        ⭐ Important Exam Questions
+
+    </h2>
+
+
+    <div class="question">
+
+        1. Explain the basic organization
+        of a computer with its components.
+
+    </div>
+
+
+    <div class="question">
+
+        2. Explain ALU and its functions.
+
+    </div>
+
+
+    <div class="question">
+
+        3. Explain the Control Unit.
+
+    </div>
+
+
+    <div class="question">
+
+        4. What is Program Counter?
+        Explain its uses.
+
+    </div>
+
+
+    <div class="question">
+
+        5. Explain different types of registers.
+
+    </div>
+
+
+    <div class="question">
+
+        6. Explain memory hierarchy.
+
+    </div>
+
+
+    <div class="question">
+
+        7. Explain Data Bus, Address Bus
+        and Control Bus.
+
+    </div>
+
+
+    <div class="question">
+
+        8. Explain the instruction cycle
+        with its steps.
+
+    </div>
+
+
+</section>
+
+
+
+<!-- =========================
+     FOOTER
+========================= -->
+
+<section class="footer">
+
+
+    <i class="fa-solid fa-circle-info"></i>
+
+
+    CampusX — Learn Smart. Prepare Better.
+
+
+</section>
+
+
+</main>
+
+
+</body>
+
+</html>

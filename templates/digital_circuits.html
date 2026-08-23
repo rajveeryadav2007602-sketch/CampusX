@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CampusX | Digital Circuits</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Inter", sans-serif;
+            background: #f5f7fb;
+            color: #0f172a;
+        }
+
+        .navbar {
+            height: 72px;
+            background: white;
+            border-bottom: 1px solid #e5e7eb;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            padding: 0 6%;
+
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 12px;
+
+            background: linear-gradient(135deg, #0891b2, #2563eb);
+
+            color: white;
+        }
+
+        .accent {
+            color: #2563eb;
+        }
+
+        .back-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+
+            color: #64748b;
+            text-decoration: none;
+
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .back-btn:hover {
+            color: #0891b2;
+        }
+
+        .container {
+            width: min(1100px, 92%);
+            margin: 40px auto 60px;
+        }
+
+        .hero {
+            background:
+                radial-gradient(
+                    circle at 90% 20%,
+                    rgba(255,255,255,.18),
+                    transparent 30%
+                ),
+                linear-gradient(135deg, #0891b2, #2563eb);
+
+            color: white;
+
+            border-radius: 24px;
+
+            padding: 35px;
+
+            margin-bottom: 25px;
+
+            box-shadow: 0 20px 45px rgba(8,145,178,.20);
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+
+            padding: 7px 12px;
+
+            border-radius: 50px;
+
+            background: rgba(255,255,255,.15);
+
+            font-size: 10px;
+            font-weight: 700;
+
+            margin-bottom: 12px;
+        }
+
+        .hero h1 {
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 34px;
+            margin-bottom: 8px;
+        }
+
+        .hero p {
+            font-size: 13px;
+            opacity: .88;
+        }
+
+        .search {
+            position: relative;
+            margin-bottom: 25px;
+        }
+
+        .search i {
+            position: absolute;
+            left: 18px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #94a3b8;
+        }
+
+        .search input {
+            width: 100%;
+            padding: 15px 18px 15px 48px;
+
+            border: 1px solid #e2e8f0;
+            border-radius: 14px;
+
+            outline: none;
+            background: white;
+
+            font-size: 13px;
+        }
+
+        .search input:focus {
+            border-color: #67e8f9;
+            box-shadow: 0 0 0 4px #ecfeff;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+        }
+
+        .circuit-card {
+            background: white;
+            border: 1px solid #e5e7eb;
+
+            border-radius: 18px;
+            padding: 23px;
+
+            transition: .3s ease;
+        }
+
+        .circuit-card:hover {
+            transform: translateY(-4px);
+
+            border-color: #a5f3fc;
+
+            box-shadow:
+                0 18px 40px rgba(15,23,42,.08);
+        }
+
+        .icon {
+            width: 48px;
+            height: 48px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 13px;
+
+            background: #ecfeff;
+            color: #0891b2;
+
+            margin-bottom: 14px;
+
+            font-size: 18px;
+        }
+
+        .circuit-card h2 {
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 18px;
+            margin-bottom: 7px;
+        }
+
+        .circuit-card p {
+            color: #64748b;
+            font-size: 11px;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .formula {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+
+            border-radius: 10px;
+
+            padding: 12px;
+
+            font-family: monospace;
+            font-size: 11px;
+
+            color: #334155;
+
+            margin-bottom: 12px;
+        }
+
+        .truth-table {
+            width: 100%;
+            border-collapse: collapse;
+
+            font-size: 10px;
+
+            margin-top: 8px;
+        }
+
+        .truth-table th,
+        .truth-table td {
+            border: 1px solid #e2e8f0;
+            padding: 7px;
+            text-align: center;
+        }
+
+        .truth-table th {
+            background: #ecfeff;
+            color: #0e7490;
+        }
+
+        .tag {
+            display: inline-block;
+
+            padding: 6px 9px;
+
+            border-radius: 7px;
+
+            background: #eff6ff;
+            color: #2563eb;
+
+            font-size: 9px;
+            font-weight: 700;
+        }
+
+        .footer {
+            text-align: center;
+            color: #94a3b8;
+            font-size: 10px;
+            margin-top: 40px;
+        }
+
+        @media (max-width: 700px) {
+
+            .grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero h1 {
+                font-size: 28px;
+            }
+
+            .navbar {
+                padding: 0 4%;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+<header class="navbar">
+
+    <div class="logo">
+
+        <div class="logo-icon">
+            <i class="fa-solid fa-bolt"></i>
+        </div>
+
+        Campus<span class="accent">X</span>
+
+    </div>
+
+    <a href="/study" class="back-btn">
+
+        <i class="fa-solid fa-arrow-left"></i>
+
+        Back to Study Hub
+
+    </a>
+
+</header>
+
+
+<main class="container">
+
+    <section class="hero">
+
+        <span class="badge">
+
+            <i class="fa-solid fa-diagram-project"></i>
+
+            DIGITAL CIRCUITS
+
+        </span>
+
+        <h1>Digital Electronics Circuits</h1>
+
+        <p>
+            Important circuits, formulas and truth tables
+            for semester preparation.
+        </p>
+
+    </section>
+
+
+    <div class="search">
+
+        <i class="fa-solid fa-magnifying-glass"></i>
+
+        <input
+            type="text"
+            id="searchInput"
+            placeholder="Search circuit..."
+            onkeyup="searchCircuits()">
+
+    </div>
+
+
+    <section class="grid">
+
+
+        <!-- HALF ADDER -->
+
+        <div class="circuit-card">
+
+            <div class="icon">
+                <i class="fa-solid fa-plus"></i>
+            </div>
+
+            <h2>Half Adder</h2>
+
+            <p>
+                A half adder adds two binary input bits
+                and produces Sum and Carry.
+            </p>
+
+            <div class="formula">
+                Sum = A ⊕ B<br>
+                Carry = A · B
+            </div>
+
+            <table class="truth-table">
+
+                <tr>
+                    <th>A</th>
+                    <th>B</th>
+                    <th>Sum</th>
+                    <th>Carry</th>
+                </tr>
+
+                <tr>
+                    <td>0</td>
+                    <td>0</td>
+                    <td>0</td>
+                    <td>0</td>
+                </tr>
+
+                <tr>
+                    <td>0</td>
+                    <td>1</td>
+                    <td>1</td>
+                    <td>0</td>
+                </tr>
+
+                <tr>
+                    <td>1</td>
+                    <td>0</td>
+                    <td>1</td>
+                    <td>0</td>
+                </tr>
+
+                <tr>
+                    <td>1</td>
+                    <td>1</td>
+                    <td>0</td>
+                    <td>1</td>
+                </tr>
+
+            </table>
+
+        </div>
+
+
+        <!-- FULL ADDER -->
+
+        <div class="circuit-card">
+
+            <div class="icon">
+                <i class="fa-solid fa-calculator"></i>
+            </div>
+
+            <h2>Full Adder</h2>
+
+            <p>
+                A full adder adds three binary inputs:
+                A, B and Carry-in.
+            </p>
+
+            <div class="formula">
+                Sum = A ⊕ B ⊕ Cin<br>
+                Cout = AB + BCin + ACin
+            </div>
+
+            <span class="tag">
+                Important for Exams
+            </span>
+
+        </div>
+
+
+        <!-- HALF SUBTRACTOR -->
+
+        <div class="circuit-card">
+
+            <div class="icon">
+                <i class="fa-solid fa-minus"></i>
+            </div>
+
+            <h2>Half Subtractor</h2>
+
+            <p>
+                A half subtractor performs subtraction
+                of two binary bits.
+            </p>
+
+            <div class="formula">
+                Difference = A ⊕ B<br>
+                Borrow = A' · B
+            </div>
+
+            <span class="tag">
+                Combinational Circuit
+            </span>
+
+        </div>
+
+
+        <!-- MULTIPLEXER -->
+
+        <div class="circuit-card">
+
+            <div class="icon">
+                <i class="fa-solid fa-code-branch"></i>
+            </div>
+
+            <h2>Multiplexer</h2>
+
+            <p>
+                A multiplexer selects one input from
+                multiple inputs and sends it to output.
+            </p>
+
+            <div class="formula">
+                4:1 MUX → 4 Inputs<br>
+                2 Select Lines<br>
+                1 Output
+            </div>
+
+            <span class="tag">
+                MUX
+            </span>
+
+        </div>
+
+
+        <!-- DEMULTIPLEXER -->
+
+        <div class="circuit-card">
+
+            <div class="icon">
+                <i class="fa-solid fa-share-nodes"></i>
+            </div>
+
+            <h2>Demultiplexer</h2>
+
+            <p>
+                A demultiplexer sends one input
+                to one of several output lines.
+            </p>
+
+            <div class="formula">
+                1 Input → Multiple Outputs<br>
+                Selection lines control output
+            </div>
+
+            <span class="tag">
+                DEMUX
+            </span>
+
+        </div>
+
+
+        <!-- FLIP FLOP -->
+
+        <div class="circuit-card">
+
+            <div class="icon">
+                <i class="fa-solid fa-memory"></i>
+            </div>
+
+            <h2>Flip-Flops</h2>
+
+            <p>
+                Flip-flops are basic memory elements
+                used in sequential digital circuits.
+            </p>
+
+            <div class="formula">
+                SR • JK • D • T Flip-Flop
+            </div>
+
+            <span class="tag">
+                Sequential Circuit
+            </span>
+
+        </div>
+
+
+    </section>
+
+
+    <div class="footer">
+
+        CampusX • Digital Electronics • 2026
+
+    </div>
+
+</main>
+
+
+<script>
+
+function searchCircuits() {
+
+    let input =
+        document
+        .getElementById("searchInput")
+        .value
+        .toLowerCase();
+
+    let cards =
+        document.querySelectorAll(".circuit-card");
+
+    cards.forEach(function(card) {
+
+        let text =
+            card.innerText.toLowerCase();
+
+        if (text.includes(input)) {
+
+            card.style.display = "";
+
+        } else {
+
+            card.style.display = "none";
+
+        }
+
+    });
+
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>CampusX | Cyber Security Notes</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+
+<link rel="preconnect"
+      href="https://fonts.gstatic.com"
+      crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet">
+
+<link rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Inter", sans-serif;
+    background: #f5f7fb;
+    color: #0f172a;
+    min-height: 100vh;
+}
+
+.navbar {
+    height: 72px;
+    background: white;
+    border-bottom: 1px solid #e5e7eb;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 0 6%;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.logo-icon {
+    width: 40px;
+    height: 40px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 12px;
+
+    background: linear-gradient(
+        135deg,
+        #ea580c,
+        #dc2626
+    );
+
+    color: white;
+}
+
+.accent {
+    color: #2563eb;
+}
+
+.back-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    color: #64748b;
+    text-decoration: none;
+
+    font-size: 12px;
+    font-weight: 600;
+
+    transition: .25s ease;
+}
+
+.back-btn:hover {
+    color: #2563eb;
+}
+
+.container {
+    width: min(1100px, 92%);
+    margin: 40px auto 60px;
+}
+
+.page-header {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+
+    padding: 7px 13px;
+
+    border-radius: 50px;
+
+    background: #fff7ed;
+    color: #ea580c;
+
+    font-size: 10px;
+    font-weight: 700;
+
+    margin-bottom: 12px;
+}
+
+.page-header h1 {
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 38px;
+    margin-bottom: 8px;
+}
+
+.page-header h1 span {
+    background: linear-gradient(
+        90deg,
+        #ea580c,
+        #dc2626
+    );
+
+    -webkit-background-clip: text;
+    background-clip: text;
+
+    color: transparent;
+}
+
+.page-header p {
+    color: #64748b;
+    font-size: 13px;
+}
+
+.note-card {
+    background: white;
+
+    border: 1px solid #e5e7eb;
+
+    border-radius: 20px;
+
+    padding: 25px;
+
+    margin-bottom: 20px;
+
+    box-shadow:
+        0 8px 25px rgba(
+            15,
+            23,
+            42,
+            .04
+        );
+
+    transition: .25s ease;
+}
+
+.note-card:hover {
+    border-color: #fed7aa;
+
+    box-shadow:
+        0 15px 35px rgba(
+            15,
+            23,
+            42,
+            .08
+        );
+}
+
+.note-card h2 {
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 21px;
+    margin-bottom: 12px;
+}
+
+.note-card h3 {
+    font-size: 14px;
+    margin-top: 18px;
+    margin-bottom: 8px;
+}
+
+.note-card p {
+    color: #64748b;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.definition {
+    background: #fff7ed;
+
+    border-left: 4px solid #ea580c;
+
+    border-radius: 10px;
+
+    padding: 15px;
+
+    margin-top: 12px;
+
+    color: #475569;
+
+    font-size: 12px;
+
+    line-height: 1.8;
+}
+
+.topic-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, 1fr);
+
+    gap: 10px;
+
+    margin-top: 15px;
+}
+
+.topic {
+    background: #f8fafc;
+
+    border: 1px solid #e5e7eb;
+
+    border-radius: 11px;
+
+    padding: 13px;
+
+    font-size: 11px;
+
+    font-weight: 600;
+
+    color: #334155;
+
+    transition: .2s ease;
+}
+
+.topic:hover {
+    background: #fff7ed;
+    border-color: #fed7aa;
+    transform: translateY(-2px);
+}
+
+.warning {
+    background: #fef2f2;
+
+    border: 1px solid #fecaca;
+
+    border-radius: 12px;
+
+    padding: 15px;
+
+    margin-top: 14px;
+
+    color: #991b1b;
+
+    font-size: 12px;
+
+    line-height: 1.8;
+}
+
+.flow {
+    background: #f8fafc;
+
+    border: 1px solid #e2e8f0;
+
+    border-radius: 12px;
+
+    padding: 16px;
+
+    margin-top: 14px;
+
+    text-align: center;
+
+    font-size: 12px;
+
+    font-weight: 600;
+
+    color: #334155;
+
+    line-height: 2;
+}
+
+.question {
+    background: #fff7ed;
+
+    border: 1px solid #fed7aa;
+
+    border-radius: 11px;
+
+    padding: 13px 15px;
+
+    margin-top: 9px;
+
+    font-size: 12px;
+
+    color: #7c2d12;
+
+    line-height: 1.6;
+}
+
+.footer {
+    background: white;
+
+    border: 1px dashed #cbd5e1;
+
+    border-radius: 18px;
+
+    padding: 22px;
+
+    text-align: center;
+
+    color: #64748b;
+
+    font-size: 11px;
+
+    margin-top: 25px;
+}
+
+.footer i {
+    color: #ea580c;
+    margin-right: 6px;
+}
+
+@media (max-width: 700px) {
+
+    .navbar {
+        padding: 0 4%;
+    }
+
+    .page-header h1 {
+        font-size: 30px;
+    }
+
+    .topic-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 450px) {
+
+    .logo {
+        font-size: 20px;
+    }
+
+    .logo-icon {
+        width: 36px;
+        height: 36px;
+    }
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header class="navbar">
+
+    <div class="logo">
+
+        <div class="logo-icon">
+            <i class="fa-solid fa-shield-halved"></i>
+        </div>
+
+        Campus<span class="accent">X</span>
+
+    </div>
+
+    <a href="/study" class="back-btn">
+
+        <i class="fa-solid fa-arrow-left"></i>
+
+        Back to Study Hub
+
+    </a>
+
+</header>
+
+
+<main class="container">
+
+
+<section class="page-header">
+
+    <span class="badge">
+
+        <i class="fa-solid fa-shield-halved"></i>
+
+        CYBER SECURITY STUDY MATERIAL
+
+    </span>
+
+    <h1>
+        Cyber <span>Security Notes</span>
+    </h1>
+
+    <p>
+        Important concepts, attacks, protection
+        methods and exam-oriented notes.
+    </p>
+
+</section>
+
+
+<section class="note-card">
+
+    <h2>1. Introduction to Cyber Security</h2>
+
+    <div class="definition">
+
+        <strong>Definition:</strong>
+
+        Cyber Security is the practice of
+        protecting computers, networks,
+        applications and data from unauthorized
+        access, attacks and damage.
+
+    </div>
+
+    <h3>Main Goals</h3>
+
+    <div class="topic-grid">
+
+        <div class="topic">
+            Confidentiality
+        </div>
+
+        <div class="topic">
+            Integrity
+        </div>
+
+        <div class="topic">
+            Availability
+        </div>
+
+        <div class="topic">
+            Authentication
+        </div>
+
+    </div>
+
+</section>
+
+
+<section class="note-card">
+
+    <h2>2. CIA Triad</h2>
+
+    <p>
+        CIA Triad is a basic security model
+        used to protect information.
+    </p>
+
+    <div class="topic-grid">
+
+        <div class="topic">
+            Confidentiality — Prevent unauthorized access
+        </div>
+
+        <div class="topic">
+            Integrity — Prevent unauthorized modification
+        </div>
+
+        <div class="topic">
+            Availability — Keep systems accessible
+        </div>
+
+    </div>
+
+</section>
+
+
+<section class="note-card">
+
+    <h2>3. Malware</h2>
+
+    <div class="definition">
+
+        Malware means malicious software designed
+        to damage systems, steal information or
+        perform unauthorized activities.
+
+    </div>
+
+    <h3>Types of Malware</h3>
+
+    <div class="topic-grid">
+
+        <div class="topic">
+            Virus
+        </div>
+
+        <div class="topic">
+            Worm
+        </div>
+
+        <div class="topic">
+            Trojan
+        </div>
+
+        <div class="topic">
+            Ransomware
+        </div>
+
+        <div class="topic">
+            Spyware
+        </div>
+
+        <div class="topic">
+            Adware
+        </div>
+
+    </div>
+
+</section>
+
+
+<section class="note-card">
+
+    <h2>4. Phishing</h2>
+
+    <div class="definition">
+
+        Phishing is a social engineering attack
+        in which an attacker tries to trick a
+        person into revealing sensitive information
+        by pretending to be a trusted source.
+
+    </div>
+
+    <h3>Prevention</h3>
+
+    <div class="topic-grid">
+
+        <div class="topic">
+            Check the sender
+        </div>
+
+        <div class="topic">
+            Avoid suspicious links
+        </div>
+
+        <div class="topic">
+            Use strong passwords
+        </div>
+
+        <div class="topic">
+            Enable multi-factor authentication
+        </div>
+
+    </div>
+
+</section>
+
+
+<section class="note-card">
+
+    <h2>5. Social Engineering</h2>
+
+    <p>
+        Social engineering manipulates people
+        into giving information or performing
+        an action that may compromise security.
+    </p>
+
+    <h3>Examples</h3>
+
+    <div class="topic-grid">
+
+        <div class="topic">
+            Phishing
+        </div>
+
+        <div class="topic">
+            Pretexting
+        </div>
+
+        <div class="topic">
+            Baiting
+        </div>
+
+        <div class="topic">
+            Impersonation
+        </div>
+
+    </div>
+
+</section>
+
+
+<section class="note-card">
+
+    <h2>6. Password Security</h2>
+
+    <div class="definition">
+
+        A strong password helps protect accounts
+        from unauthorized access.
+
+    </div>
+
+    <h3>Good Practices</h3>
+
+    <div class="topic-grid">
+
+        <div class="topic">
+            Use unique passwords
+        </div>
+
+        <div class="topic">
+            Use long passwords
+        </div>
+
+        <div class="topic">
+            Do not share passwords
+        </div>
+
+        <div class="topic">
+            Enable MFA
+        </div>
+
+    </div>
+
+</section>
+
+
+<section class="note-card">
+
+    <h2>7. Firewall</h2>
+
+    <div class="definition">
+
+        A firewall is a security mechanism that
+        monitors and controls network traffic
+        according to defined security rules.
+
+    </div>
+
+    <div class="flow">
+
+        Internet
+
+        ↓
+
+        Firewall
+
+        ↓
+
+        Protected Network
+
+    </div>
+
+</section>
+
+
+<section class="note-card">
+
+    <h2>8. Encryption</h2>
+
+    <div class="definition">
+
+        Encryption converts readable information
+        into an encoded form so that unauthorized
+        users cannot easily understand it.
+
+    </div>
+
+    <div class="flow">
+
+        Plaintext
+
+        ↓
+
+        Encryption
+
+        ↓
+
+        Ciphertext
+
+        ↓
+
+        Decryption
+
+        ↓
+
+        Plaintext
+
+    </div>
+
+</section>
+
+
+<section class="note-card">
+
+    <h2>9. Denial of Service</h2>
+
+    <div class="definition">
+
+        A Denial-of-Service attack attempts to
+        make a service or system unavailable
+        to legitimate users by overwhelming
+        its resources.
+
+    </div>
+
+    <div class="topic-grid">
+
+        <div class="topic">
+            DoS
+        </div>
+
+        <div class="topic">
+            Distributed DoS
+        </div>
+
+    </div>
+
+    <div class="warning">
+
+        <strong>Safety Note:</strong>
+
+        Security attacks should be studied
+        for awareness, prevention and authorized
+        cybersecurity education only.
+
+    </div>
+
+</section>
+
+
+<section class="note-card">
+
+    <h2>10. Botnet</h2>
+
+    <div class="definition">
+
+        A botnet is a collection of compromised
+        devices controlled by an attacker.
+        Botnets can be used for various malicious
+        activities.
+
+    </div>
+
+</section>
+
+
+<section class="note-card">
+
+    <h2>11. Salami Attack</h2>
+
+    <div class="definition">
+
+        A salami attack is a type of fraud in
+        which very small amounts or changes are
+        made repeatedly so that the individual
+        changes may be difficult to notice.
+
+    </div>
+
+</section>
+
+
+<section class="note-card">
+
+    <h2>12. Data Protection</h2>
+
+    <p>
+        Data protection focuses on keeping
+        personal and organizational information
+        secure throughout its lifecycle.
+    </p>
+
+    <div class="topic-grid">
+
+        <div class="topic">
+            Access Control
+        </div>
+
+        <div class="topic">
+            Encryption
+        </div>
+
+        <div class="topic">
+            Backup
+        </div>
+
+        <div class="topic">
+            Authentication
+        </div>
+
+    </div>
+
+</section>
+
+
+<section class="note-card">
+
+    <h2>⭐ Important Cyber Security Questions</h2>
+
+    <div class="question">
+        1. Define Cyber Security and explain its objectives.
+    </div>
+
+    <div class="question">
+        2. Explain the CIA Triad.
+    </div>
+
+    <div class="question">
+        3. What is malware? Explain its types.
+    </div>
+
+    <div class="question">
+        4. Explain phishing with an example.
+    </div>
+
+    <div class="question">
+        5. What is social engineering?
+    </div>
+
+    <div class="question">
+        6. Explain firewall and its functions.
+    </div>
+
+    <div class="question">
+        7. What is encryption? Explain its importance.
+    </div>
+
+    <div class="question">
+        8. Explain DoS and DDoS attacks.
+    </div>
+
+    <div class="question">
+        9. What is a botnet?
+    </div>
+
+    <div class="question">
+        10. Explain data protection methods.
+    </div>
+
+</section>
+
+
+<section class="footer">
+
+    <i class="fa-solid fa-circle-info"></i>
+
+    CampusX — Learn Smart. Prepare Better.
+
+</section>
+
+
+</main>
+
+</body>
+
+</html>

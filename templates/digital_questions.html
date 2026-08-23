@@ -1,0 +1,977 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CampusX | Digital Electronics Questions</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Inter", sans-serif;
+            background: #f5f7fb;
+            color: #0f172a;
+            min-height: 100vh;
+        }
+
+        /* =========================
+           NAVBAR
+        ========================= */
+
+        .navbar {
+            height: 72px;
+            background: white;
+            border-bottom: 1px solid #e5e7eb;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            padding: 0 6%;
+
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 12px;
+
+            background: linear-gradient(
+                135deg,
+                #2563eb,
+                #7c3aed
+            );
+
+            color: white;
+        }
+
+        .accent {
+            color: #2563eb;
+        }
+
+        .back-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+
+            color: #64748b;
+            text-decoration: none;
+
+            font-size: 12px;
+            font-weight: 600;
+
+            transition: .25s ease;
+        }
+
+        .back-btn:hover {
+            color: #2563eb;
+        }
+
+        /* =========================
+           CONTAINER
+        ========================= */
+
+        .container {
+            width: min(1050px, 92%);
+            margin: 40px auto 60px;
+        }
+
+        /* =========================
+           HERO
+        ========================= */
+
+        .hero {
+            background:
+                radial-gradient(
+                    circle at 90% 10%,
+                    rgba(255,255,255,.18),
+                    transparent 30%
+                ),
+                linear-gradient(
+                    135deg,
+                    #0891b2,
+                    #2563eb,
+                    #7c3aed
+                );
+
+            color: white;
+
+            border-radius: 24px;
+
+            padding: 35px;
+
+            margin-bottom: 25px;
+
+            box-shadow:
+                0 20px 45px rgba(
+                    37,
+                    99,
+                    235,
+                    .20
+                );
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+
+            background: rgba(255,255,255,.15);
+
+            border: 1px solid rgba(255,255,255,.2);
+
+            padding: 7px 12px;
+
+            border-radius: 50px;
+
+            font-size: 10px;
+            font-weight: 700;
+
+            margin-bottom: 14px;
+        }
+
+        .hero h1 {
+            font-family: "Space Grotesk", sans-serif;
+
+            font-size: 34px;
+
+            margin-bottom: 8px;
+        }
+
+        .hero p {
+            font-size: 13px;
+            opacity: .88;
+        }
+
+        /* =========================
+           SEARCH
+        ========================= */
+
+        .search-box {
+            position: relative;
+
+            margin-bottom: 25px;
+        }
+
+        .search-box i {
+            position: absolute;
+
+            left: 18px;
+            top: 50%;
+
+            transform: translateY(-50%);
+
+            color: #94a3b8;
+        }
+
+        .search-box input {
+            width: 100%;
+
+            padding: 15px 18px 15px 48px;
+
+            border: 1px solid #e2e8f0;
+
+            border-radius: 14px;
+
+            outline: none;
+
+            background: white;
+
+            font-family: "Inter", sans-serif;
+            font-size: 13px;
+
+            transition: .25s ease;
+        }
+
+        .search-box input:focus {
+            border-color: #93c5fd;
+
+            box-shadow:
+                0 0 0 4px #eff6ff;
+        }
+
+        /* =========================
+           QUESTION CARD
+        ========================= */
+
+        .question-card {
+            background: white;
+
+            border: 1px solid #e5e7eb;
+
+            border-radius: 18px;
+
+            padding: 22px 24px;
+
+            margin-bottom: 15px;
+
+            transition: .25s ease;
+
+            box-shadow:
+                0 6px 20px rgba(
+                    15,
+                    23,
+                    42,
+                    .035
+                );
+        }
+
+        .question-card:hover {
+            transform: translateY(-2px);
+
+            border-color: #bfdbfe;
+
+            box-shadow:
+                0 12px 30px rgba(
+                    15,
+                    23,
+                    42,
+                    .08
+                );
+        }
+
+        .question-top {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+        }
+
+        .number {
+            min-width: 38px;
+            height: 38px;
+
+            border-radius: 11px;
+
+            background: #ecfeff;
+
+            color: #0891b2;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            font-family: "Space Grotesk", sans-serif;
+
+            font-weight: 700;
+            font-size: 13px;
+        }
+
+        .question-content {
+            flex: 1;
+        }
+
+        .question-content h3 {
+            font-size: 14px;
+            line-height: 1.5;
+
+            margin-bottom: 8px;
+        }
+
+        .question-content p {
+            color: #64748b;
+
+            font-size: 11px;
+
+            line-height: 1.6;
+        }
+
+        .tag {
+            display: inline-block;
+
+            margin-top: 10px;
+
+            padding: 5px 8px;
+
+            border-radius: 7px;
+
+            background: #f1f5f9;
+
+            color: #475569;
+
+            font-size: 9px;
+
+            font-weight: 700;
+        }
+
+        /* =========================
+           SECTION TITLE
+        ========================= */
+
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+
+            margin: 28px 0 15px;
+        }
+
+        .section-title i {
+            color: #2563eb;
+        }
+
+        .section-title h2 {
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 19px;
+        }
+
+        /* =========================
+           FOOTER
+        ========================= */
+
+        .footer {
+            text-align: center;
+
+            color: #94a3b8;
+
+            font-size: 10px;
+
+            margin-top: 40px;
+        }
+
+        /* =========================
+           MOBILE
+        ========================= */
+
+        @media (max-width: 600px) {
+
+            .navbar {
+                padding: 0 4%;
+            }
+
+            .logo {
+                font-size: 20px;
+            }
+
+            .logo-icon {
+                width: 36px;
+                height: 36px;
+            }
+
+            .container {
+                width: 94%;
+                margin-top: 28px;
+            }
+
+            .hero {
+                padding: 27px 22px;
+            }
+
+            .hero h1 {
+                font-size: 27px;
+            }
+
+            .question-card {
+                padding: 18px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+<!-- =========================
+     NAVBAR
+========================= -->
+
+<header class="navbar">
+
+    <div class="logo">
+
+        <div class="logo-icon">
+            <i class="fa-solid fa-graduation-cap"></i>
+        </div>
+
+        Campus<span class="accent">X</span>
+
+    </div>
+
+    <a href="/study" class="back-btn">
+
+        <i class="fa-solid fa-arrow-left"></i>
+
+        Back to Study Hub
+
+    </a>
+
+</header>
+
+
+<!-- =========================
+     MAIN
+========================= -->
+
+<main class="container">
+
+
+    <!-- HERO -->
+
+    <section class="hero">
+
+        <span class="badge">
+
+            <i class="fa-solid fa-star"></i>
+
+            EXAM PREPARATION
+
+        </span>
+
+        <h1>
+            Digital Electronics
+        </h1>
+
+        <p>
+            Important questions for semester exams,
+            viva and quick revision.
+        </p>
+
+    </section>
+
+
+    <!-- SEARCH -->
+
+    <div class="search-box">
+
+        <i class="fa-solid fa-magnifying-glass"></i>
+
+        <input
+            type="text"
+            id="questionSearch"
+            placeholder="Search questions..."
+            onkeyup="searchQuestions()">
+
+    </div>
+
+
+    <!-- UNIT 1 -->
+
+    <div class="section-title">
+
+        <i class="fa-solid fa-layer-group"></i>
+
+        <h2>Unit 1 — Digital Fundamentals</h2>
+
+    </div>
+
+
+    <div class="question-card">
+
+        <div class="question-top">
+
+            <div class="number">01</div>
+
+            <div class="question-content">
+
+                <h3>
+                    Explain different number systems used in digital electronics.
+                </h3>
+
+                <p>
+                    Explain Binary, Decimal, Octal and Hexadecimal
+                    number systems with suitable examples.
+                </p>
+
+                <span class="tag">
+                    Important
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="question-card">
+
+        <div class="question-top">
+
+            <div class="number">02</div>
+
+            <div class="question-content">
+
+                <h3>
+                    Explain conversion between different number systems.
+                </h3>
+
+                <p>
+                    Discuss Decimal to Binary, Binary to Decimal,
+                    Binary to Hexadecimal and related conversions.
+                </p>
+
+                <span class="tag">
+                    Exam Focus
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="question-card">
+
+        <div class="question-top">
+
+            <div class="number">03</div>
+
+            <div class="question-content">
+
+                <h3>
+                    Explain 1's complement and 2's complement.
+                </h3>
+
+                <p>
+                    Explain their procedure and applications
+                    in digital arithmetic.
+                </p>
+
+                <span class="tag">
+                    Important
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- UNIT 2 -->
+
+    <div class="section-title">
+
+        <i class="fa-solid fa-microchip"></i>
+
+        <h2>Unit 2 — Logic Gates & Boolean Algebra</h2>
+
+    </div>
+
+
+    <div class="question-card">
+
+        <div class="question-top">
+
+            <div class="number">04</div>
+
+            <div class="question-content">
+
+                <h3>
+                    Explain basic logic gates with their truth tables.
+                </h3>
+
+                <p>
+                    Explain AND, OR and NOT gates with symbols,
+                    Boolean expressions and truth tables.
+                </p>
+
+                <span class="tag">
+                    Very Important
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="question-card">
+
+        <div class="question-top">
+
+            <div class="number">05</div>
+
+            <div class="question-content">
+
+                <h3>
+                    Explain universal gates NAND and NOR.
+                </h3>
+
+                <p>
+                    Show how NAND and NOR gates can be used
+                    to implement basic logic gates.
+                </p>
+
+                <span class="tag">
+                    Exam Focus
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="question-card">
+
+        <div class="question-top">
+
+            <div class="number">06</div>
+
+            <div class="question-content">
+
+                <h3>
+                    State and explain Boolean algebra laws.
+                </h3>
+
+                <p>
+                    Explain important Boolean laws and
+                    demonstrate their use in logic simplification.
+                </p>
+
+                <span class="tag">
+                    Important
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- UNIT 3 -->
+
+    <div class="section-title">
+
+        <i class="fa-solid fa-diagram-project"></i>
+
+        <h2>Unit 3 — K-Map & Combinational Circuits</h2>
+
+    </div>
+
+
+    <div class="question-card">
+
+        <div class="question-top">
+
+            <div class="number">07</div>
+
+            <div class="question-content">
+
+                <h3>
+                    What is Karnaugh Map? Explain its applications.
+                </h3>
+
+                <p>
+                    Explain K-map simplification and grouping
+                    rules for Boolean expressions.
+                </p>
+
+                <span class="tag">
+                    Very Important
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="question-card">
+
+        <div class="question-top">
+
+            <div class="number">08</div>
+
+            <div class="question-content">
+
+                <h3>
+                    Explain Half Adder and Full Adder.
+                </h3>
+
+                <p>
+                    Explain their logic circuits, Boolean expressions
+                    and truth tables.
+                </p>
+
+                <span class="tag">
+                    Must Prepare
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="question-card">
+
+        <div class="question-top">
+
+            <div class="number">09</div>
+
+            <div class="question-content">
+
+                <h3>
+                    Explain Multiplexer and Demultiplexer.
+                </h3>
+
+                <p>
+                    Explain their working, block diagram and
+                    applications in digital systems.
+                </p>
+
+                <span class="tag">
+                    Important
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- UNIT 4 -->
+
+    <div class="section-title">
+
+        <i class="fa-solid fa-memory"></i>
+
+        <h2>Unit 4 — Sequential Circuits</h2>
+
+    </div>
+
+
+    <div class="question-card">
+
+        <div class="question-top">
+
+            <div class="number">10</div>
+
+            <div class="question-content">
+
+                <h3>
+                    What is a Flip-Flop? Explain different types.
+                </h3>
+
+                <p>
+                    Explain SR, JK, D and T flip-flops
+                    with their truth tables.
+                </p>
+
+                <span class="tag">
+                    Very Important
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="question-card">
+
+        <div class="question-top">
+
+            <div class="number">11</div>
+
+            <div class="question-content">
+
+                <h3>
+                    Explain synchronous and asynchronous counters.
+                </h3>
+
+                <p>
+                    Explain their working and differentiate
+                    between the two types of counters.
+                </p>
+
+                <span class="tag">
+                    Exam Focus
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- UNIT 5 -->
+
+    <div class="section-title">
+
+        <i class="fa-solid fa-bolt"></i>
+
+        <h2>Unit 5 — Important Short Questions</h2>
+
+    </div>
+
+
+    <div class="question-card">
+
+        <div class="question-top">
+
+            <div class="number">12</div>
+
+            <div class="question-content">
+
+                <h3>
+                    What is a combinational circuit?
+                </h3>
+
+                <p>
+                    Define combinational circuits and give
+                    suitable examples.
+                </p>
+
+                <span class="tag">
+                    Short Question
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="question-card">
+
+        <div class="question-top">
+
+            <div class="number">13</div>
+
+            <div class="question-content">
+
+                <h3>
+                    What is a sequential circuit?
+                </h3>
+
+                <p>
+                    Explain the basic concept and difference
+                    between combinational and sequential circuits.
+                </p>
+
+                <span class="tag">
+                    Short Question
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="question-card">
+
+        <div class="question-top">
+
+            <div class="number">14</div>
+
+            <div class="question-content">
+
+                <h3>
+                    What is a truth table?
+                </h3>
+
+                <p>
+                    Define truth table and explain its importance
+                    in digital logic design.
+                </p>
+
+                <span class="tag">
+                    Viva
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="footer">
+
+        CampusX • Digital Electronics • Smart Student Hub • 2026
+
+    </div>
+
+
+</main>
+
+
+<!-- =========================
+     SEARCH SCRIPT
+========================= -->
+
+<script>
+
+function searchQuestions() {
+
+    let input =
+        document
+        .getElementById("questionSearch")
+        .value
+        .toLowerCase();
+
+    let cards =
+        document.querySelectorAll(".question-card");
+
+    cards.forEach(function(card) {
+
+        let text =
+            card.innerText.toLowerCase();
+
+        if (text.includes(input)) {
+
+            card.style.display = "";
+
+        } else {
+
+            card.style.display = "none";
+
+        }
+
+    });
+
+}
+
+</script>
+
+
+</body>
+</html>

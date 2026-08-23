@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>CampusX | C Programs</title>
+
+<link rel="preconnect"
+href="https://fonts.googleapis.com">
+
+<link rel="preconnect"
+href="https://fonts.gstatic.com"
+crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap"
+rel="stylesheet">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+
+    font-family: "Inter", sans-serif;
+
+    background: #f5f7fb;
+
+    color: #0f172a;
+}
+
+.navbar {
+
+    height: 72px;
+
+    background: white;
+
+    border-bottom: 1px solid #e5e7eb;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    padding: 0 6%;
+}
+
+.logo {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    font-family: "Space Grotesk", sans-serif;
+
+    font-size: 24px;
+
+    font-weight: 700;
+}
+
+.logo-icon {
+
+    width: 40px;
+
+    height: 40px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border-radius: 12px;
+
+    background: linear-gradient(
+        135deg,
+        #2563eb,
+        #7c3aed
+    );
+
+    color: white;
+}
+
+.accent {
+    color: #2563eb;
+}
+
+.back {
+
+    text-decoration: none;
+
+    color: #64748b;
+
+    font-size: 12px;
+
+    font-weight: 600;
+}
+
+.back:hover {
+    color: #2563eb;
+}
+
+.container {
+
+    width: min(1000px, 92%);
+
+    margin: 40px auto 60px;
+}
+
+.header {
+
+    text-align: center;
+
+    margin-bottom: 30px;
+}
+
+.badge {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 7px;
+
+    padding: 7px 12px;
+
+    border-radius: 50px;
+
+    background: #f5f3ff;
+
+    color: #7c3aed;
+
+    font-size: 10px;
+
+    font-weight: 700;
+
+    margin-bottom: 12px;
+}
+
+.header h1 {
+
+    font-family: "Space Grotesk", sans-serif;
+
+    font-size: 38px;
+
+    margin-bottom: 8px;
+}
+
+.header h1 span {
+    color: #7c3aed;
+}
+
+.header p {
+
+    color: #64748b;
+
+    font-size: 13px;
+}
+
+.program {
+
+    background: white;
+
+    border: 1px solid #e5e7eb;
+
+    border-radius: 18px;
+
+    padding: 20px;
+
+    margin-bottom: 18px;
+
+    box-shadow:
+        0 8px 25px rgba(
+            15,
+            23,
+            42,
+            .04
+        );
+}
+
+.program-header {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    margin-bottom: 14px;
+}
+
+.program-header h2 {
+
+    font-family: "Space Grotesk", sans-serif;
+
+    font-size: 17px;
+}
+
+.number {
+
+    width: 30px;
+
+    height: 30px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border-radius: 9px;
+
+    background: #f5f3ff;
+
+    color: #7c3aed;
+
+    font-weight: 700;
+
+    font-size: 11px;
+}
+
+pre {
+
+    background: #0f172a;
+
+    color: #e2e8f0;
+
+    padding: 18px;
+
+    border-radius: 12px;
+
+    overflow-x: auto;
+
+    font-size: 12px;
+
+    line-height: 1.6;
+}
+
+.note {
+
+    margin-top: 10px;
+
+    color: #64748b;
+
+    font-size: 10px;
+}
+
+@media(max-width:700px) {
+
+    .navbar {
+        padding: 0 4%;
+    }
+
+    .container {
+        width: 94%;
+    }
+
+    .header h1 {
+        font-size: 30px;
+    }
+
+    pre {
+        font-size: 10px;
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<header class="navbar">
+
+
+<div class="logo">
+
+    <div class="logo-icon">
+
+        <i class="fa-solid fa-graduation-cap"></i>
+
+    </div>
+
+    Campus<span class="accent">X</span>
+
+</div>
+
+
+<a href="/study" class="back">
+
+    <i class="fa-solid fa-arrow-left"></i>
+
+    Study Hub
+
+</a>
+
+
+</header>
+
+
+
+<main class="container">
+
+
+<section class="header">
+
+    <span class="badge">
+
+        <i class="fa-solid fa-code"></i>
+
+        C PROGRAMMING LAB
+
+    </span>
+
+
+    <h1>
+
+        C <span>Programs</span>
+
+    </h1>
+
+
+    <p>
+
+        Important programs for practice
+        and college lab preparation.
+
+    </p>
+
+</section>
+
+
+
+<!-- PROGRAM 1 -->
+
+<section class="program">
+
+<div class="program-header">
+
+    <h2>Hello World</h2>
+
+    <div class="number">01</div>
+
+</div>
+
+
+<pre>
+#include &lt;stdio.h&gt;
+
+int main()
+{
+    printf("Hello World");
+
+    return 0;
+}
+</pre>
+
+<p class="note">
+Output: Hello World
+</p>
+
+</section>
+
+
+
+<!-- PROGRAM 2 -->
+
+<section class="program">
+
+<div class="program-header">
+
+    <h2>Add Two Numbers</h2>
+
+    <div class="number">02</div>
+
+</div>
+
+
+<pre>
+#include &lt;stdio.h&gt;
+
+int main()
+{
+    int a, b, sum;
+
+    printf("Enter two numbers: ");
+    scanf("%d %d", &amp;a, &amp;b);
+
+    sum = a + b;
+
+    printf("Sum = %d", sum);
+
+    return 0;
+}
+</pre>
+
+</section>
+
+
+
+<!-- PROGRAM 3 -->
+
+<section class="program">
+
+<div class="program-header">
+
+    <h2>Even or Odd</h2>
+
+    <div class="number">03</div>
+
+</div>
+
+
+<pre>
+#include &lt;stdio.h&gt;
+
+int main()
+{
+    int n;
+
+    printf("Enter a number: ");
+    scanf("%d", &amp;n);
+
+    if(n % 2 == 0)
+        printf("Even");
+    else
+        printf("Odd");
+
+    return 0;
+}
+</pre>
+
+</section>
+
+
+
+<!-- PROGRAM 4 -->
+
+<section class="program">
+
+<div class="program-header">
+
+    <h2>Largest of Three Numbers</h2>
+
+    <div class="number">04</div>
+
+</div>
+
+
+<pre>
+#include &lt;stdio.h&gt;
+
+int main()
+{
+    int a, b, c;
+
+    printf("Enter three numbers: ");
+    scanf("%d %d %d", &amp;a, &amp;b, &amp;c);
+
+    if(a &gt; b &amp;&amp; a &gt; c)
+        printf("Largest = %d", a);
+
+    else if(b &gt; c)
+        printf("Largest = %d", b);
+
+    else
+        printf("Largest = %d", c);
+
+    return 0;
+}
+</pre>
+
+</section>
+
+
+
+<!-- PROGRAM 5 -->
+
+<section class="program">
+
+<div class="program-header">
+
+    <h2>Factorial of a Number</h2>
+
+    <div class="number">05</div>
+
+</div>
+
+
+<pre>
+#include &lt;stdio.h&gt;
+
+int main()
+{
+    int n, i;
+    long long fact = 1;
+
+    printf("Enter a number: ");
+    scanf("%d", &amp;n);
+
+    for(i = 1; i &lt;= n; i++)
+    {
+        fact = fact * i;
+    }
+
+    printf("Factorial = %lld", fact);
+
+    return 0;
+}
+</pre>
+
+</section>
+
+
+
+<!-- PROGRAM 6 -->
+
+<section class="program">
+
+<div class="program-header">
+
+    <h2>Prime Number</h2>
+
+    <div class="number">06</div>
+
+</div>
+
+
+<pre>
+#include &lt;stdio.h&gt;
+
+int main()
+{
+    int n, i, flag = 0;
+
+    printf("Enter a number: ");
+    scanf("%d", &amp;n);
+
+    if(n &lt;= 1)
+        flag = 1;
+
+    for(i = 2; i &lt;= n / 2; i++)
+    {
+        if(n % i == 0)
+        {
+            flag = 1;
+            break;
+        }
+    }
+
+    if(flag == 0)
+        printf("Prime Number");
+    else
+        printf("Not Prime");
+
+    return 0;
+}
+</pre>
+
+</section>
+
+
+
+<!-- PROGRAM 7 -->
+
+<section class="program">
+
+<div class="program-header">
+
+    <h2>Fibonacci Series</h2>
+
+    <div class="number">07</div>
+
+</div>
+
+
+<pre>
+#include &lt;stdio.h&gt;
+
+int main()
+{
+    int n, i;
+    int a = 0, b = 1, c;
+
+    printf("Enter number of terms: ");
+    scanf("%d", &amp;n);
+
+    for(i = 1; i &lt;= n; i++)
+    {
+        printf("%d ", a);
+
+        c = a + b;
+        a = b;
+        b = c;
+    }
+
+    return 0;
+}
+</pre>
+
+</section>
+
+
+
+<!-- PROGRAM 8 -->
+
+<section class="program">
+
+<div class="program-header">
+
+    <h2>Reverse a Number</h2>
+
+    <div class="number">08</div>
+
+</div>
+
+
+<pre>
+#include &lt;stdio.h&gt;
+
+int main()
+{
+    int n, reverse = 0, rem;
+
+    printf("Enter a number: ");
+    scanf("%d", &amp;n);
+
+    while(n != 0)
+    {
+        rem = n % 10;
+
+        reverse = reverse * 10 + rem;
+
+        n = n / 10;
+    }
+
+    printf("Reverse = %d", reverse);
+
+    return 0;
+}
+</pre>
+
+</section>
+
+
+
+<!-- PROGRAM 9 -->
+
+<section class="program">
+
+<div class="program-header">
+
+    <h2>Array Elements</h2>
+
+    <div class="number">09</div>
+
+</div>
+
+
+<pre>
+#include &lt;stdio.h&gt;
+
+int main()
+{
+    int a[5];
+    int i;
+
+    printf("Enter 5 numbers: ");
+
+    for(i = 0; i &lt; 5; i++)
+    {
+        scanf("%d", &amp;a[i]);
+    }
+
+    printf("Array elements: ");
+
+    for(i = 0; i &lt; 5; i++)
+    {
+        printf("%d ", a[i]);
+    }
+
+    return 0;
+}
+</pre>
+
+</section>
+
+
+
+<!-- PROGRAM 10 -->
+
+<section class="program">
+
+<div class="program-header">
+
+    <h2>Swap Two Numbers</h2>
+
+    <div class="number">10</div>
+
+</div>
+
+
+<pre>
+#include &lt;stdio.h&gt;
+
+int main()
+{
+    int a, b, temp;
+
+    printf("Enter two numbers: ");
+    scanf("%d %d", &amp;a, &amp;b);
+
+    temp = a;
+    a = b;
+    b = temp;
+
+    printf("After swapping:\n");
+
+    printf("a = %d\n", a);
+    printf("b = %d", b);
+
+    return 0;
+}
+</pre>
+
+</section>
+
+
+</main>
+
+
+</body>
+
+</html>

@@ -1,0 +1,1206 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0">
+
+<title>CampusX | Notes</title>
+
+<link rel="preconnect"
+      href="https://fonts.googleapis.com">
+
+<link rel="preconnect"
+      href="https://fonts.googleapis.com"
+      crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet">
+
+<link rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+
+<style>
+
+/* =========================
+   RESET
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+/* =========================
+   BODY
+========================= */
+
+body {
+
+    font-family: "Inter", sans-serif;
+
+    background: #f5f7fb;
+
+    color: #0f172a;
+
+    min-height: 100vh;
+}
+
+
+/* =========================
+   NAVBAR
+========================= */
+
+.navbar {
+
+    height: 72px;
+
+    background: white;
+
+    border-bottom: 1px solid #e5e7eb;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    padding: 0 6%;
+}
+
+
+.logo {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    font-family: "Space Grotesk", sans-serif;
+
+    font-size: 24px;
+
+    font-weight: 700;
+}
+
+
+.logo-icon {
+
+    width: 40px;
+
+    height: 40px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border-radius: 12px;
+
+    background: linear-gradient(
+        135deg,
+        #2563eb,
+        #7c3aed
+    );
+
+    color: white;
+}
+
+
+.accent {
+    color: #2563eb;
+}
+
+
+.back-btn {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    color: #64748b;
+
+    text-decoration: none;
+
+    font-size: 12px;
+
+    font-weight: 600;
+
+    transition: .25s ease;
+}
+
+
+.back-btn:hover {
+    color: #2563eb;
+}
+
+
+/* =========================
+   CONTAINER
+========================= */
+
+.container {
+
+    width: min(1150px, 92%);
+
+    margin: 40px auto 60px;
+}
+
+
+/* =========================
+   HEADER
+========================= */
+
+.page-header {
+
+    text-align: center;
+
+    margin-bottom: 35px;
+}
+
+
+.page-badge {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 7px;
+
+    padding: 7px 12px;
+
+    border-radius: 50px;
+
+    background: #eff6ff;
+
+    color: #2563eb;
+
+    font-size: 10px;
+
+    font-weight: 700;
+
+    margin-bottom: 12px;
+}
+
+
+.page-header h1 {
+
+    font-family: "Space Grotesk", sans-serif;
+
+    font-size: 38px;
+
+    margin-bottom: 8px;
+}
+
+
+.page-header h1 span {
+
+    background: linear-gradient(
+        90deg,
+        #2563eb,
+        #7c3aed
+    );
+
+    -webkit-background-clip: text;
+
+    background-clip: text;
+
+    color: transparent;
+}
+
+
+.page-header p {
+
+    color: #64748b;
+
+    font-size: 13px;
+}
+
+
+/* =========================
+   SEARCH
+========================= */
+
+.search-box {
+
+    max-width: 650px;
+
+    margin: 0 auto 35px;
+
+    position: relative;
+}
+
+
+.search-box i {
+
+    position: absolute;
+
+    left: 18px;
+
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    color: #94a3b8;
+}
+
+
+.search-box input {
+
+    width: 100%;
+
+    padding: 15px 20px 15px 48px;
+
+    border-radius: 14px;
+
+    border: 1px solid #e2e8f0;
+
+    background: white;
+
+    outline: none;
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 13px;
+
+    transition: .25s ease;
+
+    box-shadow:
+        0 8px 25px rgba(
+            15,
+            23,
+            42,
+            .04
+        );
+}
+
+
+.search-box input:focus {
+
+    border-color: #93c5fd;
+
+    box-shadow:
+        0 0 0 4px rgba(
+            37,
+            99,
+            235,
+            .08
+        );
+}
+
+
+/* =========================
+   SUBJECT GRID
+========================= */
+
+.subject-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, 1fr);
+
+    gap: 20px;
+}
+
+
+/* =========================
+   CARD
+========================= */
+
+.subject-card {
+
+    background: white;
+
+    border: 1px solid #e5e7eb;
+
+    border-radius: 20px;
+
+    padding: 25px;
+
+    transition: .3s ease;
+
+    box-shadow:
+        0 8px 25px rgba(
+            15,
+            23,
+            42,
+            .04
+        );
+}
+
+
+.subject-card:hover {
+
+    transform: translateY(-5px);
+
+    box-shadow:
+        0 18px 40px rgba(
+            15,
+            23,
+            42,
+            .09
+        );
+
+    border-color: #bfdbfe;
+}
+
+
+/* =========================
+   ICON
+========================= */
+
+.subject-icon {
+
+    width: 52px;
+
+    height: 52px;
+
+    border-radius: 15px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    font-size: 20px;
+
+    margin-bottom: 17px;
+}
+
+
+.blue {
+
+    background: #eff6ff;
+
+    color: #2563eb;
+}
+
+
+.purple {
+
+    background: #f5f3ff;
+
+    color: #7c3aed;
+}
+
+
+.green {
+
+    background: #ecfdf5;
+
+    color: #059669;
+}
+
+
+.orange {
+
+    background: #fff7ed;
+
+    color: #ea580c;
+}
+
+
+/* =========================
+   TEXT
+========================= */
+
+.subject-card h2 {
+
+    font-family: "Space Grotesk", sans-serif;
+
+    font-size: 20px;
+
+    margin-bottom: 6px;
+}
+
+
+.subject-card p {
+
+    color: #64748b;
+
+    font-size: 12px;
+
+    line-height: 1.6;
+
+    margin-bottom: 18px;
+}
+
+
+/* =========================
+   TOPICS
+========================= */
+
+.topic-list {
+
+    display: grid;
+
+    gap: 8px;
+
+    margin-bottom: 18px;
+}
+
+
+.topic {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    padding: 10px 12px;
+
+    border-radius: 10px;
+
+    background: #f8fafc;
+
+    border: 1px solid #e5e7eb;
+
+    text-decoration: none;
+
+    color: #334155;
+
+    font-size: 11px;
+
+    font-weight: 600;
+
+    transition: .25s ease;
+}
+
+
+.topic:hover {
+
+    background: #eff6ff;
+
+    border-color: #bfdbfe;
+
+    color: #2563eb;
+
+    transform: translateX(3px);
+}
+
+
+.topic i {
+
+    font-size: 10px;
+
+    color: #94a3b8;
+}
+
+
+.topic:hover i {
+    color: #2563eb;
+}
+
+
+/* =========================
+   VIEW ALL
+========================= */
+
+.view-all {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 7px;
+
+    padding: 9px 13px;
+
+    border-radius: 9px;
+
+    background: #eff6ff;
+
+    color: #2563eb;
+
+    text-decoration: none;
+
+    font-size: 10px;
+
+    font-weight: 700;
+
+    transition: .25s ease;
+}
+
+
+.view-all:hover {
+
+    background: #2563eb;
+
+    color: white;
+}
+
+
+/* =========================
+   FOOTER INFO
+========================= */
+
+.info-box {
+
+    margin-top: 25px;
+
+    background: white;
+
+    border: 1px dashed #cbd5e1;
+
+    border-radius: 18px;
+
+    padding: 22px;
+
+    text-align: center;
+
+    color: #64748b;
+}
+
+
+.info-box i {
+
+    color: #2563eb;
+
+    margin-right: 7px;
+}
+
+
+.info-box p {
+
+    font-size: 11px;
+
+    margin-top: 6px;
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 700px) {
+
+    .navbar {
+        padding: 0 4%;
+    }
+
+    .subject-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .page-header h1 {
+        font-size: 31px;
+    }
+
+}
+
+
+@media (max-width: 450px) {
+
+    .container {
+
+        width: 94%;
+
+        margin-top: 28px;
+    }
+
+    .logo {
+        font-size: 20px;
+    }
+
+    .logo-icon {
+
+        width: 36px;
+
+        height: 36px;
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<!-- =========================
+     NAVBAR
+========================= -->
+
+<header class="navbar">
+
+
+<div class="logo">
+
+    <div class="logo-icon">
+
+        <i class="fa-solid fa-graduation-cap"></i>
+
+    </div>
+
+    Campus<span class="accent">X</span>
+
+</div>
+
+
+<a href="/study"
+   class="back-btn">
+
+    <i class="fa-solid fa-arrow-left"></i>
+
+    Back to Study Hub
+
+</a>
+
+
+</header>
+
+
+
+<!-- =========================
+     MAIN
+========================= -->
+
+<main class="container">
+
+
+<!-- =========================
+     HEADER
+========================= -->
+
+<section class="page-header">
+
+
+<span class="page-badge">
+
+    <i class="fa-solid fa-book-open"></i>
+
+    SUBJECT NOTES
+
+</span>
+
+
+<h1>
+
+    CampusX <span>Notes</span>
+
+</h1>
+
+
+<p>
+
+    Choose a subject and start
+    studying your important topics.
+
+</p>
+
+
+</section>
+
+
+
+<!-- =========================
+     SEARCH
+========================= -->
+
+<div class="search-box">
+
+    <i class="fa-solid fa-magnifying-glass"></i>
+
+    <input
+        type="text"
+        id="searchInput"
+        placeholder="Search subject or topic..."
+        onkeyup="searchNotes()">
+
+</div>
+
+
+
+<!-- =========================
+     SUBJECT GRID
+========================= -->
+
+<section class="subject-grid"
+         id="subjectGrid">
+
+
+
+<!-- =====================
+     COA
+====================== -->
+
+<div class="subject-card"
+     data-search="coa computer organization architecture">
+
+    <div class="subject-icon blue">
+
+        <i class="fa-solid fa-microchip"></i>
+
+    </div>
+
+
+    <h2>
+        COA
+    </h2>
+
+
+    <p>
+
+        Computer Organization &
+        Architecture notes for
+        exam preparation.
+
+    </p>
+
+
+    <div class="topic-list">
+
+
+        <a href="/coa-basic"
+           class="topic">
+
+            <span>
+                Basic Computer Organization
+            </span>
+
+            <i class="fa-solid fa-arrow-right"></i>
+
+        </a>
+
+
+        <a href="/coa-notes"
+           class="topic">
+
+            <span>
+                COA Unit Notes
+            </span>
+
+            <i class="fa-solid fa-arrow-right"></i>
+
+        </a>
+
+
+        <a href="/coa-notes"
+           class="topic">
+
+            <span>
+                Registers & CPU
+            </span>
+
+            <i class="fa-solid fa-arrow-right"></i>
+
+        </a>
+
+
+        <a href="/coa-notes"
+           class="topic">
+
+            <span>
+                Memory Organization
+            </span>
+
+            <i class="fa-solid fa-arrow-right"></i>
+
+        </a>
+
+
+    </div>
+
+
+    <a href="/coa-notes"
+       class="view-all">
+
+        <i class="fa-solid fa-book"></i>
+
+        View All COA Notes
+
+    </a>
+
+
+</div>
+
+
+
+<!-- =====================
+     C PROGRAMMING
+====================== -->
+
+<div class="subject-card"
+     data-search="c programming language programs loops arrays functions">
+
+    <div class="subject-icon purple">
+
+        <i class="fa-solid fa-code"></i>
+
+    </div>
+
+
+    <h2>
+        C Programming
+    </h2>
+
+
+    <p>
+
+        C language notes,
+        concepts and programming
+        practice material.
+
+    </p>
+
+
+    <div class="topic-list">
+
+
+        <a href="/c-programs"
+           class="topic">
+
+            <span>
+                Basic C Programs
+            </span>
+
+            <i class="fa-solid fa-arrow-right"></i>
+
+        </a>
+
+
+        <a href="/c-programs"
+           class="topic">
+
+            <span>
+                Variables & Data Types
+            </span>
+
+            <i class="fa-solid fa-arrow-right"></i>
+
+        </a>
+
+
+        <a href="/c-programs"
+           class="topic">
+
+            <span>
+                Loops & Conditions
+            </span>
+
+            <i class="fa-solid fa-arrow-right"></i>
+
+        </a>
+
+
+        <a href="/c-programs"
+           class="topic">
+
+            <span>
+                Arrays & Functions
+            </span>
+
+            <i class="fa-solid fa-arrow-right"></i>
+
+        </a>
+
+
+    </div>
+
+
+    <a href="/c-programs"
+       class="view-all">
+
+        <i class="fa-solid fa-code"></i>
+
+        View C Programs
+
+    </a>
+
+
+</div>
+
+
+
+<!-- =====================
+     MATHEMATICS
+====================== -->
+
+<div class="subject-card"
+     data-search="mathematics maths mathematics 2 engineering mathematics">
+
+    <div class="subject-icon green">
+
+        <i class="fa-solid fa-calculator"></i>
+
+    </div>
+
+
+    <h2>
+        Mathematics-II
+    </h2>
+
+
+    <p>
+
+        Engineering Mathematics-II
+        formulas, concepts and
+        exam-oriented notes.
+
+    </p>
+
+
+    <div class="topic-list">
+
+
+        <a href="/notes"
+           class="topic">
+
+            <span>
+                Differential Equations
+            </span>
+
+            <i class="fa-solid fa-arrow-right"></i>
+
+        </a>
+
+
+        <a href="/notes"
+           class="topic">
+
+            <span>
+                Laplace Transform
+            </span>
+
+            <i class="fa-solid fa-arrow-right"></i>
+
+        </a>
+
+
+        <a href="/notes"
+           class="topic">
+
+            <span>
+                Fourier Series
+            </span>
+
+            <i class="fa-solid fa-arrow-right"></i>
+
+        </a>
+
+
+        <a href="/notes"
+           class="topic">
+
+            <span>
+                Important Formulas
+            </span>
+
+            <i class="fa-solid fa-arrow-right"></i>
+
+        </a>
+
+
+    </div>
+
+
+    <a href="/notes"
+       class="view-all">
+
+        <i class="fa-solid fa-calculator"></i>
+
+        View Maths Notes
+
+    </a>
+
+
+</div>
+
+
+
+<!-- =====================
+     CYBER SECURITY
+====================== -->
+
+<div class="subject-card"
+     data-search="cyber security cybersecurity attacks network">
+
+    <div class="subject-icon orange">
+
+        <i class="fa-solid fa-shield-halved"></i>
+
+    </div>
+
+
+    <h2>
+        Cyber Security
+    </h2>
+
+
+    <p>
+
+        Cyber security concepts,
+        attacks, prevention and
+        exam-oriented notes.
+
+    </p>
+
+
+    <div class="topic-list">
+
+
+        <a href="/notes"
+           class="topic">
+
+            <span>
+                Cyber Security Basics
+            </span>
+
+            <i class="fa-solid fa-arrow-right"></i>
+
+        </a>
+
+
+        <a href="/notes"
+           class="topic">
+
+            <span>
+                Phishing & Social Engineering
+            </span>
+
+            <i class="fa-solid fa-arrow-right"></i>
+
+        </a>
+
+
+        <a href="/notes"
+           class="topic">
+
+            <span>
+                Malware & Botnet
+            </span>
+
+            <i class="fa-solid fa-arrow-right"></i>
+
+        </a>
+
+
+        <a href="/notes"
+           class="topic">
+
+            <span>
+                Data Protection
+            </span>
+
+            <i class="fa-solid fa-arrow-right"></i>
+
+        </a>
+
+
+    </div>
+
+
+    <a href="/notes"
+       class="view-all">
+
+        <i class="fa-solid fa-shield-halved"></i>
+
+        View Cyber Notes
+
+    </a>
+
+
+</div>
+
+
+
+</section>
+
+
+
+<!-- =========================
+     INFO
+========================= -->
+
+<section class="info-box">
+
+
+<div>
+
+    <i class="fa-solid fa-circle-info"></i>
+
+    More notes and study material
+    will be added to CampusX.
+
+</div>
+
+
+<p>
+
+    Unit-wise notes • Important topics •
+    Exam preparation material
+
+</p>
+
+
+</section>
+
+
+</main>
+
+
+
+<!-- =========================
+     SEARCH SCRIPT
+========================= -->
+
+<script>
+
+function searchNotes() {
+
+    let input =
+        document
+        .getElementById("searchInput")
+        .value
+        .toLowerCase()
+        .trim();
+
+
+    let cards =
+        document
+        .querySelectorAll(".subject-card");
+
+
+    cards.forEach(function(card) {
+
+        let text =
+            card
+            .getAttribute("data-search")
+            .toLowerCase();
+
+
+        if (text.includes(input)) {
+
+            card.style.display = "block";
+
+        } else {
+
+            card.style.display = "none";
+
+        }
+
+    });
+
+}
+
+</script>
+
+
+</body>
+
+</html>

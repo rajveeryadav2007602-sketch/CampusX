@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>CampusX | Mathematics-II Notes</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+
+<link rel="preconnect"
+      href="https://fonts.gstatic.com"
+      crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet">
+
+<link rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Inter", sans-serif;
+    background: #f5f7fb;
+    color: #0f172a;
+    min-height: 100vh;
+}
+
+.navbar {
+    height: 72px;
+    background: white;
+    border-bottom: 1px solid #e5e7eb;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 0 6%;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.logo-icon {
+    width: 40px;
+    height: 40px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 12px;
+
+    background: linear-gradient(
+        135deg,
+        #059669,
+        #2563eb
+    );
+
+    color: white;
+}
+
+.accent {
+    color: #2563eb;
+}
+
+.back-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    color: #64748b;
+    text-decoration: none;
+
+    font-size: 12px;
+    font-weight: 600;
+
+    transition: .25s ease;
+}
+
+.back-btn:hover {
+    color: #2563eb;
+}
+
+.container {
+    width: min(1100px, 92%);
+    margin: 40px auto 60px;
+}
+
+.page-header {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+
+    padding: 7px 13px;
+
+    border-radius: 50px;
+
+    background: #ecfdf5;
+    color: #059669;
+
+    font-size: 10px;
+    font-weight: 700;
+
+    margin-bottom: 12px;
+}
+
+.page-header h1 {
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 38px;
+    margin-bottom: 8px;
+}
+
+.page-header h1 span {
+    background: linear-gradient(
+        90deg,
+        #059669,
+        #2563eb
+    );
+
+    -webkit-background-clip: text;
+    background-clip: text;
+
+    color: transparent;
+}
+
+.page-header p {
+    color: #64748b;
+    font-size: 13px;
+}
+
+.note-card {
+    background: white;
+
+    border: 1px solid #e5e7eb;
+
+    border-radius: 20px;
+
+    padding: 25px;
+
+    margin-bottom: 20px;
+
+    box-shadow:
+        0 8px 25px rgba(
+            15,
+            23,
+            42,
+            .04
+        );
+
+    transition: .25s ease;
+}
+
+.note-card:hover {
+    border-color: #a7f3d0;
+
+    box-shadow:
+        0 15px 35px rgba(
+            15,
+            23,
+            42,
+            .08
+        );
+}
+
+.note-card h2 {
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 21px;
+    margin-bottom: 12px;
+}
+
+.note-card h3 {
+    font-size: 14px;
+    margin-top: 18px;
+    margin-bottom: 8px;
+}
+
+.note-card p {
+    color: #64748b;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.definition {
+    background: #ecfdf5;
+
+    border-left: 4px solid #059669;
+
+    border-radius: 10px;
+
+    padding: 15px;
+
+    margin-top: 12px;
+
+    color: #475569;
+
+    font-size: 12px;
+
+    line-height: 1.8;
+}
+
+.topic-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, 1fr);
+
+    gap: 10px;
+
+    margin-top: 15px;
+}
+
+.topic {
+    background: #f8fafc;
+
+    border: 1px solid #e5e7eb;
+
+    border-radius: 11px;
+
+    padding: 13px;
+
+    font-size: 11px;
+
+    font-weight: 600;
+
+    color: #334155;
+
+    transition: .2s ease;
+}
+
+.topic:hover {
+    background: #ecfdf5;
+    border-color: #a7f3d0;
+    transform: translateY(-2px);
+}
+
+.formula {
+    background: #f8fafc;
+
+    border: 1px solid #e2e8f0;
+
+    border-radius: 12px;
+
+    padding: 16px;
+
+    margin-top: 12px;
+
+    font-family: Consolas, monospace;
+
+    font-size: 12px;
+
+    color: #334155;
+
+    line-height: 2;
+}
+
+.question {
+    background: #fff7ed;
+
+    border: 1px solid #fed7aa;
+
+    border-radius: 11px;
+
+    padding: 13px 15px;
+
+    margin-top: 9px;
+
+    font-size: 12px;
+
+    color: #7c2d12;
+
+    line-height: 1.6;
+}
+
+.footer {
+    background: white;
+
+    border: 1px dashed #cbd5e1;
+
+    border-radius: 18px;
+
+    padding: 22px;
+
+    text-align: center;
+
+    color: #64748b;
+
+    font-size: 11px;
+
+    margin-top: 25px;
+}
+
+.footer i {
+    color: #059669;
+    margin-right: 6px;
+}
+
+@media (max-width: 700px) {
+
+    .navbar {
+        padding: 0 4%;
+    }
+
+    .page-header h1 {
+        font-size: 30px;
+    }
+
+    .topic-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 450px) {
+
+    .logo {
+        font-size: 20px;
+    }
+
+    .logo-icon {
+        width: 36px;
+        height: 36px;
+    }
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header class="navbar">
+
+    <div class="logo">
+
+        <div class="logo-icon">
+            <i class="fa-solid fa-calculator"></i>
+        </div>
+
+        Campus<span class="accent">X</span>
+
+    </div>
+
+    <a href="/study" class="back-btn">
+
+        <i class="fa-solid fa-arrow-left"></i>
+
+        Back to Study Hub
+
+    </a>
+
+</header>
+
+
+<main class="container">
+
+
+<section class="page-header">
+
+    <span class="badge">
+
+        <i class="fa-solid fa-calculator"></i>
+
+        ENGINEERING MATHEMATICS-II
+
+    </span>
+
+    <h1>
+        Mathematics-<span>II Notes</span>
+    </h1>
+
+    <p>
+        Important formulas, concepts and
+        exam-oriented mathematics notes.
+    </p>
+
+</section>
+
+
+<section class="note-card">
+
+    <h2>1. Differential Equations</h2>
+
+    <div class="definition">
+
+        <strong>Definition:</strong>
+
+        A differential equation is an equation
+        involving a dependent variable and its
+        derivatives with respect to one or more
+        independent variables.
+
+    </div>
+
+    <h3>Important Types</h3>
+
+    <div class="topic-grid">
+
+        <div class="topic">
+            First Order Differential Equation
+        </div>
+
+        <div class="topic">
+            Higher Order Differential Equation
+        </div>
+
+        <div class="topic">
+            Linear Differential Equation
+        </div>
+
+        <div class="topic">
+            Exact Differential Equation
+        </div>
+
+    </div>
+
+</section>
+
+
+<section class="note-card">
+
+    <h2>2. First Order Differential Equation</h2>
+
+    <p>
+        A first order differential equation
+        contains the first derivative of the
+        dependent variable.
+    </p>
+
+    <div class="formula">
+
+        dy/dx + Py = Q
+
+        <br><br>
+
+        Integrating Factor (I.F.)
+
+        <br>
+
+        = e^(∫P dx)
+
+    </div>
+
+</section>
+
+
+<section class="note-card">
+
+    <h2>3. Higher Order Differential Equation</h2>
+
+    <div class="definition">
+
+        A differential equation involving
+        second or higher derivatives is called
+        a higher order differential equation.
+
+    </div>
+
+    <div class="formula">
+
+        d²y/dx² + P(dy/dx) + Qy = R
+
+    </div>
+
+    <h3>Important Terms</h3>
+
+    <div class="topic-grid">
+
+        <div class="topic">
+            Complementary Function
+        </div>
+
+        <div class="topic">
+            Particular Integral
+        </div>
+
+        <div class="topic">
+            Auxiliary Equation
+        </div>
+
+        <div class="topic">
+            General Solution
+        </div>
+
+    </div>
+
+</section>
+
+
+<section class="note-card">
+
+    <h2>4. Partial Differentiation</h2>
+
+    <div class="definition">
+
+        Partial differentiation is used when
+        a function contains two or more
+        independent variables.
+
+    </div>
+
+    <div class="formula">
+
+        If z = f(x,y)
+
+        <br><br>
+
+        ∂z/∂x
+
+        <br>
+
+        means differentiating with respect
+        to x while keeping y constant.
+
+        <br><br>
+
+        ∂z/∂y
+
+        <br>
+
+        means differentiating with respect
+        to y while keeping x constant.
+
+    </div>
+
+</section>
+
+
+<section class="note-card">
+
+    <h2>5. Multiple Integrals</h2>
+
+    <p>
+        Multiple integration is used to find
+        areas, volumes and other quantities
+        involving functions of several variables.
+    </p>
+
+    <div class="topic-grid">
+
+        <div class="topic">
+            Double Integral
+        </div>
+
+        <div class="topic">
+            Triple Integral
+        </div>
+
+        <div class="topic">
+            Area Calculation
+        </div>
+
+        <div class="topic">
+            Volume Calculation
+        </div>
+
+    </div>
+
+</section>
+
+
+<section class="note-card">
+
+    <h2>6. Laplace Transform</h2>
+
+    <div class="definition">
+
+        Laplace Transform converts a function
+        of time into a function of a complex
+        variable and is useful for solving
+        differential equations.
+
+    </div>
+
+    <div class="formula">
+
+        L{f(t)}
+
+        = ∫₀∞ e^(-st) f(t) dt
+
+    </div>
+
+    <h3>Important Results</h3>
+
+    <div class="topic-grid">
+
+        <div class="topic">
+            L{1} = 1/s
+        </div>
+
+        <div class="topic">
+            L{t} = 1/s²
+        </div>
+
+        <div class="topic">
+            L{e^(at)} = 1/(s-a)
+        </div>
+
+        <div class="topic">
+            L{sin at} = a/(s²+a²)
+        </div>
+
+        <div class="topic">
+            L{cos at} = s/(s²+a²)
+        </div>
+
+    </div>
+
+</section>
+
+
+<section class="note-card">
+
+    <h2>7. Inverse Laplace Transform</h2>
+
+    <div class="definition">
+
+        Inverse Laplace Transform is the process
+        of obtaining the original time-domain
+        function from its Laplace transform.
+
+    </div>
+
+    <div class="formula">
+
+        L⁻¹{1/s} = 1
+
+        <br><br>
+
+        L⁻¹{1/(s-a)} = e^(at)
+
+    </div>
+
+</section>
+
+
+<section class="note-card">
+
+    <h2>8. Fourier Series</h2>
+
+    <div class="definition">
+
+        Fourier series represents a periodic
+        function as a sum of sine and cosine
+        functions.
+
+    </div>
+
+    <div class="formula">
+
+        f(x) = a₀/2
+
+        + Σ [aₙ cos(nx) + bₙ sin(nx)]
+
+    </div>
+
+    <h3>Applications</h3>
+
+    <div class="topic-grid">
+
+        <div class="topic">
+            Signal Processing
+        </div>
+
+        <div class="topic">
+            Communication
+        </div>
+
+        <div class="topic">
+            Heat Problems
+        </div>
+
+        <div class="topic">
+            Wave Analysis
+        </div>
+
+    </div>
+
+</section>
+
+
+<section class="note-card">
+
+    <h2>9. Complex Numbers</h2>
+
+    <div class="definition">
+
+        A complex number consists of a real
+        part and an imaginary part.
+
+    </div>
+
+    <div class="formula">
+
+        z = a + ib
+
+        <br><br>
+
+        where i² = -1
+
+    </div>
+
+    <div class="topic-grid">
+
+        <div class="topic">
+            Real Part
+        </div>
+
+        <div class="topic">
+            Imaginary Part
+        </div>
+
+        <div class="topic">
+            Modulus
+        </div>
+
+        <div class="topic">
+            Argument
+        </div>
+
+    </div>
+
+</section>
+
+
+<section class="note-card">
+
+    <h2>10. Important Mathematics-II Questions</h2>
+
+    <div class="question">
+        1. Solve a first order differential equation.
+    </div>
+
+    <div class="question">
+        2. Explain complementary function and particular integral.
+    </div>
+
+    <div class="question">
+        3. Explain partial differentiation with examples.
+    </div>
+
+    <div class="question">
+        4. Evaluate a double integral.
+    </div>
+
+    <div class="question">
+        5. Find the Laplace transform of standard functions.
+    </div>
+
+    <div class="question">
+        6. Find inverse Laplace transforms.
+    </div>
+
+    <div class="question">
+        7. Explain Fourier series.
+    </div>
+
+    <div class="question">
+        8. Explain complex numbers and their properties.
+    </div>
+
+</section>
+
+
+<section class="footer">
+
+    <i class="fa-solid fa-circle-info"></i>
+
+    CampusX — Learn Smart. Prepare Better.
+
+</section>
+
+
+</main>
+
+</body>
+
+</html>

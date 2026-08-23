@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CampusX | Python Notes</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Inter", sans-serif;
+            background: #f5f7fb;
+            color: #0f172a;
+        }
+
+        .navbar {
+            height: 72px;
+            background: white;
+            border-bottom: 1px solid #e5e7eb;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 6%;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #2563eb, #7c3aed);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .accent {
+            color: #2563eb;
+        }
+
+        .back {
+            text-decoration: none;
+            color: #64748b;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .back:hover {
+            color: #2563eb;
+        }
+
+        .container {
+            width: min(1050px, 92%);
+            margin: 40px auto 60px;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #ec4899, #7c3aed);
+            color: white;
+            border-radius: 24px;
+            padding: 35px;
+            margin-bottom: 25px;
+            box-shadow: 0 20px 45px rgba(124, 58, 237, .20);
+        }
+
+        .hero small {
+            opacity: .85;
+            font-size: 11px;
+        }
+
+        .hero h1 {
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 34px;
+            margin: 8px 0;
+        }
+
+        .hero p {
+            font-size: 13px;
+            opacity: .9;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 18px;
+            padding: 24px;
+            transition: .25s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 15px 35px rgba(15, 23, 42, .08);
+        }
+
+        .icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 13px;
+            background: #fdf2f8;
+            color: #db2777;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            margin-bottom: 15px;
+        }
+
+        .card h2 {
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 19px;
+            margin-bottom: 8px;
+        }
+
+        .card p {
+            color: #64748b;
+            font-size: 12px;
+            line-height: 1.7;
+        }
+
+        .topic {
+            margin-top: 12px;
+            padding: 13px;
+            border-radius: 11px;
+            background: #f8fafc;
+            border-left: 3px solid #db2777;
+        }
+
+        .topic strong {
+            font-size: 12px;
+        }
+
+        .topic span {
+            display: block;
+            color: #64748b;
+            font-size: 10px;
+            margin-top: 4px;
+        }
+
+        .footer {
+            text-align: center;
+            color: #94a3b8;
+            font-size: 10px;
+            margin-top: 35px;
+        }
+
+        @media (max-width: 700px) {
+            .grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero h1 {
+                font-size: 28px;
+            }
+
+            .navbar {
+                padding: 0 4%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="navbar">
+
+    <div class="logo">
+        <div class="logo-icon">
+            <i class="fa-brands fa-python"></i>
+        </div>
+
+        Campus<span class="accent">X</span>
+    </div>
+
+    <a href="/study" class="back">
+        <i class="fa-solid fa-arrow-left"></i>
+        Back to Study Hub
+    </a>
+
+</header>
+
+<main class="container">
+
+    <section class="hero">
+
+        <small>
+            <i class="fa-brands fa-python"></i>
+            PROGRAMMING RESOURCE
+        </small>
+
+        <h1>Python Notes 🐍</h1>
+
+        <p>
+            Easy-to-understand Python notes for beginners,
+            programming practice and exam preparation.
+        </p>
+
+    </section>
+
+    <section class="grid">
+
+        <div class="card">
+
+            <div class="icon">
+                <i class="fa-solid fa-book"></i>
+            </div>
+
+            <h2>Python Basics</h2>
+
+            <p>
+                Learn the fundamental concepts of Python
+                programming.
+            </p>
+
+            <div class="topic">
+                <strong>Introduction to Python</strong>
+                <span>Features, applications and Python syntax.</span>
+            </div>
+
+            <div class="topic">
+                <strong>Variables & Data Types</strong>
+                <span>Variables, numbers, strings and Boolean values.</span>
+            </div>
+
+        </div>
+
+        <div class="card">
+
+            <div class="icon">
+                <i class="fa-solid fa-code"></i>
+            </div>
+
+            <h2>Operators</h2>
+
+            <p>
+                Important operators used in Python programs.
+            </p>
+
+            <div class="topic">
+                <strong>Arithmetic Operators</strong>
+                <span>+, -, *, /, %, // and **</span>
+            </div>
+
+            <div class="topic">
+                <strong>Comparison & Logical Operators</strong>
+                <span>Comparison, AND, OR and NOT operations.</span>
+            </div>
+
+        </div>
+
+        <div class="card">
+
+            <div class="icon">
+                <i class="fa-solid fa-code-branch"></i>
+            </div>
+
+            <h2>Conditional Statements</h2>
+
+            <p>
+                Decision-making statements used in Python.
+            </p>
+
+            <div class="topic">
+                <strong>if Statement</strong>
+                <span>Execute code when a condition is true.</span>
+            </div>
+
+            <div class="topic">
+                <strong>if-else & elif</strong>
+                <span>Handle multiple conditions in programs.</span>
+            </div>
+
+        </div>
+
+        <div class="card">
+
+            <div class="icon">
+                <i class="fa-solid fa-repeat"></i>
+            </div>
+
+            <h2>Loops</h2>
+
+            <p>
+                Repetition and iteration in Python programs.
+            </p>
+
+            <div class="topic">
+                <strong>for Loop</strong>
+                <span>Used for iterating over sequences.</span>
+            </div>
+
+            <div class="topic">
+                <strong>while Loop</strong>
+                <span>Repeats statements while a condition is true.</span>
+            </div>
+
+        </div>
+
+        <div class="card">
+
+            <div class="icon">
+                <i class="fa-solid fa-layer-group"></i>
+            </div>
+
+            <h2>Functions</h2>
+
+            <p>
+                Organize reusable blocks of Python code.
+            </p>
+
+            <div class="topic">
+                <strong>Creating Functions</strong>
+                <span>def keyword, parameters and return values.</span>
+            </div>
+
+            <div class="topic">
+                <strong>Built-in Functions</strong>
+                <span>Common functions such as print(), len() and type().</span>
+            </div>
+
+        </div>
+
+        <div class="card">
+
+            <div class="icon">
+                <i class="fa-solid fa-database"></i>
+            </div>
+
+            <h2>Lists & Dictionaries</h2>
+
+            <p>
+                Important Python collection data structures.
+            </p>
+
+            <div class="topic">
+                <strong>Lists</strong>
+                <span>Store multiple values in an ordered collection.</span>
+            </div>
+
+            <div class="topic">
+                <strong>Dictionaries</strong>
+                <span>Store information using key-value pairs.</span>
+            </div>
+
+        </div>
+
+    </section>
+
+    <div class="footer">
+        CampusX • Python Learning Hub • 2026
+    </div>
+
+</main>
+
+</body>
+</html>

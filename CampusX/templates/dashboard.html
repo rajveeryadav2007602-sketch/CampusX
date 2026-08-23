@@ -1,0 +1,2616 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>CampusX | Student Dashboard</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap"
+rel="stylesheet">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+
+/* =========================================================
+   RESET
+========================================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: "Inter", sans-serif;
+    background: #f5f7fb;
+    color: #0f172a;
+    min-height: 100vh;
+}
+
+
+/* =========================================================
+   NAVBAR
+========================================================= */
+
+.navbar {
+    height: 72px;
+
+    background: rgba(255,255,255,.92);
+
+    backdrop-filter: blur(15px);
+
+    border-bottom: 1px solid #e5e7eb;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 0 6%;
+
+    position: sticky;
+    top: 0;
+
+    z-index: 1000;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    font-family: "Space Grotesk", sans-serif;
+
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.logo-icon {
+    width: 40px;
+    height: 40px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 12px;
+
+    background: linear-gradient(
+        135deg,
+        #2563eb,
+        #7c3aed
+    );
+
+    color: white;
+
+    box-shadow:
+        0 8px 20px rgba(37,99,235,.25);
+}
+
+.accent {
+    color: #2563eb;
+}
+
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.student-email {
+    color: #64748b;
+    font-size: 11px;
+}
+
+.logout {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+
+    padding: 10px 15px;
+
+    border-radius: 10px;
+
+    background: #fee2e2;
+    color: #dc2626;
+
+    text-decoration: none;
+
+    font-size: 12px;
+    font-weight: 600;
+
+    transition: .25s ease;
+}
+
+.logout:hover {
+    background: #dc2626;
+    color: white;
+
+    transform: translateY(-1px);
+}
+
+
+/* =========================================================
+   NOTIFICATION
+========================================================= */
+
+.notification-wrapper {
+    position: relative;
+}
+
+.notification-btn {
+    width: 42px;
+    height: 42px;
+
+    border: 1px solid #e5e7eb;
+
+    border-radius: 12px;
+
+    background: white;
+
+    color: #475569;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    cursor: pointer;
+
+    position: relative;
+
+    transition: .25s ease;
+}
+
+.notification-btn:hover {
+    background: #eff6ff;
+
+    color: #2563eb;
+
+    border-color: #bfdbfe;
+}
+
+.notification-btn i {
+    font-size: 16px;
+}
+
+.notification-count {
+    position: absolute;
+
+    top: -5px;
+    right: -5px;
+
+    min-width: 19px;
+    height: 19px;
+
+    padding: 0 5px;
+
+    border-radius: 50px;
+
+    background: #ef4444;
+
+    color: white;
+
+    font-size: 9px;
+
+    font-weight: 800;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 2px solid white;
+}
+
+
+/* =========================================================
+   NOTIFICATION PANEL
+========================================================= */
+
+.notification-panel {
+    position: absolute;
+
+    top: 52px;
+
+    right: 0;
+
+    width: 360px;
+
+    background: white;
+
+    border: 1px solid #e5e7eb;
+
+    border-radius: 18px;
+
+    box-shadow:
+        0 20px 50px rgba(15,23,42,.15);
+
+    overflow: hidden;
+
+    display: none;
+
+    z-index: 5000;
+}
+
+.notification-panel.active {
+    display: block;
+
+    animation: notificationOpen .2s ease;
+}
+
+@keyframes notificationOpen {
+
+    from {
+        opacity: 0;
+        transform: translateY(-8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+
+/* =========================================================
+   NOTIFICATION HEADER
+========================================================= */
+
+.notification-header {
+    padding: 16px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    border-bottom: 1px solid #eef2f7;
+}
+
+.notification-header strong {
+    font-family: "Space Grotesk", sans-serif;
+
+    font-size: 15px;
+}
+
+.notification-header button {
+    border: none;
+
+    background: transparent;
+
+    color: #2563eb;
+
+    font-size: 10px;
+
+    font-weight: 700;
+
+    cursor: pointer;
+}
+
+.notification-header button:hover {
+    text-decoration: underline;
+}
+
+
+/* =========================================================
+   NOTIFICATION ITEM
+========================================================= */
+
+.notification-item {
+    display: flex;
+
+    gap: 12px;
+
+    padding: 15px;
+
+    border-bottom: 1px solid #eef2f7;
+
+    cursor: pointer;
+
+    transition: .2s ease;
+
+    position: relative;
+}
+
+.notification-item:hover {
+    background: #f8fafc;
+}
+
+.notification-item.unread {
+    background: #f8fbff;
+}
+
+.notification-item.unread::after {
+
+    content: "";
+
+    width: 7px;
+    height: 7px;
+
+    border-radius: 50%;
+
+    background: #2563eb;
+
+    position: absolute;
+
+    right: 15px;
+    top: 18px;
+}
+
+.notification-icon {
+
+    width: 42px;
+    height: 42px;
+
+    min-width: 42px;
+
+    border-radius: 12px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+}
+
+.notification-icon.blue {
+    background: #eff6ff;
+    color: #2563eb;
+}
+
+.notification-icon.purple {
+    background: #f5f3ff;
+    color: #7c3aed;
+}
+
+.notification-icon.green {
+    background: #ecfdf5;
+    color: #059669;
+}
+
+.notification-info {
+    flex: 1;
+
+    padding-right: 10px;
+}
+
+.notification-info strong {
+    display: block;
+
+    font-size: 12px;
+
+    margin-bottom: 4px;
+}
+
+.notification-info p {
+    color: #64748b;
+
+    font-size: 10px;
+
+    line-height: 1.5;
+}
+
+.notification-info small {
+    display: block;
+
+    color: #94a3b8;
+
+    font-size: 9px;
+
+    margin-top: 5px;
+}
+
+
+/* =========================================================
+   NO NOTIFICATIONS
+========================================================= */
+
+.no-notifications {
+
+    display: none;
+
+    text-align: center;
+
+    padding: 35px 15px;
+
+    color: #94a3b8;
+}
+
+.no-notifications i {
+
+    font-size: 28px;
+
+    margin-bottom: 10px;
+}
+
+.no-notifications p {
+
+    font-size: 11px;
+}
+
+
+/* =========================================================
+   CONTAINER
+========================================================= */
+
+.container {
+    width: min(1200px, 92%);
+
+    margin: 35px auto 60px;
+}
+
+
+/* =========================================================
+   WELCOME
+========================================================= */
+
+.welcome {
+    position: relative;
+
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            circle at 90% 10%,
+            rgba(255,255,255,.20),
+            transparent 28%
+        ),
+
+        radial-gradient(
+            circle at 10% 100%,
+            rgba(255,255,255,.12),
+            transparent 30%
+        ),
+
+        linear-gradient(
+            135deg,
+            #2563eb,
+            #4f46e5,
+            #7c3aed
+        );
+
+    color: white;
+
+    border-radius: 26px;
+
+    padding: 38px;
+
+    margin-bottom: 22px;
+
+    box-shadow:
+        0 25px 55px rgba(
+            37,
+            99,
+            235,
+            .22
+        );
+}
+
+.welcome-content {
+    position: relative;
+    z-index: 2;
+}
+
+.welcome small {
+    opacity: .85;
+    font-size: 12px;
+}
+
+.welcome h1 {
+    font-family: "Space Grotesk", sans-serif;
+
+    font-size: 36px;
+
+    margin: 8px 0;
+}
+
+.welcome p {
+    opacity: .88;
+
+    font-size: 13px;
+
+    max-width: 600px;
+}
+
+.hero-decoration {
+
+    position: absolute;
+
+    right: 45px;
+
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    width: 130px;
+
+    height: 130px;
+
+    border-radius: 35px;
+
+    background: rgba(255,255,255,.10);
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    font-size: 55px;
+
+    color: rgba(255,255,255,.85);
+
+    border: 1px solid rgba(255,255,255,.15);
+
+    backdrop-filter: blur(10px);
+}
+
+
+/* =========================================================
+   SEARCH
+========================================================= */
+
+.search-section {
+    margin-bottom: 22px;
+}
+
+.search-box {
+
+    background: white;
+
+    border: 1px solid #e5e7eb;
+
+    border-radius: 17px;
+
+    padding: 6px;
+
+    display: flex;
+
+    align-items: center;
+
+    box-shadow:
+        0 8px 25px rgba(
+            15,
+            23,
+            42,
+            .04
+        );
+
+    transition: .25s ease;
+}
+
+.search-box:focus-within {
+
+    border-color: #93c5fd;
+
+    box-shadow:
+        0 0 0 4px rgba(
+            37,
+            99,
+            235,
+            .08
+        );
+}
+
+.search-icon {
+
+    width: 42px;
+
+    height: 42px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    color: #64748b;
+}
+
+.search-box input {
+
+    flex: 1;
+
+    border: none;
+
+    outline: none;
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 13px;
+
+    color: #0f172a;
+
+    background: transparent;
+}
+
+.search-box input::placeholder {
+    color: #94a3b8;
+}
+
+.search-btn {
+
+    border: none;
+
+    padding: 11px 17px;
+
+    border-radius: 11px;
+
+    background: #2563eb;
+
+    color: white;
+
+    font-size: 11px;
+
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition: .25s ease;
+}
+
+.search-btn:hover {
+    background: #1d4ed8;
+}
+
+
+/* =========================================================
+   SEARCH RESULTS
+========================================================= */
+
+.search-results {
+
+    display: none;
+
+    background: white;
+
+    border: 1px solid #e5e7eb;
+
+    border-radius: 15px;
+
+    margin-top: 8px;
+
+    overflow: hidden;
+
+    box-shadow:
+        0 15px 35px rgba(
+            15,
+            23,
+            42,
+            .08
+        );
+}
+
+.search-result {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    padding: 13px 16px;
+
+    text-decoration: none;
+
+    color: #334155;
+
+    border-bottom: 1px solid #eef2f7;
+
+    font-size: 12px;
+
+    transition: .2s ease;
+}
+
+.search-result:last-child {
+    border-bottom: none;
+}
+
+.search-result:hover {
+
+    background: #f8fafc;
+
+    color: #2563eb;
+}
+
+.search-result i {
+
+    width: 34px;
+
+    height: 34px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border-radius: 9px;
+
+    background: #eff6ff;
+
+    color: #2563eb;
+}
+
+
+/* =========================================================
+   PROFILE
+========================================================= */
+
+.profile {
+
+    background: white;
+
+    border: 1px solid #e5e7eb;
+
+    border-radius: 19px;
+
+    padding: 20px 22px;
+
+    margin-bottom: 22px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 15px;
+
+    box-shadow:
+        0 8px 25px rgba(
+            15,
+            23,
+            42,
+            .03
+        );
+}
+
+.profile-left {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 15px;
+}
+
+.profile-icon {
+
+    width: 52px;
+
+    height: 52px;
+
+    border-radius: 50%;
+
+    background: #eff6ff;
+
+    color: #2563eb;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    font-size: 19px;
+}
+
+.profile-info h3 {
+
+    font-size: 15px;
+
+    margin-bottom: 4px;
+}
+
+.profile-info p {
+
+    color: #64748b;
+
+    font-size: 12px;
+}
+
+.profile-badge {
+
+    padding: 7px 11px;
+
+    border-radius: 50px;
+
+    background: #ecfdf5;
+
+    color: #059669;
+
+    font-size: 9px;
+
+    font-weight: 700;
+}
+
+
+/* =========================================================
+   STATS
+========================================================= */
+
+.stats {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, 1fr);
+
+    gap: 18px;
+
+    margin-bottom: 22px;
+}
+
+.stat-card {
+
+    background: white;
+
+    border: 1px solid #e5e7eb;
+
+    border-radius: 18px;
+
+    padding: 21px;
+
+    transition: .25s ease;
+}
+
+.stat-card:hover {
+
+    transform: translateY(-4px);
+
+    border-color: #bfdbfe;
+
+    box-shadow:
+        0 15px 35px rgba(
+            15,
+            23,
+            42,
+            .08
+        );
+}
+
+.stat-icon {
+
+    width: 42px;
+
+    height: 42px;
+
+    border-radius: 12px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    background: #eff6ff;
+
+    color: #2563eb;
+
+    margin-bottom: 14px;
+}
+
+.stat-card h2 {
+
+    font-family: "Space Grotesk", sans-serif;
+
+    font-size: 25px;
+}
+
+.stat-card p {
+
+    color: #64748b;
+
+    font-size: 11px;
+
+    margin-top: 4px;
+}
+
+
+/* =========================================================
+   CONTENT GRID
+========================================================= */
+
+.content-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        1.35fr 1fr;
+
+    gap: 22px;
+
+    margin-bottom: 22px;
+}
+
+.card {
+
+    background: white;
+
+    border: 1px solid #e5e7eb;
+
+    border-radius: 19px;
+
+    padding: 24px;
+
+    box-shadow:
+        0 8px 25px rgba(
+            15,
+            23,
+            42,
+            .03
+        );
+}
+
+.card-header {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    margin-bottom: 18px;
+}
+
+.card-header h3 {
+
+    font-family: "Space Grotesk", sans-serif;
+
+    font-size: 17px;
+}
+
+.card-header h3 i {
+
+    color: #2563eb;
+
+    margin-right: 6px;
+}
+
+.card-header a {
+
+    color: #2563eb;
+
+    font-size: 11px;
+
+    text-decoration: none;
+
+    font-weight: 600;
+}
+
+
+/* =========================================================
+   ASSIGNMENTS
+========================================================= */
+
+.assignment {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 14px;
+
+    padding: 15px 0;
+
+    border-bottom: 1px solid #eef2f7;
+}
+
+.assignment:last-child {
+    border-bottom: none;
+}
+
+.assignment-icon {
+
+    width: 42px;
+
+    height: 42px;
+
+    border-radius: 12px;
+
+    background: #eff6ff;
+
+    color: #2563eb;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+}
+
+.assignment-info {
+
+    flex: 1;
+}
+
+.assignment-info strong {
+    font-size: 13px;
+}
+
+.assignment-info small {
+
+    display: block;
+
+    color: #64748b;
+
+    font-size: 10px;
+
+    margin-top: 4px;
+}
+
+.pending {
+
+    color: #d97706;
+
+    background: #fffbeb;
+
+    padding: 6px 9px;
+
+    border-radius: 7px;
+
+    font-size: 9px;
+
+    font-weight: 700;
+}
+
+
+/* =========================================================
+   EVENTS
+========================================================= */
+
+.event {
+
+    padding: 15px;
+
+    border-radius: 13px;
+
+    background: #f8fafc;
+
+    margin-bottom: 12px;
+
+    transition: .2s ease;
+}
+
+.event:hover {
+
+    background: #eff6ff;
+
+    transform: translateX(3px);
+}
+
+.event strong {
+    font-size: 12px;
+}
+
+.event small {
+
+    display: block;
+
+    color: #64748b;
+
+    margin-top: 6px;
+
+    font-size: 10px;
+}
+
+
+/* =========================================================
+   NOTICE BOARD
+========================================================= */
+
+.notice {
+
+    display: flex;
+
+    gap: 14px;
+
+    padding: 15px 0;
+
+    border-bottom: 1px solid #eef2f7;
+}
+
+.notice:last-child {
+    border-bottom: none;
+}
+
+.notice-icon {
+
+    width: 42px;
+
+    height: 42px;
+
+    border-radius: 12px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+}
+
+.blue {
+
+    background: #eff6ff;
+
+    color: #2563eb;
+}
+
+.purple {
+
+    background: #f5f3ff;
+
+    color: #7c3aed;
+}
+
+.green {
+
+    background: #ecfdf5;
+
+    color: #059669;
+}
+
+.notice-info {
+
+    flex: 1;
+}
+
+.notice-info strong {
+    font-size: 13px;
+}
+
+.notice-info p {
+
+    color: #64748b;
+
+    font-size: 11px;
+
+    margin-top: 4px;
+}
+
+.notice-info small {
+
+    display: block;
+
+    color: #94a3b8;
+
+    font-size: 10px;
+
+    margin-top: 6px;
+}
+
+
+/* =========================================================
+   QUICK ACTIONS
+========================================================= */
+
+.quick-title {
+
+    margin-top: 22px;
+
+    margin-bottom: 13px;
+
+    font-family: "Space Grotesk", sans-serif;
+
+    font-size: 17px;
+}
+
+.quick-actions {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, 1fr);
+
+    gap: 15px;
+}
+
+.quick-action {
+
+    background: white;
+
+    border: 1px solid #e5e7eb;
+
+    border-radius: 16px;
+
+    padding: 20px;
+
+    text-decoration: none;
+
+    color: #0f172a;
+
+    transition: .25s ease;
+}
+
+.quick-action:hover {
+
+    transform: translateY(-4px);
+
+    border-color: #bfdbfe;
+
+    box-shadow:
+        0 12px 30px rgba(
+            15,
+            23,
+            42,
+            .07
+        );
+}
+
+.quick-action i {
+
+    width: 40px;
+
+    height: 40px;
+
+    border-radius: 11px;
+
+    background: #eff6ff;
+
+    color: #2563eb;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    margin-bottom: 12px;
+}
+
+.quick-action strong {
+
+    display: block;
+
+    font-size: 12px;
+}
+
+.quick-action span {
+
+    display: block;
+
+    color: #64748b;
+
+    font-size: 10px;
+
+    margin-top: 4px;
+}
+
+
+/* =========================================================
+   FOOTER
+========================================================= */
+
+.footer {
+
+    text-align: center;
+
+    color: #94a3b8;
+
+    font-size: 10px;
+
+    margin-top: 40px;
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 900px) {
+
+    .stats {
+
+        grid-template-columns:
+            repeat(2, 1fr);
+    }
+
+    .content-grid {
+
+        grid-template-columns: 1fr;
+    }
+
+    .quick-actions {
+
+        grid-template-columns:
+            repeat(2, 1fr);
+    }
+
+    .hero-decoration {
+        display: none;
+    }
+}
+
+
+@media (max-width: 600px) {
+
+    .student-email {
+        display: none;
+    }
+
+    .navbar {
+        padding: 0 4%;
+    }
+
+    .container {
+        width: 94%;
+    }
+
+    .welcome {
+        padding: 28px 22px;
+    }
+
+    .welcome h1 {
+        font-size: 27px;
+    }
+
+    .profile {
+        align-items: flex-start;
+    }
+
+    .profile-badge {
+        display: none;
+    }
+
+    .stats {
+
+        grid-template-columns: 1fr 1fr;
+
+        gap: 12px;
+    }
+
+    .stat-card {
+        padding: 17px;
+    }
+
+    .quick-actions {
+
+        grid-template-columns: 1fr 1fr;
+
+        gap: 10px;
+    }
+
+    .quick-action {
+        padding: 16px;
+    }
+
+    .notification-panel {
+
+        position: fixed;
+
+        top: 65px;
+
+        right: 4%;
+
+        width: 92%;
+
+        max-width: 350px;
+    }
+}
+
+</style>
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     NAVBAR
+===================================================== -->
+
+<header class="navbar">
+
+    <div class="logo">
+
+        <div class="logo-icon">
+
+            <i class="fa-solid fa-graduation-cap"></i>
+
+        </div>
+
+        Campus<span class="accent">X</span>
+
+    </div>
+
+
+    <div class="nav-actions">
+
+
+        <!-- =================================================
+             NOTIFICATION BUTTON
+        ================================================== -->
+
+        <div class="notification-wrapper">
+
+            <button
+                class="notification-btn"
+                id="notificationButton"
+                onclick="toggleNotifications()">
+
+                <i class="fa-solid fa-bell"></i>
+
+                <span
+                    class="notification-count"
+                    id="notificationCount">
+                    3
+                </span>
+
+            </button>
+
+
+            <!-- =============================================
+                 NOTIFICATION PANEL
+            ============================================== -->
+
+            <div
+                class="notification-panel"
+                id="notificationPanel">
+
+
+                <div class="notification-header">
+
+                    <strong>
+                        Notifications
+                    </strong>
+
+                    <button
+                        onclick="markAllRead()">
+
+                        Mark all read
+
+                    </button>
+
+                </div>
+
+
+                <!-- NOTIFICATION 1 -->
+
+                <div
+                    class="notification-item unread"
+                    onclick="openNotification(this)">
+
+                    <div class="notification-icon blue">
+
+                        <i class="fa-solid fa-file-lines"></i>
+
+                    </div>
+
+                    <div class="notification-info">
+
+                        <strong>
+                            New Assignment
+                        </strong>
+
+                        <p>
+                            COA assignment has been added.
+                        </p>
+
+                        <small>
+                            Just now
+                        </small>
+
+                    </div>
+
+                </div>
+
+
+                <!-- NOTIFICATION 2 -->
+
+                <div
+                    class="notification-item unread"
+                    onclick="openNotification(this)">
+
+                    <div class="notification-icon purple">
+
+                        <i class="fa-solid fa-calendar-days"></i>
+
+                    </div>
+
+                    <div class="notification-info">
+
+                        <strong>
+                            Upcoming Event
+                        </strong>
+
+                        <p>
+                            AI & Future Technology seminar on 25 August.
+                        </p>
+
+                        <small>
+                            1 hour ago
+                        </small>
+
+                    </div>
+
+                </div>
+
+
+                <!-- NOTIFICATION 3 -->
+
+                <div
+                    class="notification-item unread"
+                    onclick="openNotification(this)">
+
+                    <div class="notification-icon green">
+
+                        <i class="fa-solid fa-bullhorn"></i>
+
+                    </div>
+
+                    <div class="notification-info">
+
+                        <strong>
+                            Campus Notice
+                        </strong>
+
+                        <p>
+                            Mid-Semester Examination schedule published.
+                        </p>
+
+                        <small>
+                            Today
+                        </small>
+
+                    </div>
+
+                </div>
+
+
+                <!-- NO NOTIFICATIONS -->
+
+                <div
+                    class="no-notifications"
+                    id="noNotifications">
+
+                    <i class="fa-regular fa-bell-slash"></i>
+
+                    <p>
+                        No new notifications
+                    </p>
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+
+        <!-- EMAIL -->
+
+        <span class="student-email">
+            {{ student_email }}
+        </span>
+
+
+        <!-- LOGOUT -->
+
+        <a
+            href="/logout"
+            class="logout">
+
+            <i class="fa-solid fa-right-from-bracket"></i>
+
+            Logout
+
+        </a>
+
+    </div>
+
+</header>
+
+
+
+<main class="container">
+
+
+<!-- =====================================================
+     WELCOME
+===================================================== -->
+
+<section class="welcome">
+
+    <div class="welcome-content">
+
+        <small>
+            Student Portal • CampusX 👋
+        </small>
+
+        <h1>
+            Welcome, {{ student_name }}!
+        </h1>
+
+        <p>
+            Your smart campus dashboard is ready.
+            Continue learning, explore your notes,
+            and stay on top of your academic journey.
+        </p>
+
+    </div>
+
+
+    <div class="hero-decoration">
+
+        <i class="fa-solid fa-graduation-cap"></i>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     SEARCH
+===================================================== -->
+
+<section class="search-section">
+
+    <div class="search-box">
+
+        <div class="search-icon">
+
+            <i class="fa-solid fa-magnifying-glass"></i>
+
+        </div>
+
+
+        <input
+            type="text"
+            id="searchInput"
+            placeholder="Search subjects, notes, resources..."
+            autocomplete="off"
+        >
+
+
+        <button
+            class="search-btn"
+            onclick="performSearch()">
+
+            Search
+
+        </button>
+
+    </div>
+
+
+    <div
+        class="search-results"
+        id="searchResults">
+
+
+        <a
+            href="/study"
+            class="search-result"
+            data-search="study hub notes resources subjects">
+
+            <i class="fa-solid fa-book-open"></i>
+
+            <span>
+
+                <strong>
+                    Study Hub
+                </strong>
+
+                <br>
+
+                Notes & Resources
+
+            </span>
+
+        </a>
+
+
+        <a
+            href="/coa-notes"
+            class="search-result"
+            data-search="coa computer organization architecture notes">
+
+            <i class="fa-solid fa-microchip"></i>
+
+            <span>
+
+                <strong>
+                    COA Notes
+                </strong>
+
+                <br>
+
+                Computer Organization & Architecture
+
+            </span>
+
+        </a>
+
+
+        <a
+            href="/coa-basic"
+            class="search-result"
+            data-search="basic computer computer organization coa">
+
+            <i class="fa-solid fa-desktop"></i>
+
+            <span>
+
+                <strong>
+                    Basic Computer
+                </strong>
+
+                <br>
+
+                COA Basic Computer Notes
+
+            </span>
+
+        </a>
+
+
+        <a
+            href="/c-notes"
+            class="search-result"
+            data-search="c programming c language programs coding">
+
+            <i class="fa-solid fa-code"></i>
+
+            <span>
+
+                <strong>
+                    C Programming
+                </strong>
+
+                <br>
+
+                C Language Notes & Programs
+
+            </span>
+
+        </a>
+
+
+        <a
+            href="/maths-notes"
+            class="search-result"
+            data-search="mathematics maths math mathematics 2 maths 2">
+
+            <i class="fa-solid fa-calculator"></i>
+
+            <span>
+
+                <strong>
+                    Mathematics-II
+                </strong>
+
+                <br>
+
+                Notes & Important Questions
+
+            </span>
+
+        </a>
+
+
+        <a
+            href="/cyber-notes"
+            class="search-result"
+            data-search="cyber security cyber security notes">
+
+            <i class="fa-solid fa-shield-halved"></i>
+
+            <span>
+
+                <strong>
+                    Cyber Security
+                </strong>
+
+                <br>
+
+                Security Notes & Questions
+
+            </span>
+
+        </a>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     PROFILE
+===================================================== -->
+
+<section class="profile">
+
+    <div class="profile-left">
+
+        <div class="profile-icon">
+
+            <i class="fa-solid fa-user"></i>
+
+        </div>
+
+
+        <div class="profile-info">
+
+            <h3>
+                {{ student_name }}
+            </h3>
+
+            <p>
+                {{ student_email }}
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <span class="profile-badge">
+
+        <i class="fa-solid fa-circle-check"></i>
+
+        ACTIVE STUDENT
+
+    </span>
+
+</section>
+
+
+
+<!-- =====================================================
+     STATS
+===================================================== -->
+
+<section class="stats">
+
+
+    <div class="stat-card">
+
+        <div class="stat-icon">
+
+            <i class="fa-solid fa-book"></i>
+
+        </div>
+
+        <h2>
+            12
+        </h2>
+
+        <p>
+            My Courses
+        </p>
+
+    </div>
+
+
+    <div class="stat-card">
+
+        <div class="stat-icon">
+
+            <i class="fa-solid fa-list-check"></i>
+
+        </div>
+
+        <h2>
+            08
+        </h2>
+
+        <p>
+            Assignments
+        </p>
+
+    </div>
+
+
+    <div class="stat-card">
+
+        <div class="stat-icon">
+
+            <i class="fa-solid fa-calendar-days"></i>
+
+        </div>
+
+        <h2>
+            04
+        </h2>
+
+        <p>
+            Upcoming Events
+        </p>
+
+    </div>
+
+
+    <div class="stat-card">
+
+        <div class="stat-icon">
+
+            <i class="fa-solid fa-chart-line"></i>
+
+        </div>
+
+        <h2>
+            78%
+        </h2>
+
+        <p>
+            Semester Progress
+        </p>
+
+    </div>
+
+
+</section>
+
+
+
+<!-- =====================================================
+     ASSIGNMENTS + EVENTS
+===================================================== -->
+
+<section class="content-grid">
+
+
+    <!-- ASSIGNMENTS -->
+
+    <div class="card">
+
+        <div class="card-header">
+
+            <h3>
+
+                <i class="fa-solid fa-list-check"></i>
+
+                Recent Assignments
+
+            </h3>
+
+            <a href="/study">
+                Study Hub
+            </a>
+
+        </div>
+
+
+        <div class="assignment">
+
+            <div class="assignment-icon">
+
+                <i class="fa-solid fa-microchip"></i>
+
+            </div>
+
+
+            <div class="assignment-info">
+
+                <strong>
+                    COA Assignment
+                </strong>
+
+                <small>
+                    Due tomorrow
+                </small>
+
+            </div>
+
+
+            <span class="pending">
+                Pending
+            </span>
+
+        </div>
+
+
+        <div class="assignment">
+
+            <div class="assignment-icon">
+
+                <i class="fa-solid fa-code"></i>
+
+            </div>
+
+
+            <div class="assignment-info">
+
+                <strong>
+                    C Programming
+                </strong>
+
+                <small>
+                    Due 28 August
+                </small>
+
+            </div>
+
+
+            <span class="pending">
+                Pending
+            </span>
+
+        </div>
+
+
+        <div class="assignment">
+
+            <div class="assignment-icon">
+
+                <i class="fa-solid fa-calculator"></i>
+
+            </div>
+
+
+            <div class="assignment-info">
+
+                <strong>
+                    Mathematics-II
+                </strong>
+
+                <small>
+                    Due 30 August
+                </small>
+
+            </div>
+
+
+            <span class="pending">
+                Pending
+            </span>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- EVENTS -->
+
+    <div class="card">
+
+        <div class="card-header">
+
+            <h3>
+
+                <i class="fa-solid fa-calendar-days"></i>
+
+                Upcoming Events
+
+            </h3>
+
+            <a href="/study">
+                Explore
+            </a>
+
+        </div>
+
+
+        <div class="event">
+
+            <strong>
+                🤖 AI & Future Technology
+            </strong>
+
+            <small>
+                25 August • Seminar Hall
+            </small>
+
+        </div>
+
+
+        <div class="event">
+
+            <strong>
+                💻 Campus Innovation Challenge
+            </strong>
+
+            <small>
+                02 September • Innovation Lab
+            </small>
+
+        </div>
+
+
+        <div class="event">
+
+            <strong>
+                🚀 Tech Workshop
+            </strong>
+
+            <small>
+                10 September • Computer Lab
+            </small>
+
+        </div>
+
+    </div>
+
+
+</section>
+
+
+
+<!-- =====================================================
+     CAMPUS NOTICES
+===================================================== -->
+
+<section class="card">
+
+    <div class="card-header">
+
+        <h3>
+
+            <i class="fa-solid fa-bullhorn"></i>
+
+            Campus Notices
+
+        </h3>
+
+        <a href="/study">
+            Study Hub
+        </a>
+
+    </div>
+
+
+    <div class="notice">
+
+        <div class="notice-icon blue">
+
+            <i class="fa-solid fa-file-lines"></i>
+
+        </div>
+
+
+        <div class="notice-info">
+
+            <strong>
+                Mid-Semester Examination
+            </strong>
+
+            <p>
+                Examination schedule has been published.
+            </p>
+
+            <small>
+
+                <i class="fa-regular fa-clock"></i>
+
+                18 August 2026
+
+            </small>
+
+        </div>
+
+    </div>
+
+
+    <div class="notice">
+
+        <div class="notice-icon purple">
+
+            <i class="fa-solid fa-book"></i>
+
+        </div>
+
+
+        <div class="notice-info">
+
+            <strong>
+                Assignment Submission
+            </strong>
+
+            <p>
+                Submit your pending assignments on time.
+            </p>
+
+            <small>
+
+                <i class="fa-regular fa-clock"></i>
+
+                17 August 2026
+
+            </small>
+
+        </div>
+
+    </div>
+
+
+    <div class="notice">
+
+        <div class="notice-icon green">
+
+            <i class="fa-solid fa-calendar-days"></i>
+
+        </div>
+
+
+        <div class="notice-info">
+
+            <strong>
+                Tech Fest 2026
+            </strong>
+
+            <p>
+                Student registrations are now open.
+            </p>
+
+            <small>
+
+                <i class="fa-regular fa-clock"></i>
+
+                15 August 2026
+
+            </small>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     QUICK ACTIONS
+===================================================== -->
+
+<h3 class="quick-title">
+    Quick Access
+</h3>
+
+
+<section class="quick-actions">
+
+
+    <a
+        href="/study"
+        class="quick-action">
+
+        <i class="fa-solid fa-book-open"></i>
+
+        <strong>
+            Study Hub
+        </strong>
+
+        <span>
+            Notes & Resources
+        </span>
+
+    </a>
+
+
+    <a
+        href="/notes"
+        class="quick-action">
+
+        <i class="fa-solid fa-file-lines"></i>
+
+        <strong>
+            Notes
+        </strong>
+
+        <span>
+            Study Material
+        </span>
+
+    </a>
+
+
+    <a
+        href="/study"
+        class="quick-action">
+
+        <i class="fa-solid fa-layer-group"></i>
+
+        <strong>
+            Subjects
+        </strong>
+
+        <span>
+            Explore Subjects
+        </span>
+
+    </a>
+
+
+    <a
+        href="/logout"
+        class="quick-action">
+
+        <i class="fa-solid fa-right-from-bracket"></i>
+
+        <strong>
+            Logout
+        </strong>
+
+        <span>
+            End Session
+        </span>
+
+    </a>
+
+
+</section>
+
+
+
+<!-- =====================================================
+     FOOTER
+===================================================== -->
+
+<div class="footer">
+
+    CampusX • Smart Student Hub • 2026
+
+</div>
+
+
+</main>
+
+
+
+<script>
+
+/* =========================================================
+   SEARCH FUNCTION
+========================================================= */
+
+const searchInput =
+    document.getElementById("searchInput");
+
+const searchResults =
+    document.getElementById("searchResults");
+
+const results =
+    document.querySelectorAll(".search-result");
+
+
+function performSearch() {
+
+    const query =
+        searchInput.value
+        .toLowerCase()
+        .trim();
+
+
+    if (query === "") {
+
+        searchResults.style.display = "none";
+
+        return;
+
+    }
+
+
+    let found = false;
+
+
+    results.forEach(function(result) {
+
+        const searchableText =
+            result
+            .getAttribute("data-search")
+            .toLowerCase();
+
+
+        if (
+            searchableText.includes(query)
+        ) {
+
+            result.style.display = "flex";
+
+            found = true;
+
+        } else {
+
+            result.style.display = "none";
+
+        }
+
+    });
+
+
+    searchResults.style.display =
+        found ? "block" : "none";
+
+}
+
+
+/* =========================================================
+   LIVE SEARCH
+========================================================= */
+
+searchInput.addEventListener(
+    "input",
+    performSearch
+);
+
+
+/* =========================================================
+   ENTER KEY SEARCH
+========================================================= */
+
+searchInput.addEventListener(
+    "keydown",
+    function(event) {
+
+        if (event.key === "Enter") {
+
+            performSearch();
+
+        }
+
+    }
+);
+
+
+
+/* =========================================================
+   NOTIFICATION SYSTEM
+========================================================= */
+
+const notificationPanel =
+    document.getElementById(
+        "notificationPanel"
+    );
+
+const notificationCount =
+    document.getElementById(
+        "notificationCount"
+    );
+
+const notificationItems =
+    document.querySelectorAll(
+        ".notification-item"
+    );
+
+const noNotifications =
+    document.getElementById(
+        "noNotifications"
+    );
+
+
+/* =========================================================
+   OPEN / CLOSE NOTIFICATION PANEL
+========================================================= */
+
+function toggleNotifications() {
+
+    notificationPanel.classList.toggle(
+        "active"
+    );
+
+}
+
+
+/* =========================================================
+   OPEN SINGLE NOTIFICATION
+========================================================= */
+
+function openNotification(item) {
+
+    item.classList.remove(
+        "unread"
+    );
+
+    updateNotificationCount();
+
+}
+
+
+/* =========================================================
+   MARK ALL AS READ
+========================================================= */
+
+function markAllRead() {
+
+    notificationItems.forEach(
+        function(item) {
+
+            item.classList.remove(
+                "unread"
+            );
+
+        }
+    );
+
+    updateNotificationCount();
+
+}
+
+
+/* =========================================================
+   UPDATE NOTIFICATION COUNT
+========================================================= */
+
+function updateNotificationCount() {
+
+    const unreadCount =
+        document.querySelectorAll(
+            ".notification-item.unread"
+        ).length;
+
+
+    if (unreadCount > 0) {
+
+        notificationCount.textContent =
+            unreadCount;
+
+        notificationCount.style.display =
+            "flex";
+
+        noNotifications.style.display =
+            "none";
+
+    } else {
+
+        notificationCount.style.display =
+            "none";
+
+        noNotifications.style.display =
+            "block";
+
+    }
+
+}
+
+
+/* =========================================================
+   CLOSE NOTIFICATION WHEN CLICKING OUTSIDE
+========================================================= */
+
+document.addEventListener(
+    "click",
+    function(event) {
+
+        const wrapper =
+            document.querySelector(
+                ".notification-wrapper"
+            );
+
+
+        if (
+            wrapper &&
+            !wrapper.contains(
+                event.target
+            )
+        ) {
+
+            notificationPanel.classList.remove(
+                "active"
+            );
+
+        }
+
+    }
+);
+
+
+/* =========================================================
+   INITIALIZE NOTIFICATIONS
+========================================================= */
+
+updateNotificationCount();
+
+</script>
+
+
+</body>
+
+</html>
+```

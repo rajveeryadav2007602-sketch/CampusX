@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>CampusX | C Programming Notes</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+
+<link rel="preconnect"
+      href="https://fonts.gstatic.com"
+      crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet">
+
+<link rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Inter", sans-serif;
+    background: #f5f7fb;
+    color: #0f172a;
+    min-height: 100vh;
+}
+
+.navbar {
+    height: 72px;
+    background: white;
+    border-bottom: 1px solid #e5e7eb;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 0 6%;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.logo-icon {
+    width: 40px;
+    height: 40px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 12px;
+
+    background: linear-gradient(
+        135deg,
+        #7c3aed,
+        #2563eb
+    );
+
+    color: white;
+}
+
+.accent {
+    color: #2563eb;
+}
+
+.back-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    color: #64748b;
+    text-decoration: none;
+
+    font-size: 12px;
+    font-weight: 600;
+
+    transition: .25s ease;
+}
+
+.back-btn:hover {
+    color: #2563eb;
+}
+
+.container {
+    width: min(1100px, 92%);
+    margin: 40px auto 60px;
+}
+
+.page-header {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+
+    padding: 7px 13px;
+
+    border-radius: 50px;
+
+    background: #f5f3ff;
+    color: #7c3aed;
+
+    font-size: 10px;
+    font-weight: 700;
+
+    margin-bottom: 12px;
+}
+
+.page-header h1 {
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 38px;
+    margin-bottom: 8px;
+}
+
+.page-header h1 span {
+    background: linear-gradient(
+        90deg,
+        #7c3aed,
+        #2563eb
+    );
+
+    -webkit-background-clip: text;
+    background-clip: text;
+
+    color: transparent;
+}
+
+.page-header p {
+    color: #64748b;
+    font-size: 13px;
+}
+
+.note-card {
+    background: white;
+
+    border: 1px solid #e5e7eb;
+
+    border-radius: 20px;
+
+    padding: 25px;
+
+    margin-bottom: 20px;
+
+    box-shadow:
+        0 8px 25px rgba(
+            15,
+            23,
+            42,
+            .04
+        );
+
+    transition: .25s ease;
+}
+
+.note-card:hover {
+    border-color: #ddd6fe;
+
+    box-shadow:
+        0 15px 35px rgba(
+            15,
+            23,
+            42,
+            .08
+        );
+}
+
+.note-card h2 {
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 21px;
+    margin-bottom: 12px;
+}
+
+.note-card h3 {
+    font-size: 14px;
+    margin-top: 18px;
+    margin-bottom: 8px;
+}
+
+.note-card p {
+    color: #64748b;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.definition {
+    background: #f5f3ff;
+
+    border-left: 4px solid #7c3aed;
+
+    border-radius: 10px;
+
+    padding: 15px;
+
+    margin-top: 12px;
+
+    color: #475569;
+
+    font-size: 12px;
+
+    line-height: 1.8;
+}
+
+.topic-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, 1fr);
+
+    gap: 10px;
+
+    margin-top: 15px;
+}
+
+.topic {
+    background: #f8fafc;
+
+    border: 1px solid #e5e7eb;
+
+    border-radius: 11px;
+
+    padding: 13px;
+
+    font-size: 11px;
+
+    font-weight: 600;
+
+    color: #334155;
+
+    transition: .2s ease;
+}
+
+.topic:hover {
+    background: #f5f3ff;
+    border-color: #ddd6fe;
+    transform: translateY(-2px);
+}
+
+.code-box {
+    background: #0f172a;
+
+    color: #e2e8f0;
+
+    border-radius: 12px;
+
+    padding: 18px;
+
+    margin-top: 14px;
+
+    overflow-x: auto;
+
+    font-family: Consolas, monospace;
+
+    font-size: 12px;
+
+    line-height: 1.7;
+}
+
+.syntax {
+    background: #f8fafc;
+
+    border: 1px solid #e2e8f0;
+
+    border-radius: 12px;
+
+    padding: 15px;
+
+    margin-top: 12px;
+
+    font-family: Consolas, monospace;
+
+    font-size: 12px;
+
+    color: #334155;
+
+    line-height: 1.8;
+}
+
+.question {
+    background: #fff7ed;
+
+    border: 1px solid #fed7aa;
+
+    border-radius: 11px;
+
+    padding: 13px 15px;
+
+    margin-top: 9px;
+
+    font-size: 12px;
+
+    color: #7c2d12;
+
+    line-height: 1.6;
+}
+
+.footer {
+    background: white;
+
+    border: 1px dashed #cbd5e1;
+
+    border-radius: 18px;
+
+    padding: 22px;
+
+    text-align: center;
+
+    color: #64748b;
+
+    font-size: 11px;
+
+    margin-top: 25px;
+}
+
+.footer i {
+    color: #7c3aed;
+    margin-right: 6px;
+}
+
+@media (max-width: 700px) {
+
+    .navbar {
+        padding: 0 4%;
+    }
+
+    .page-header h1 {
+        font-size: 30px;
+    }
+
+    .topic-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 450px) {
+
+    .logo {
+        font-size: 20px;
+    }
+
+    .logo-icon {
+        width: 36px;
+        height: 36px;
+    }
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header class="navbar">
+
+    <div class="logo">
+
+        <div class="logo-icon">
+            <i class="fa-solid fa-code"></i>
+        </div>
+
+        Campus<span class="accent">X</span>
+
+    </div>
+
+    <a href="/study" class="back-btn">
+
+        <i class="fa-solid fa-arrow-left"></i>
+
+        Back to Study Hub
+
+    </a>
+
+</header>
+
+
+<main class="container">
+
+
+<section class="page-header">
+
+    <span class="badge">
+
+        <i class="fa-solid fa-code"></i>
+
+        PROGRAMMING STUDY MATERIAL
+
+    </span>
+
+    <h1>
+        C <span>Programming Notes</span>
+    </h1>
+
+    <p>
+        Easy C programming notes, concepts,
+        syntax, programs and exam questions.
+    </p>
+
+</section>
+
+
+<section class="note-card">
+
+    <h2>1. Introduction to C</h2>
+
+    <div class="definition">
+
+        <strong>Definition:</strong>
+
+        C is a general-purpose, procedural
+        programming language used to develop
+        system software and applications.
+
+    </div>
+
+    <h3>Features of C</h3>
+
+    <div class="topic-grid">
+
+        <div class="topic">Simple</div>
+
+        <div class="topic">Fast</div>
+
+        <div class="topic">Portable</div>
+
+        <div class="topic">Structured</div>
+
+        <div class="topic">Middle-level Language</div>
+
+        <div class="topic">Rich Library</div>
+
+    </div>
+
+</section>
+
+
+<section class="note-card">
+
+    <h2>2. Basic Structure of C Program</h2>
+
+    <div class="code-box">
+
+#include &lt;stdio.h&gt;
+
+int main()
+{
+    printf("Hello World");
+
+    return 0;
+}
+
+    </div>
+
+    <h3>Important Parts</h3>
+
+    <div class="topic-grid">
+
+        <div class="topic">
+            Header File
+        </div>
+
+        <div class="topic">
+            main() Function
+        </div>
+
+        <div class="topic">
+            Statements
+        </div>
+
+        <div class="topic">
+            return 0
+        </div>
+
+    </div>
+
+</section>
+
+
+<section class="note-card">
+
+    <h2>3. Variables and Data Types</h2>
+
+    <div class="definition">
+
+        A variable is a named memory location
+        used to store a value.
+
+    </div>
+
+    <h3>Common Data Types</h3>
+
+    <div class="topic-grid">
+
+        <div class="topic">
+            int — Integer
+        </div>
+
+        <div class="topic">
+            float — Decimal
+        </div>
+
+        <div class="topic">
+            char — Character
+        </div>
+
+        <div class="topic">
+            double — Large Decimal
+        </div>
+
+    </div>
+
+    <div class="syntax">
+
+        int age = 20;
+
+        <br>
+
+        float marks = 85.5;
+
+        <br>
+
+        char grade = 'A';
+
+    </div>
+
+</section>
+
+
+<section class="note-card">
+
+    <h2>4. Operators in C</h2>
+
+    <p>
+        Operators are symbols used to perform
+        operations on values and variables.
+    </p>
+
+    <div class="topic-grid">
+
+        <div class="topic">
+            Arithmetic Operators
+        </div>
+
+        <div class="topic">
+            Relational Operators
+        </div>
+
+        <div class="topic">
+            Logical Operators
+        </div>
+
+        <div class="topic">
+            Assignment Operators
+        </div>
+
+        <div class="topic">
+            Increment / Decrement
+        </div>
+
+        <div class="topic">
+            Conditional Operator
+        </div>
+
+    </div>
+
+</section>
+
+
+<section class="note-card">
+
+    <h2>5. Conditional Statements</h2>
+
+    <p>
+        Conditional statements are used to make
+        decisions in a program.
+    </p>
+
+    <h3>if Statement</h3>
+
+    <div class="code-box">
+
+#include &lt;stdio.h&gt;
+
+int main()
+{
+    int age = 20;
+
+    if(age >= 18)
+    {
+        printf("Adult");
+    }
+
+    return 0;
+}
+
+    </div>
+
+    <h3>Types</h3>
+
+    <div class="topic-grid">
+
+        <div class="topic">
+            if
+        </div>
+
+        <div class="topic">
+            if-else
+        </div>
+
+        <div class="topic">
+            else-if
+        </div>
+
+        <div class="topic">
+            switch
+        </div>
+
+    </div>
+
+</section>
+
+
+<section class="note-card">
+
+    <h2>6. Loops in C</h2>
+
+    <div class="definition">
+
+        Loops are used to execute a block of
+        statements repeatedly.
+
+    </div>
+
+    <div class="topic-grid">
+
+        <div class="topic">
+            for Loop
+        </div>
+
+        <div class="topic">
+            while Loop
+        </div>
+
+        <div class="topic">
+            do-while Loop
+        </div>
+
+    </div>
+
+    <h3>Example: for Loop</h3>
+
+    <div class="code-box">
+
+#include &lt;stdio.h&gt;
+
+int main()
+{
+    int i;
+
+    for(i = 1; i <= 5; i++)
+    {
+        printf("%d\n", i);
+    }
+
+    return 0;
+}
+
+    </div>
+
+</section>
+
+
+<section class="note-card">
+
+    <h2>7. Arrays</h2>
+
+    <div class="definition">
+
+        An array is a collection of elements
+        of the same data type stored in
+        continuous memory locations.
+
+    </div>
+
+    <div class="syntax">
+
+        int numbers[5];
+
+    </div>
+
+    <h3>Example</h3>
+
+    <div class="code-box">
+
+#include &lt;stdio.h&gt;
+
+int main()
+{
+    int a[5] = {10,20,30,40,50};
+
+    printf("%d", a[0]);
+
+    return 0;
+}
+
+    </div>
+
+</section>
+
+
+<section class="note-card">
+
+    <h2>8. Functions</h2>
+
+    <div class="definition">
+
+        A function is a block of code designed
+        to perform a particular task.
+
+    </div>
+
+    <h3>Example</h3>
+
+    <div class="code-box">
+
+#include &lt;stdio.h&gt;
+
+void hello()
+{
+    printf("Hello");
+}
+
+int main()
+{
+    hello();
+
+    return 0;
+}
+
+    </div>
+
+</section>
+
+
+<section class="note-card">
+
+    <h2>9. Pointers</h2>
+
+    <div class="definition">
+
+        A pointer is a variable that stores
+        the memory address of another variable.
+
+    </div>
+
+    <div class="syntax">
+
+        int x = 10;
+
+        <br>
+
+        int *p = &amp;x;
+
+    </div>
+
+</section>
+
+
+<section class="note-card">
+
+    <h2>10. Strings</h2>
+
+    <p>
+        A string is a sequence of characters
+        terminated by the null character
+        '\0'.
+    </p>
+
+    <div class="code-box">
+
+#include &lt;stdio.h&gt;
+
+int main()
+{
+    char name[] = "CampusX";
+
+    printf("%s", name);
+
+    return 0;
+}
+
+    </div>
+
+</section>
+
+
+<section class="note-card">
+
+    <h2>⭐ Important C Programming Questions</h2>
+
+    <div class="question">
+        1. Explain the features of C language.
+    </div>
+
+    <div class="question">
+        2. Explain different data types in C.
+    </div>
+
+    <div class="question">
+        3. Explain operators in C with examples.
+    </div>
+
+    <div class="question">
+        4. Explain conditional statements.
+    </div>
+
+    <div class="question">
+        5. Explain different types of loops.
+    </div>
+
+    <div class="question">
+        6. What is an array? Explain with example.
+    </div>
+
+    <div class="question">
+        7. What is a function? Explain its types.
+    </div>
+
+    <div class="question">
+        8. What is a pointer? Explain with example.
+    </div>
+
+    <div class="question">
+        9. Explain strings in C.
+    </div>
+
+</section>
+
+
+<section class="footer">
+
+    <i class="fa-solid fa-circle-info"></i>
+
+    CampusX — Learn Smart. Prepare Better.
+
+</section>
+
+
+</main>
+
+</body>
+
+</html>

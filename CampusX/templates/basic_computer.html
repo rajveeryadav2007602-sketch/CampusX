@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>CampusX | Basic Computer Organization</title>
+
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Inter", sans-serif;
+    background: #f5f7fb;
+    color: #0f172a;
+}
+
+.navbar {
+    height: 72px;
+    background: white;
+    border-bottom: 1px solid #e5e7eb;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 0 6%;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.logo-icon {
+    width: 40px;
+    height: 40px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 12px;
+
+    background: linear-gradient(
+        135deg,
+        #2563eb,
+        #7c3aed
+    );
+
+    color: white;
+}
+
+.accent {
+    color: #2563eb;
+}
+
+.back-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    color: #64748b;
+    text-decoration: none;
+
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.back-btn:hover {
+    color: #2563eb;
+}
+
+.container {
+    width: min(1000px, 92%);
+    margin: 40px auto 60px;
+}
+
+.header {
+    background: white;
+    border: 1px solid #e5e7eb;
+    border-radius: 22px;
+
+    padding: 30px;
+
+    margin-bottom: 22px;
+}
+
+.badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+
+    padding: 7px 12px;
+
+    border-radius: 50px;
+
+    background: #eff6ff;
+    color: #2563eb;
+
+    font-size: 10px;
+    font-weight: 800;
+
+    margin-bottom: 14px;
+}
+
+.header h1 {
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 34px;
+    margin-bottom: 8px;
+}
+
+.header p {
+    color: #64748b;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.topic {
+    background: white;
+    border: 1px solid #e5e7eb;
+    border-radius: 20px;
+
+    padding: 28px;
+
+    margin-bottom: 18px;
+}
+
+.topic h2 {
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 21px;
+
+    margin-bottom: 12px;
+}
+
+.topic p {
+    color: #475569;
+    font-size: 12px;
+    line-height: 1.7;
+
+    margin-bottom: 15px;
+}
+
+.topic ul {
+    padding-left: 20px;
+}
+
+.topic li {
+    color: #475569;
+    font-size: 12px;
+    margin-bottom: 9px;
+}
+
+.highlight {
+    background: #eff6ff;
+    border-left: 4px solid #2563eb;
+
+    padding: 15px;
+
+    border-radius: 10px;
+
+    color: #334155;
+    font-size: 12px;
+
+    margin-top: 15px;
+}
+
+@media (max-width: 600px) {
+
+    .navbar {
+        padding: 0 4%;
+    }
+
+    .header h1 {
+        font-size: 28px;
+    }
+
+    .topic {
+        padding: 22px;
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header class="navbar">
+
+    <div class="logo">
+
+        <div class="logo-icon">
+            <i class="fa-solid fa-graduation-cap"></i>
+        </div>
+
+        Campus<span class="accent">X</span>
+
+    </div>
+
+    <a href="/coa-notes" class="back-btn">
+
+        <i class="fa-solid fa-arrow-left"></i>
+
+        Back to COA Notes
+
+    </a>
+
+</header>
+
+
+<main class="container">
+
+
+    <section class="header">
+
+        <span class="badge">
+
+            <i class="fa-solid fa-microchip"></i>
+
+            COA • UNIT 1
+
+        </span>
+
+        <h1>
+            Basic Computer Organization
+        </h1>
+
+        <p>
+            Learn the basic structure, components
+            and working of a computer system.
+        </p>
+
+    </section>
+
+
+    <section class="topic">
+
+        <h2>
+            1. What is Computer Organization?
+        </h2>
+
+        <p>
+            Computer Organization describes how the
+            different hardware components of a computer
+            are connected and how they work together.
+        </p>
+
+        <div class="highlight">
+
+            <strong>Exam Point:</strong>
+
+            Computer organization mainly deals with
+            the operational structure and implementation
+            of a computer system.
+
+        </div>
+
+    </section>
+
+
+    <section class="topic">
+
+        <h2>
+            2. Main Components of a Computer
+        </h2>
+
+        <p>
+            A basic computer system consists of several
+            important components.
+        </p>
+
+        <ul>
+
+            <li>
+                <strong>Input Unit:</strong>
+                Accepts data and instructions.
+            </li>
+
+            <li>
+                <strong>Memory Unit:</strong>
+                Stores data and instructions.
+            </li>
+
+            <li>
+                <strong>CPU:</strong>
+                Processes data and controls operations.
+            </li>
+
+            <li>
+                <strong>Output Unit:</strong>
+                Provides the processed result.
+            </li>
+
+        </ul>
+
+    </section>
+
+
+    <section class="topic">
+
+        <h2>
+            3. Central Processing Unit (CPU)
+        </h2>
+
+        <p>
+            CPU is the main processing unit of a computer.
+            It executes instructions and controls the
+            operations of the system.
+        </p>
+
+        <ul>
+
+            <li>
+                Arithmetic Logic Unit (ALU)
+            </li>
+
+            <li>
+                Control Unit (CU)
+            </li>
+
+            <li>
+                Registers
+            </li>
+
+        </ul>
+
+    </section>
+
+
+    <section class="topic">
+
+        <h2>
+            4. Important Registers
+        </h2>
+
+        <p>
+            Registers are small and fast storage locations
+            inside the CPU.
+        </p>
+
+        <ul>
+
+            <li>
+                Program Counter (PC)
+            </li>
+
+            <li>
+                Instruction Register (IR)
+            </li>
+
+            <li>
+                Memory Address Register (MAR)
+            </li>
+
+            <li>
+                Memory Data Register (MDR)
+            </li>
+
+        </ul>
+
+    </section>
+
+
+</main>
+
+</body>
+
+</html>

@@ -1,0 +1,1271 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CampusX | Python Programs</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Inter", sans-serif;
+            background: #f5f7fb;
+            color: #0f172a;
+            min-height: 100vh;
+        }
+
+        /* =========================
+           NAVBAR
+        ========================= */
+
+        .navbar {
+            height: 72px;
+            background: white;
+            border-bottom: 1px solid #e5e7eb;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            padding: 0 6%;
+
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 12px;
+
+            background: linear-gradient(
+                135deg,
+                #2563eb,
+                #7c3aed
+            );
+
+            color: white;
+        }
+
+        .accent {
+            color: #2563eb;
+        }
+
+        .back-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+
+            color: #64748b;
+            text-decoration: none;
+
+            font-size: 12px;
+            font-weight: 600;
+
+            transition: .25s ease;
+        }
+
+        .back-btn:hover {
+            color: #2563eb;
+        }
+
+        /* =========================
+           CONTAINER
+        ========================= */
+
+        .container {
+            width: min(1150px, 92%);
+            margin: 40px auto 60px;
+        }
+
+        /* =========================
+           HEADER
+        ========================= */
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+
+            padding: 7px 13px;
+
+            border-radius: 50px;
+
+            background: #fdf2f8;
+            color: #db2777;
+
+            font-size: 10px;
+            font-weight: 700;
+
+            margin-bottom: 13px;
+        }
+
+        .page-header h1 {
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 38px;
+            margin-bottom: 8px;
+        }
+
+        .page-header h1 span {
+            background: linear-gradient(
+                90deg,
+                #db2777,
+                #7c3aed
+            );
+
+            -webkit-background-clip: text;
+            background-clip: text;
+
+            color: transparent;
+        }
+
+        .page-header p {
+            color: #64748b;
+            font-size: 13px;
+        }
+
+        /* =========================
+           SEARCH
+        ========================= */
+
+        .search-box {
+            max-width: 650px;
+            margin: 0 auto 30px;
+
+            position: relative;
+        }
+
+        .search-box i {
+            position: absolute;
+
+            left: 18px;
+            top: 50%;
+
+            transform: translateY(-50%);
+
+            color: #94a3b8;
+        }
+
+        .search-box input {
+            width: 100%;
+
+            padding: 15px 18px 15px 48px;
+
+            border: 1px solid #e2e8f0;
+            border-radius: 14px;
+
+            outline: none;
+
+            background: white;
+
+            font-family: "Inter", sans-serif;
+            font-size: 13px;
+
+            transition: .25s ease;
+        }
+
+        .search-box input:focus {
+            border-color: #f9a8d4;
+
+            box-shadow:
+                0 0 0 4px #fdf2f8;
+        }
+
+        /* =========================
+           PROGRAM GRID
+        ========================= */
+
+        .program-grid {
+            display: grid;
+
+            grid-template-columns:
+                repeat(2, 1fr);
+
+            gap: 20px;
+        }
+
+        /* =========================
+           PROGRAM CARD
+        ========================= */
+
+        .program-card {
+            background: white;
+
+            border: 1px solid #e5e7eb;
+            border-radius: 20px;
+
+            padding: 23px;
+
+            transition: .3s ease;
+
+            box-shadow:
+                0 8px 25px
+                rgba(15, 23, 42, .04);
+        }
+
+        .program-card:hover {
+            transform: translateY(-5px);
+
+            border-color: #f9a8d4;
+
+            box-shadow:
+                0 18px 40px
+                rgba(15, 23, 42, .09);
+        }
+
+        .program-top {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+
+            margin-bottom: 18px;
+        }
+
+        .program-icon {
+            width: 48px;
+            height: 48px;
+
+            flex-shrink: 0;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 13px;
+
+            background: #fdf2f8;
+            color: #db2777;
+
+            font-size: 18px;
+        }
+
+        .program-title h2 {
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 17px;
+        }
+
+        .program-title span {
+            display: block;
+
+            color: #94a3b8;
+
+            font-size: 9px;
+
+            margin-top: 3px;
+        }
+
+        .program-card p {
+            color: #64748b;
+
+            font-size: 11px;
+
+            line-height: 1.6;
+
+            margin-bottom: 15px;
+        }
+
+        /* =========================
+           CODE BOX
+        ========================= */
+
+        .code-box {
+            background: #0f172a;
+
+            border-radius: 13px;
+
+            padding: 15px;
+
+            overflow-x: auto;
+
+            margin-bottom: 13px;
+        }
+
+        .code-box pre {
+            margin: 0;
+
+            color: #e2e8f0;
+
+            font-family:
+                Consolas,
+                "Courier New",
+                monospace;
+
+            font-size: 11px;
+
+            line-height: 1.65;
+
+            white-space: pre;
+        }
+
+        /* =========================
+           COPY BUTTON
+        ========================= */
+
+        .copy-btn {
+            border: none;
+
+            display: inline-flex;
+
+            align-items: center;
+
+            gap: 7px;
+
+            padding: 8px 11px;
+
+            border-radius: 8px;
+
+            background: #fdf2f8;
+
+            color: #db2777;
+
+            font-size: 10px;
+
+            font-weight: 700;
+
+            cursor: pointer;
+
+            transition: .25s ease;
+        }
+
+        .copy-btn:hover {
+            background: #db2777;
+            color: white;
+        }
+
+        /* =========================
+           LEVEL
+        ========================= */
+
+        .level {
+            display: inline-block;
+
+            padding: 5px 8px;
+
+            border-radius: 7px;
+
+            background: #ecfdf5;
+
+            color: #059669;
+
+            font-size: 8px;
+
+            font-weight: 700;
+
+            margin-left: 7px;
+        }
+
+        /* =========================
+           FOOTER INFO
+        ========================= */
+
+        .info-box {
+            margin-top: 25px;
+
+            background: white;
+
+            border: 1px dashed #cbd5e1;
+
+            border-radius: 18px;
+
+            padding: 22px;
+
+            text-align: center;
+
+            color: #64748b;
+        }
+
+        .info-box i {
+            color: #db2777;
+            margin-right: 6px;
+        }
+
+        .info-box p {
+            font-size: 11px;
+            margin-top: 7px;
+        }
+
+        /* =========================
+           MOBILE
+        ========================= */
+
+        @media (max-width: 750px) {
+
+            .program-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .page-header h1 {
+                font-size: 31px;
+            }
+
+            .navbar {
+                padding: 0 4%;
+            }
+        }
+
+        @media (max-width: 450px) {
+
+            .container {
+                width: 94%;
+                margin-top: 28px;
+            }
+
+            .logo {
+                font-size: 20px;
+            }
+
+            .logo-icon {
+                width: 36px;
+                height: 36px;
+            }
+
+            .back-btn {
+                font-size: 10px;
+            }
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<!-- =========================
+     NAVBAR
+========================= -->
+
+<header class="navbar">
+
+    <div class="logo">
+
+        <div class="logo-icon">
+
+            <i class="fa-brands fa-python"></i>
+
+        </div>
+
+        Campus<span class="accent">X</span>
+
+    </div>
+
+
+    <a href="/study" class="back-btn">
+
+        <i class="fa-solid fa-arrow-left"></i>
+
+        Back to Study Hub
+
+    </a>
+
+</header>
+
+
+<!-- =========================
+     MAIN
+========================= -->
+
+<main class="container">
+
+
+    <!-- HEADER -->
+
+    <section class="page-header">
+
+        <span class="badge">
+
+            <i class="fa-solid fa-code"></i>
+
+            PYTHON PROGRAMMING
+
+        </span>
+
+
+        <h1>
+
+            Python <span>Programs</span>
+
+        </h1>
+
+
+        <p>
+
+            Beginner-friendly programs for practice,
+            assignments and exams.
+
+        </p>
+
+    </section>
+
+
+    <!-- SEARCH -->
+
+    <div class="search-box">
+
+        <i class="fa-solid fa-magnifying-glass"></i>
+
+        <input
+            type="text"
+            id="programSearch"
+            placeholder="Search Python program..."
+            onkeyup="searchPrograms()">
+
+    </div>
+
+
+    <!-- PROGRAM GRID -->
+
+    <section class="program-grid" id="programGrid">
+
+
+        <!-- PROGRAM 1 -->
+
+        <div class="program-card">
+
+            <div class="program-top">
+
+                <div class="program-icon">
+
+                    <i class="fa-solid fa-play"></i>
+
+                </div>
+
+                <div class="program-title">
+
+                    <h2>Hello World</h2>
+
+                    <span>Program 01</span>
+
+                </div>
+
+            </div>
+
+
+            <p>
+
+                Simple Python program to display
+                Hello World on the screen.
+
+                <span class="level">
+                    BEGINNER
+                </span>
+
+            </p>
+
+
+            <div class="code-box">
+
+<pre>print("Hello World")</pre>
+
+            </div>
+
+
+            <button
+                class="copy-btn"
+                onclick="copyCode(this)">
+
+                <i class="fa-regular fa-copy"></i>
+
+                Copy Code
+
+            </button>
+
+        </div>
+
+
+        <!-- PROGRAM 2 -->
+
+        <div class="program-card">
+
+            <div class="program-top">
+
+                <div class="program-icon">
+
+                    <i class="fa-solid fa-plus"></i>
+
+                </div>
+
+                <div class="program-title">
+
+                    <h2>Add Two Numbers</h2>
+
+                    <span>Program 02</span>
+
+                </div>
+
+            </div>
+
+
+            <p>
+
+                Take two numbers from the user
+                and calculate their sum.
+
+                <span class="level">
+                    BEGINNER
+                </span>
+
+            </p>
+
+
+            <div class="code-box">
+
+<pre>a = int(input("Enter first number: "))
+b = int(input("Enter second number: "))
+
+sum = a + b
+
+print("Sum =", sum)</pre>
+
+            </div>
+
+
+            <button
+                class="copy-btn"
+                onclick="copyCode(this)">
+
+                <i class="fa-regular fa-copy"></i>
+
+                Copy Code
+
+            </button>
+
+        </div>
+
+
+        <!-- PROGRAM 3 -->
+
+        <div class="program-card">
+
+            <div class="program-top">
+
+                <div class="program-icon">
+
+                    <i class="fa-solid fa-arrow-right-arrow-left"></i>
+
+                </div>
+
+                <div class="program-title">
+
+                    <h2>Swap Two Numbers</h2>
+
+                    <span>Program 03</span>
+
+                </div>
+
+            </div>
+
+
+            <p>
+
+                Swap the values of two variables
+                using Python.
+
+                <span class="level">
+                    BEGINNER
+                </span>
+
+            </p>
+
+
+            <div class="code-box">
+
+<pre>a = 10
+b = 20
+
+a, b = b, a
+
+print("a =", a)
+print("b =", b)</pre>
+
+            </div>
+
+
+            <button
+                class="copy-btn"
+                onclick="copyCode(this)">
+
+                <i class="fa-regular fa-copy"></i>
+
+                Copy Code
+
+            </button>
+
+        </div>
+
+
+        <!-- PROGRAM 4 -->
+
+        <div class="program-card">
+
+            <div class="program-top">
+
+                <div class="program-icon">
+
+                    <i class="fa-solid fa-calculator"></i>
+
+                </div>
+
+                <div class="program-title">
+
+                    <h2>Simple Calculator</h2>
+
+                    <span>Program 04</span>
+
+                </div>
+
+            </div>
+
+
+            <p>
+
+                Perform addition, subtraction,
+                multiplication and division.
+
+                <span class="level">
+                    BEGINNER
+                </span>
+
+            </p>
+
+
+            <div class="code-box">
+
+<pre>a = float(input("Enter first number: "))
+b = float(input("Enter second number: "))
+
+print("Addition =", a + b)
+print("Subtraction =", a - b)
+print("Multiplication =", a * b)
+print("Division =", a / b)</pre>
+
+            </div>
+
+
+            <button
+                class="copy-btn"
+                onclick="copyCode(this)">
+
+                <i class="fa-regular fa-copy"></i>
+
+                Copy Code
+
+            </button>
+
+        </div>
+
+
+        <!-- PROGRAM 5 -->
+
+        <div class="program-card">
+
+            <div class="program-top">
+
+                <div class="program-icon">
+
+                    <i class="fa-solid fa-check"></i>
+
+                </div>
+
+                <div class="program-title">
+
+                    <h2>Even or Odd</h2>
+
+                    <span>Program 05</span>
+
+                </div>
+
+            </div>
+
+
+            <p>
+
+                Check whether a given number
+                is even or odd.
+
+                <span class="level">
+                    BEGINNER
+                </span>
+
+            </p>
+
+
+            <div class="code-box">
+
+<pre>num = int(input("Enter a number: "))
+
+if num % 2 == 0:
+    print("Even number")
+else:
+    print("Odd number")</pre>
+
+            </div>
+
+
+            <button
+                class="copy-btn"
+                onclick="copyCode(this)">
+
+                <i class="fa-regular fa-copy"></i>
+
+                Copy Code
+
+            </button>
+
+        </div>
+
+
+        <!-- PROGRAM 6 -->
+
+        <div class="program-card">
+
+            <div class="program-top">
+
+                <div class="program-icon">
+
+                    <i class="fa-solid fa-arrow-up"></i>
+
+                </div>
+
+                <div class="program-title">
+
+                    <h2>Largest of Three Numbers</h2>
+
+                    <span>Program 06</span>
+
+                </div>
+
+            </div>
+
+
+            <p>
+
+                Find the largest number among
+                three given numbers.
+
+                <span class="level">
+                    BEGINNER
+                </span>
+
+            </p>
+
+
+            <div class="code-box">
+
+<pre>a = 10
+b = 25
+c = 15
+
+largest = max(a, b, c)
+
+print("Largest =", largest)</pre>
+
+            </div>
+
+
+            <button
+                class="copy-btn"
+                onclick="copyCode(this)">
+
+                <i class="fa-regular fa-copy"></i>
+
+                Copy Code
+
+            </button>
+
+        </div>
+
+
+        <!-- PROGRAM 7 -->
+
+        <div class="program-card">
+
+            <div class="program-top">
+
+                <div class="program-icon">
+
+                    <i class="fa-solid fa-repeat"></i>
+
+                </div>
+
+                <div class="program-title">
+
+                    <h2>Multiplication Table</h2>
+
+                    <span>Program 07</span>
+
+                </div>
+
+            </div>
+
+
+            <p>
+
+                Print the multiplication table
+                of a number using a loop.
+
+                <span class="level">
+                    INTERMEDIATE
+                </span>
+
+            </p>
+
+
+            <div class="code-box">
+
+<pre>num = int(input("Enter a number: "))
+
+for i in range(1, 11):
+    print(num, "x", i, "=", num * i)</pre>
+
+            </div>
+
+
+            <button
+                class="copy-btn"
+                onclick="copyCode(this)">
+
+                <i class="fa-regular fa-copy"></i>
+
+                Copy Code
+
+            </button>
+
+        </div>
+
+
+        <!-- PROGRAM 8 -->
+
+        <div class="program-card">
+
+            <div class="program-top">
+
+                <div class="program-icon">
+
+                    <i class="fa-solid fa-star"></i>
+
+                </div>
+
+                <div class="program-title">
+
+                    <h2>Factorial of a Number</h2>
+
+                    <span>Program 08</span>
+
+                </div>
+
+            </div>
+
+
+            <p>
+
+                Calculate the factorial of a
+                number using a loop.
+
+                <span class="level">
+                    INTERMEDIATE
+                </span>
+
+            </p>
+
+
+            <div class="code-box">
+
+<pre>num = int(input("Enter a number: "))
+
+factorial = 1
+
+for i in range(1, num + 1):
+    factorial *= i
+
+print("Factorial =", factorial)</pre>
+
+            </div>
+
+
+            <button
+                class="copy-btn"
+                onclick="copyCode(this)">
+
+                <i class="fa-regular fa-copy"></i>
+
+                Copy Code
+
+            </button>
+
+        </div>
+
+
+        <!-- PROGRAM 9 -->
+
+        <div class="program-card">
+
+            <div class="program-top">
+
+                <div class="program-icon">
+
+                    <i class="fa-solid fa-recycle"></i>
+
+                </div>
+
+                <div class="program-title">
+
+                    <h2>Reverse a Number</h2>
+
+                    <span>Program 09</span>
+
+                </div>
+
+            </div>
+
+
+            <p>
+
+                Reverse the digits of a number
+                using a simple Python approach.
+
+                <span class="level">
+                    INTERMEDIATE
+                </span>
+
+            </p>
+
+
+            <div class="code-box">
+
+<pre>num = input("Enter a number: ")
+
+reverse = num[::-1]
+
+print("Reverse =", reverse)</pre>
+
+            </div>
+
+
+            <button
+                class="copy-btn"
+                onclick="copyCode(this)">
+
+                <i class="fa-regular fa-copy"></i>
+
+                Copy Code
+
+            </button>
+
+        </div>
+
+
+        <!-- PROGRAM 10 -->
+
+        <div class="program-card">
+
+            <div class="program-top">
+
+                <div class="program-icon">
+
+                    <i class="fa-solid fa-magnifying-glass"></i>
+
+                </div>
+
+                <div class="program-title">
+
+                    <h2>Prime Number</h2>
+
+                    <span>Program 10</span>
+
+                </div>
+
+            </div>
+
+
+            <p>
+
+                Check whether a given number
+                is prime or not.
+
+                <span class="level">
+                    INTERMEDIATE
+                </span>
+
+            </p>
+
+
+            <div class="code-box">
+
+<pre>num = int(input("Enter a number: "))
+
+if num &lt; 2:
+    print("Not Prime")
+else:
+    for i in range(2, num):
+        if num % i == 0:
+            print("Not Prime")
+            break
+    else:
+        print("Prime Number")</pre>
+
+            </div>
+
+
+            <button
+                class="copy-btn"
+                onclick="copyCode(this)">
+
+                <i class="fa-regular fa-copy"></i>
+
+                Copy Code
+
+            </button>
+
+        </div>
+
+
+    </section>
+
+
+    <!-- INFO -->
+
+    <section class="info-box">
+
+        <div>
+
+            <i class="fa-solid fa-lightbulb"></i>
+
+            Practice these programs in VS Code.
+
+        </div>
+
+        <p>
+
+            More Python programs, OOP concepts,
+            functions, lists, dictionaries and projects
+            can be added later.
+
+        </p>
+
+    </section>
+
+
+</main>
+
+
+<!-- =========================
+     JAVASCRIPT
+========================= -->
+
+<script>
+
+function searchPrograms() {
+
+    let input =
+        document
+        .getElementById("programSearch")
+        .value
+        .toLowerCase();
+
+    let cards =
+        document
+        .querySelectorAll(".program-card");
+
+
+    cards.forEach(function(card) {
+
+        let text =
+            card.innerText.toLowerCase();
+
+
+        if (text.includes(input)) {
+
+            card.style.display = "";
+
+        } else {
+
+            card.style.display = "none";
+
+        }
+
+    });
+
+}
+
+
+/* =========================
+   COPY CODE
+========================= */
+
+function copyCode(button) {
+
+    let card =
+        button.closest(".program-card");
+
+    let code =
+        card.querySelector("pre").innerText;
+
+
+    navigator.clipboard.writeText(code)
+        .then(function() {
+
+            let oldText =
+                button.innerHTML;
+
+            button.innerHTML =
+                '<i class="fa-solid fa-check"></i> Copied!';
+
+
+            setTimeout(function() {
+
+                button.innerHTML = oldText;
+
+            }, 1500);
+
+        })
+        .catch(function() {
+
+            alert("Code copy nahi ho paya.");
+
+        });
+
+}
+
+</script>
+
+
+</body>
+</html>

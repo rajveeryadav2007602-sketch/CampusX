@@ -1,0 +1,1176 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>CampusX | COA Notes</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+
+<link rel="preconnect"
+      href="https://fonts.gstatic.com"
+      crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet">
+
+<link rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+
+/* =========================
+   RESET
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+/* =========================
+   BODY
+========================= */
+
+body {
+    font-family: "Inter", sans-serif;
+    background: #f5f7fb;
+    color: #0f172a;
+    min-height: 100vh;
+}
+
+
+/* =========================
+   NAVBAR
+========================= */
+
+.navbar {
+    height: 72px;
+    background: white;
+    border-bottom: 1px solid #e5e7eb;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 0 6%;
+}
+
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 24px;
+    font-weight: 700;
+}
+
+
+.logo-icon {
+    width: 40px;
+    height: 40px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 12px;
+
+    background: linear-gradient(
+        135deg,
+        #2563eb,
+        #7c3aed
+    );
+
+    color: white;
+}
+
+
+.accent {
+    color: #2563eb;
+}
+
+
+.back-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    color: #64748b;
+    text-decoration: none;
+
+    font-size: 12px;
+    font-weight: 600;
+
+    transition: .25s ease;
+}
+
+
+.back-btn:hover {
+    color: #2563eb;
+}
+
+
+/* =========================
+   CONTAINER
+========================= */
+
+.container {
+    width: min(1100px, 92%);
+    margin: 40px auto 60px;
+}
+
+
+/* =========================
+   HEADER
+========================= */
+
+.page-header {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+
+.badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+
+    padding: 7px 13px;
+
+    border-radius: 50px;
+
+    background: #eff6ff;
+    color: #2563eb;
+
+    font-size: 10px;
+    font-weight: 700;
+
+    margin-bottom: 12px;
+}
+
+
+.page-header h1 {
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 38px;
+    margin-bottom: 8px;
+}
+
+
+.page-header h1 span {
+    background: linear-gradient(
+        90deg,
+        #2563eb,
+        #7c3aed
+    );
+
+    -webkit-background-clip: text;
+    background-clip: text;
+
+    color: transparent;
+}
+
+
+.page-header p {
+    color: #64748b;
+    font-size: 13px;
+}
+
+
+/* =========================
+   NOTE CARD
+========================= */
+
+.note-card {
+    background: white;
+
+    border: 1px solid #e5e7eb;
+
+    border-radius: 20px;
+
+    padding: 25px;
+
+    margin-bottom: 20px;
+
+    box-shadow:
+        0 8px 25px rgba(
+            15,
+            23,
+            42,
+            .04
+        );
+
+    transition: .25s ease;
+}
+
+
+.note-card:hover {
+    border-color: #bfdbfe;
+
+    box-shadow:
+        0 15px 35px rgba(
+            15,
+            23,
+            42,
+            .08
+        );
+}
+
+
+.note-card h2 {
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 21px;
+    margin-bottom: 12px;
+}
+
+
+.note-card h3 {
+    font-size: 14px;
+    margin-top: 18px;
+    margin-bottom: 8px;
+}
+
+
+.note-card p {
+    color: #64748b;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+
+/* =========================
+   DEFINITION
+========================= */
+
+.definition {
+    background: #eff6ff;
+
+    border-left: 4px solid #2563eb;
+
+    border-radius: 10px;
+
+    padding: 15px;
+
+    margin-top: 12px;
+
+    color: #475569;
+
+    font-size: 12px;
+
+    line-height: 1.8;
+}
+
+
+/* =========================
+   TOPIC GRID
+========================= */
+
+.topic-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, 1fr);
+
+    gap: 10px;
+
+    margin-top: 15px;
+}
+
+
+.topic {
+    background: #f8fafc;
+
+    border: 1px solid #e5e7eb;
+
+    border-radius: 11px;
+
+    padding: 13px;
+
+    font-size: 11px;
+
+    font-weight: 600;
+
+    color: #334155;
+
+    transition: .2s ease;
+}
+
+
+.topic:hover {
+    background: #eff6ff;
+    border-color: #bfdbfe;
+    transform: translateY(-2px);
+}
+
+
+/* =========================
+   FORMULA
+========================= */
+
+.formula {
+    background: #f8fafc;
+
+    border: 1px solid #e2e8f0;
+
+    border-radius: 12px;
+
+    padding: 15px;
+
+    margin-top: 12px;
+
+    font-family: Consolas, monospace;
+
+    font-size: 12px;
+
+    color: #334155;
+
+    line-height: 1.8;
+}
+
+
+/* =========================
+   IMPORTANT QUESTION
+========================= */
+
+.question {
+    background: #fff7ed;
+
+    border: 1px solid #fed7aa;
+
+    border-radius: 11px;
+
+    padding: 13px 15px;
+
+    margin-top: 9px;
+
+    font-size: 12px;
+
+    color: #7c2d12;
+
+    line-height: 1.6;
+}
+
+
+/* =========================
+   FOOTER
+========================= */
+
+.footer {
+    background: white;
+
+    border: 1px dashed #cbd5e1;
+
+    border-radius: 18px;
+
+    padding: 22px;
+
+    text-align: center;
+
+    color: #64748b;
+
+    font-size: 11px;
+
+    margin-top: 25px;
+}
+
+
+.footer i {
+    color: #2563eb;
+    margin-right: 6px;
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 700px) {
+
+    .navbar {
+        padding: 0 4%;
+    }
+
+    .page-header h1 {
+        font-size: 30px;
+    }
+
+    .topic-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+
+@media (max-width: 450px) {
+
+    .logo {
+        font-size: 20px;
+    }
+
+    .logo-icon {
+        width: 36px;
+        height: 36px;
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<!-- =========================
+     NAVBAR
+========================= -->
+
+<header class="navbar">
+
+    <div class="logo">
+
+        <div class="logo-icon">
+
+            <i class="fa-solid fa-microchip"></i>
+
+        </div>
+
+        Campus<span class="accent">X</span>
+
+    </div>
+
+
+    <a href="/study" class="back-btn">
+
+        <i class="fa-solid fa-arrow-left"></i>
+
+        Back to Study Hub
+
+    </a>
+
+</header>
+
+
+
+<!-- =========================
+     MAIN
+========================= -->
+
+<main class="container">
+
+
+<!-- =========================
+     HEADER
+========================= -->
+
+<section class="page-header">
+
+    <span class="badge">
+
+        <i class="fa-solid fa-book-open"></i>
+
+        COA STUDY MATERIAL
+
+    </span>
+
+
+    <h1>
+
+        COA <span>Notes</span>
+
+    </h1>
+
+
+    <p>
+
+        Computer Organization and Architecture
+        — important topics and exam preparation.
+
+    </p>
+
+</section>
+
+
+
+<!-- =========================
+     UNIT 1
+========================= -->
+
+<section class="note-card">
+
+    <h2>
+        1. Basic Computer Organization
+    </h2>
+
+
+    <div class="definition">
+
+        <strong>Definition:</strong>
+
+        Computer Organization explains the
+        internal structure of a computer and
+        how its hardware components work
+        together to execute instructions.
+
+    </div>
+
+
+    <h3>
+        Main Components
+    </h3>
+
+
+    <div class="topic-grid">
+
+        <div class="topic">
+            Central Processing Unit
+        </div>
+
+        <div class="topic">
+            Memory Unit
+        </div>
+
+        <div class="topic">
+            Input Unit
+        </div>
+
+        <div class="topic">
+            Output Unit
+        </div>
+
+    </div>
+
+
+</section>
+
+
+
+<!-- =========================
+     UNIT 2
+========================= -->
+
+<section class="note-card">
+
+    <h2>
+        2. CPU Organization
+    </h2>
+
+
+    <p>
+
+        The Central Processing Unit is
+        responsible for processing instructions
+        and controlling computer operations.
+
+    </p>
+
+
+    <h3>
+        Main Parts of CPU
+    </h3>
+
+
+    <div class="topic-grid">
+
+        <div class="topic">
+            Arithmetic Logic Unit (ALU)
+        </div>
+
+        <div class="topic">
+            Control Unit (CU)
+        </div>
+
+        <div class="topic">
+            Registers
+        </div>
+
+        <div class="topic">
+            Cache Memory
+        </div>
+
+    </div>
+
+
+</section>
+
+
+
+<!-- =========================
+     UNIT 3
+========================= -->
+
+<section class="note-card">
+
+    <h2>
+        3. Registers
+    </h2>
+
+
+    <div class="definition">
+
+        Registers are small and very fast
+        storage locations inside the CPU.
+        They temporarily store data,
+        instructions and addresses.
+
+    </div>
+
+
+    <h3>
+        Important Registers
+    </h3>
+
+
+    <div class="topic-grid">
+
+        <div class="topic">
+            Program Counter (PC)
+        </div>
+
+        <div class="topic">
+            Instruction Register (IR)
+        </div>
+
+        <div class="topic">
+            Memory Address Register (MAR)
+        </div>
+
+        <div class="topic">
+            Memory Data Register (MDR)
+        </div>
+
+        <div class="topic">
+            Accumulator (AC)
+        </div>
+
+        <div class="topic">
+            General Purpose Register
+        </div>
+
+    </div>
+
+
+</section>
+
+
+
+<!-- =========================
+     UNIT 4
+========================= -->
+
+<section class="note-card">
+
+    <h2>
+        4. Program Counter
+    </h2>
+
+
+    <p>
+
+        Program Counter is a register that
+        stores the address of the next
+        instruction to be executed.
+
+    </p>
+
+
+    <div class="formula">
+
+        PC → Address of next instruction
+
+        <br><br>
+
+        Fetch instruction
+
+        ↓
+
+        <br>
+
+        PC is updated
+
+    </div>
+
+
+</section>
+
+
+
+<!-- =========================
+     UNIT 5
+========================= -->
+
+<section class="note-card">
+
+    <h2>
+        5. Instruction Register
+    </h2>
+
+
+    <div class="definition">
+
+        Instruction Register stores the
+        instruction currently being decoded
+        or executed by the CPU.
+
+    </div>
+
+
+    <h3>
+        Function
+    </h3>
+
+
+    <div class="topic-grid">
+
+        <div class="topic">
+            Stores current instruction
+        </div>
+
+        <div class="topic">
+            Helps Control Unit decode instruction
+        </div>
+
+        <div class="topic">
+            Used during instruction execution
+        </div>
+
+    </div>
+
+
+</section>
+
+
+
+<!-- =========================
+     UNIT 6
+========================= -->
+
+<section class="note-card">
+
+    <h2>
+        6. Memory Organization
+    </h2>
+
+
+    <p>
+
+        Memory is used to store instructions,
+        data and results required by the CPU.
+
+    </p>
+
+
+    <h3>
+        Memory Hierarchy
+    </h3>
+
+
+    <div class="topic-grid">
+
+        <div class="topic">
+            Registers
+        </div>
+
+        <div class="topic">
+            Cache Memory
+        </div>
+
+        <div class="topic">
+            Main Memory
+        </div>
+
+        <div class="topic">
+            Secondary Memory
+        </div>
+
+    </div>
+
+
+    <div class="formula">
+
+        Registers
+
+        ↓
+
+        Cache
+
+        ↓
+
+        Main Memory
+
+        ↓
+
+        Secondary Memory
+
+    </div>
+
+
+</section>
+
+
+
+<!-- =========================
+     UNIT 7
+========================= -->
+
+<section class="note-card">
+
+    <h2>
+        7. System Bus
+    </h2>
+
+
+    <div class="definition">
+
+        A system bus is a communication pathway
+        used to transfer information between
+        different components of a computer.
+
+    </div>
+
+
+    <h3>
+        Types of Bus
+    </h3>
+
+
+    <div class="topic-grid">
+
+        <div class="topic">
+            Data Bus
+        </div>
+
+        <div class="topic">
+            Address Bus
+        </div>
+
+        <div class="topic">
+            Control Bus
+        </div>
+
+    </div>
+
+
+</section>
+
+
+
+<!-- =========================
+     UNIT 8
+========================= -->
+
+<section class="note-card">
+
+    <h2>
+        8. Instruction Cycle
+    </h2>
+
+
+    <p>
+
+        Instruction cycle is the complete
+        process through which the CPU
+        executes an instruction.
+
+    </p>
+
+
+    <div class="formula">
+
+        FETCH
+
+        ↓
+
+        DECODE
+
+        ↓
+
+        EXECUTE
+
+        ↓
+
+        STORE
+
+    </div>
+
+
+    <h3>
+        Main Steps
+    </h3>
+
+
+    <div class="topic-grid">
+
+        <div class="topic">
+            Fetch instruction
+        </div>
+
+        <div class="topic">
+            Decode instruction
+        </div>
+
+        <div class="topic">
+            Execute instruction
+        </div>
+
+        <div class="topic">
+            Store result
+        </div>
+
+    </div>
+
+
+</section>
+
+
+
+<!-- =========================
+     UNIT 9
+========================= -->
+
+<section class="note-card">
+
+    <h2>
+        9. Arithmetic Logic Unit
+    </h2>
+
+
+    <p>
+
+        ALU performs arithmetic and logical
+        operations on data.
+
+    </p>
+
+
+    <div class="topic-grid">
+
+        <div class="topic">
+            Addition
+        </div>
+
+        <div class="topic">
+            Subtraction
+        </div>
+
+        <div class="topic">
+            AND
+        </div>
+
+        <div class="topic">
+            OR
+        </div>
+
+        <div class="topic">
+            Comparison
+        </div>
+
+        <div class="topic">
+            Shift Operations
+        </div>
+
+    </div>
+
+
+</section>
+
+
+
+<!-- =========================
+     UNIT 10
+========================= -->
+
+<section class="note-card">
+
+    <h2>
+        10. Input / Output Organization
+    </h2>
+
+
+    <p>
+
+        Input devices provide information to
+        the computer while output devices
+        display or produce the processed result.
+
+    </p>
+
+
+    <div class="topic-grid">
+
+        <div class="topic">
+            Keyboard — Input
+        </div>
+
+        <div class="topic">
+            Mouse — Input
+        </div>
+
+        <div class="topic">
+            Monitor — Output
+        </div>
+
+        <div class="topic">
+            Printer — Output
+        </div>
+
+    </div>
+
+
+</section>
+
+
+
+<!-- =========================
+     IMPORTANT QUESTIONS
+========================= -->
+
+<section class="note-card">
+
+    <h2>
+        ⭐ Important COA Questions
+    </h2>
+
+
+    <div class="question">
+
+        1. Explain the basic organization
+        of a computer.
+
+    </div>
+
+
+    <div class="question">
+
+        2. Explain the functions of ALU
+        and Control Unit.
+
+    </div>
+
+
+    <div class="question">
+
+        3. What is Program Counter?
+        Explain its uses.
+
+    </div>
+
+
+    <div class="question">
+
+        4. Explain different types
+        of registers.
+
+    </div>
+
+
+    <div class="question">
+
+        5. Explain memory hierarchy.
+
+    </div>
+
+
+    <div class="question">
+
+        6. Explain Data Bus, Address Bus
+        and Control Bus.
+
+    </div>
+
+
+    <div class="question">
+
+        7. Explain the instruction cycle.
+
+    </div>
+
+
+    <div class="question">
+
+        8. Explain Input and Output
+        organization.
+
+    </div>
+
+
+</section>
+
+
+
+<!-- =========================
+     BASIC COMPUTER BUTTON
+========================= -->
+
+<section class="note-card">
+
+    <h2>
+        📘 Detailed Basic Computer Notes
+    </h2>
+
+
+    <p>
+
+        For a more detailed explanation of
+        Basic Computer Organization, open
+        the dedicated notes section.
+
+    </p>
+
+
+    <br>
+
+
+    <a href="/coa-basic"
+       style="
+       display:inline-flex;
+       align-items:center;
+       gap:8px;
+       padding:11px 16px;
+       border-radius:10px;
+       background:#2563eb;
+       color:white;
+       text-decoration:none;
+       font-size:12px;
+       font-weight:700;
+       ">
+
+        <i class="fa-solid fa-book"></i>
+
+        Open Basic Computer Notes
+
+    </a>
+
+
+</section>
+
+
+
+<!-- =========================
+     FOOTER
+========================= -->
+
+<section class="footer">
+
+    <i class="fa-solid fa-circle-info"></i>
+
+    CampusX — Learn Smart. Prepare Better.
+
+</section>
+
+
+</main>
+
+
+</body>
+
+</html>

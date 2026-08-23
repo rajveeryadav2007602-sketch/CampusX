@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CampusX | My Tasks</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Inter", sans-serif;
+            background: #f5f7fb;
+            color: #0f172a;
+            min-height: 100vh;
+        }
+
+        /* =========================
+           NAVBAR
+        ========================= */
+
+        .navbar {
+            height: 72px;
+            background: white;
+            border-bottom: 1px solid #e5e7eb;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            padding: 0 6%;
+
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 12px;
+
+            background: linear-gradient(
+                135deg,
+                #2563eb,
+                #7c3aed
+            );
+
+            color: white;
+        }
+
+        .accent {
+            color: #2563eb;
+        }
+
+        .back-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+
+            color: #64748b;
+            text-decoration: none;
+
+            font-size: 12px;
+            font-weight: 600;
+
+            transition: .25s ease;
+        }
+
+        .back-btn:hover {
+            color: #2563eb;
+        }
+
+        /* =========================
+           CONTAINER
+        ========================= */
+
+        .container {
+            width: min(1100px, 92%);
+            margin: 40px auto 60px;
+        }
+
+        /* =========================
+           HEADER
+        ========================= */
+
+        .page-header {
+            margin-bottom: 30px;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+
+            padding: 7px 12px;
+
+            border-radius: 50px;
+
+            background: #eff6ff;
+            color: #2563eb;
+
+            font-size: 10px;
+            font-weight: 700;
+
+            margin-bottom: 12px;
+        }
+
+        .page-header h1 {
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 36px;
+            margin-bottom: 8px;
+        }
+
+        .page-header h1 span {
+            color: #2563eb;
+        }
+
+        .page-header p {
+            color: #64748b;
+            font-size: 13px;
+        }
+
+        /* =========================
+           STATS
+        ========================= */
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+
+            margin-bottom: 24px;
+        }
+
+        .stat-card {
+            background: white;
+            border: 1px solid #e5e7eb;
+
+            border-radius: 18px;
+            padding: 20px;
+
+            transition: .25s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-3px);
+
+            box-shadow:
+                0 15px 35px rgba(
+                    15,
+                    23,
+                    42,
+                    .08
+                );
+        }
+
+        .stat-icon {
+            width: 42px;
+            height: 42px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 12px;
+
+            background: #eff6ff;
+            color: #2563eb;
+
+            margin-bottom: 12px;
+        }
+
+        .stat-card h2 {
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 24px;
+        }
+
+        .stat-card p {
+            color: #64748b;
+            font-size: 11px;
+            margin-top: 3px;
+        }
+
+        /* =========================
+           TASK CARD
+        ========================= */
+
+        .task-container {
+            background: white;
+
+            border: 1px solid #e5e7eb;
+            border-radius: 20px;
+
+            padding: 24px;
+        }
+
+        .section-title {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            margin-bottom: 10px;
+        }
+
+        .section-title h2 {
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 18px;
+        }
+
+        .section-title span {
+            color: #64748b;
+            font-size: 11px;
+        }
+
+        /* =========================
+           TASK
+        ========================= */
+
+        .task {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+
+            padding: 17px 0;
+
+            border-bottom: 1px solid #eef2f7;
+        }
+
+        .task:last-child {
+            border-bottom: none;
+        }
+
+        .check {
+            width: 42px;
+            height: 42px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 12px;
+
+            background: #eff6ff;
+            color: #2563eb;
+
+            flex-shrink: 0;
+        }
+
+        .task-info {
+            flex: 1;
+        }
+
+        .task-info strong {
+            font-size: 13px;
+        }
+
+        .task-info small {
+            display: block;
+
+            color: #64748b;
+
+            font-size: 10px;
+
+            margin-top: 5px;
+        }
+
+        .priority {
+            padding: 6px 9px;
+
+            border-radius: 7px;
+
+            font-size: 9px;
+            font-weight: 700;
+        }
+
+        .high {
+            background: #fee2e2;
+            color: #dc2626;
+        }
+
+        .medium {
+            background: #fff7ed;
+            color: #ea580c;
+        }
+
+        .low {
+            background: #ecfdf5;
+            color: #059669;
+        }
+
+        /* =========================
+           FOOTER
+        ========================= */
+
+        .footer {
+            text-align: center;
+
+            color: #94a3b8;
+
+            font-size: 10px;
+
+            margin-top: 35px;
+        }
+
+        /* =========================
+           MOBILE
+        ========================= */
+
+        @media (max-width: 700px) {
+
+            .navbar {
+                padding: 0 4%;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            .page-header h1 {
+                font-size: 30px;
+            }
+
+            .task {
+                align-items: flex-start;
+            }
+
+            .priority {
+                margin-left: auto;
+            }
+        }
+
+        @media (max-width: 450px) {
+
+            .container {
+                width: 94%;
+                margin-top: 28px;
+            }
+
+            .logo {
+                font-size: 20px;
+            }
+
+            .logo-icon {
+                width: 36px;
+                height: 36px;
+            }
+
+            .back-btn {
+                font-size: 10px;
+            }
+
+            .task-container {
+                padding: 18px;
+            }
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- =========================
+         NAVBAR
+    ========================= -->
+
+    <header class="navbar">
+
+        <div class="logo">
+
+            <div class="logo-icon">
+                <i class="fa-solid fa-graduation-cap"></i>
+            </div>
+
+            Campus<span class="accent">X</span>
+
+        </div>
+
+        <a href="/dashboard" class="back-btn">
+
+            <i class="fa-solid fa-arrow-left"></i>
+
+            Back to Dashboard
+
+        </a>
+
+    </header>
+
+
+    <!-- =========================
+         MAIN
+    ========================= -->
+
+    <main class="container">
+
+        <section class="page-header">
+
+            <div class="badge">
+
+                <i class="fa-solid fa-list-check"></i>
+
+                STUDENT TASKS
+
+            </div>
+
+            <h1>
+                My <span>Tasks</span>
+            </h1>
+
+            <p>
+                Manage your assignments, projects and study tasks.
+            </p>
+
+        </section>
+
+
+        <!-- =========================
+             STATS
+        ========================= -->
+
+        <section class="stats">
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+                    <i class="fa-solid fa-list-check"></i>
+                </div>
+
+                <h2>08</h2>
+
+                <p>
+                    Total Tasks
+                </p>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+                    <i class="fa-solid fa-clock"></i>
+                </div>
+
+                <h2>05</h2>
+
+                <p>
+                    Pending Tasks
+                </p>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+                    <i class="fa-solid fa-circle-check"></i>
+                </div>
+
+                <h2>03</h2>
+
+                <p>
+                    Completed
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             TASK LIST
+        ========================= -->
+
+        <section class="task-container">
+
+            <div class="section-title">
+
+                <h2>
+                    <i class="fa-solid fa-clipboard-list"></i>
+                    Recent Tasks
+                </h2>
+
+                <span>
+                    Academic Tasks
+                </span>
+
+            </div>
+
+
+            <!-- TASK 1 -->
+
+            <div class="task">
+
+                <div class="check">
+
+                    <i class="fa-solid fa-microchip"></i>
+
+                </div>
+
+                <div class="task-info">
+
+                    <strong>
+                        COA Assignment
+                    </strong>
+
+                    <small>
+                        Computer Organization & Architecture • Due tomorrow
+                    </small>
+
+                </div>
+
+                <span class="priority high">
+                    HIGH
+                </span>
+
+            </div>
+
+
+            <!-- TASK 2 -->
+
+            <div class="task">
+
+                <div class="check">
+
+                    <i class="fa-solid fa-code"></i>
+
+                </div>
+
+                <div class="task-info">
+
+                    <strong>
+                        C Programming Practice
+                    </strong>
+
+                    <small>
+                        Complete array and loop programs • Due 28 August
+                    </small>
+
+                </div>
+
+                <span class="priority medium">
+                    MEDIUM
+                </span>
+
+            </div>
+
+
+            <!-- TASK 3 -->
+
+            <div class="task">
+
+                <div class="check">
+
+                    <i class="fa-solid fa-calculator"></i>
+
+                </div>
+
+                <div class="task-info">
+
+                    <strong>
+                        Mathematics-II Assignment
+                    </strong>
+
+                    <small>
+                        Complete important numerical problems • Due 30 August
+                    </small>
+
+                </div>
+
+                <span class="priority high">
+                    HIGH
+                </span>
+
+            </div>
+
+
+            <!-- TASK 4 -->
+
+            <div class="task">
+
+                <div class="check">
+
+                    <i class="fa-solid fa-shield-halved"></i>
+
+                </div>
+
+                <div class="task-info">
+
+                    <strong>
+                        Cyber Security Notes
+                    </strong>
+
+                    <small>
+                        Revise Unit-1 concepts and important questions
+                    </small>
+
+                </div>
+
+                <span class="priority low">
+                    LOW
+                </span>
+
+            </div>
+
+
+            <!-- TASK 5 -->
+
+            <div class="task">
+
+                <div class="check">
+
+                    <i class="fa-brands fa-python"></i>
+
+                </div>
+
+                <div class="task-info">
+
+                    <strong>
+                        Python Practice
+                    </strong>
+
+                    <small>
+                        Practice functions and basic programs
+                    </small>
+
+                </div>
+
+                <span class="priority medium">
+                    MEDIUM
+                </span>
+
+            </div>
+
+
+            <!-- TASK 6 -->
+
+            <div class="task">
+
+                <div class="check">
+
+                    <i class="fa-solid fa-bolt"></i>
+
+                </div>
+
+                <div class="task-info">
+
+                    <strong>
+                        Digital Electronics Revision
+                    </strong>
+
+                    <small>
+                        Revise Logic Gates, Boolean Algebra and K-Map
+                    </small>
+
+                </div>
+
+                <span class="priority medium">
+                    MEDIUM
+                </span>
+
+            </div>
+
+        </section>
+
+
+        <div class="footer">
+
+            CampusX • Smart Student Hub • 2026
+
+        </div>
+
+    </main>
+
+</body>
+
+</html>

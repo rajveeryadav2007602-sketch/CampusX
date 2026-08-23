@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>CampusX | Important Questions</title>
+
+<link rel="preconnect"
+href="https://fonts.googleapis.com">
+
+<link rel="preconnect"
+href="https://fonts.gstatic.com"
+crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap"
+rel="stylesheet">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+
+    font-family: "Inter", sans-serif;
+
+    background: #f5f7fb;
+
+    color: #0f172a;
+}
+
+.navbar {
+
+    height: 72px;
+
+    background: white;
+
+    border-bottom: 1px solid #e5e7eb;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    padding: 0 6%;
+}
+
+.logo {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    font-family: "Space Grotesk", sans-serif;
+
+    font-size: 24px;
+
+    font-weight: 700;
+}
+
+.logo-icon {
+
+    width: 40px;
+
+    height: 40px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border-radius: 12px;
+
+    background: linear-gradient(
+        135deg,
+        #2563eb,
+        #7c3aed
+    );
+
+    color: white;
+}
+
+.accent {
+    color: #2563eb;
+}
+
+.back {
+
+    text-decoration: none;
+
+    color: #64748b;
+
+    font-size: 12px;
+
+    font-weight: 600;
+}
+
+.back:hover {
+    color: #2563eb;
+}
+
+.container {
+
+    width: min(1000px, 92%);
+
+    margin: 40px auto 70px;
+}
+
+.header {
+
+    text-align: center;
+
+    margin-bottom: 30px;
+}
+
+.badge {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 7px;
+
+    padding: 7px 13px;
+
+    border-radius: 50px;
+
+    background: #fff7ed;
+
+    color: #ea580c;
+
+    font-size: 10px;
+
+    font-weight: 700;
+
+    margin-bottom: 12px;
+}
+
+.header h1 {
+
+    font-family: "Space Grotesk", sans-serif;
+
+    font-size: 36px;
+
+    margin-bottom: 8px;
+}
+
+.header h1 span {
+    color: #ea580c;
+}
+
+.header p {
+
+    color: #64748b;
+
+    font-size: 13px;
+}
+
+.subject-nav {
+
+    display: flex;
+
+    justify-content: center;
+
+    flex-wrap: wrap;
+
+    gap: 9px;
+
+    margin-bottom: 30px;
+}
+
+.subject-nav a {
+
+    text-decoration: none;
+
+    padding: 9px 13px;
+
+    background: white;
+
+    border: 1px solid #e5e7eb;
+
+    border-radius: 9px;
+
+    color: #475569;
+
+    font-size: 11px;
+
+    font-weight: 600;
+}
+
+.subject-nav a:hover {
+
+    background: #fff7ed;
+
+    color: #ea580c;
+
+    border-color: #fed7aa;
+}
+
+.subject {
+
+    background: white;
+
+    border: 1px solid #e5e7eb;
+
+    border-radius: 20px;
+
+    padding: 25px;
+
+    margin-bottom: 25px;
+
+    box-shadow:
+        0 8px 25px rgba(
+            15,
+            23,
+            42,
+            .04
+        );
+}
+
+.subject-head {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 13px;
+
+    margin-bottom: 20px;
+}
+
+.subject-icon {
+
+    width: 48px;
+
+    height: 48px;
+
+    border-radius: 13px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    background: #fff7ed;
+
+    color: #ea580c;
+}
+
+.subject-head h2 {
+
+    font-family: "Space Grotesk", sans-serif;
+
+    font-size: 21px;
+}
+
+.subject-head p {
+
+    color: #64748b;
+
+    font-size: 11px;
+
+    margin-top: 3px;
+}
+
+.question {
+
+    border: 1px solid #e5e7eb;
+
+    border-radius: 12px;
+
+    padding: 15px;
+
+    margin-bottom: 10px;
+
+    background: #f8fafc;
+
+    transition: .2s;
+}
+
+.question:hover {
+
+    background: #fff7ed;
+
+    border-color: #fed7aa;
+}
+
+.question-number {
+
+    display: inline-block;
+
+    min-width: 25px;
+
+    height: 25px;
+
+    line-height: 25px;
+
+    text-align: center;
+
+    border-radius: 7px;
+
+    background: #ea580c;
+
+    color: white;
+
+    font-size: 10px;
+
+    font-weight: 700;
+
+    margin-right: 8px;
+}
+
+.question-text {
+
+    font-size: 12px;
+
+    font-weight: 600;
+
+    color: #334155;
+
+    line-height: 1.6;
+}
+
+.type {
+
+    display: inline-block;
+
+    margin-top: 8px;
+
+    margin-left: 33px;
+
+    padding: 4px 8px;
+
+    border-radius: 5px;
+
+    background: #ffedd5;
+
+    color: #c2410c;
+
+    font-size: 9px;
+
+    font-weight: 700;
+}
+
+.tip {
+
+    margin-top: 15px;
+
+    padding: 14px;
+
+    border-radius: 10px;
+
+    background: #eff6ff;
+
+    color: #334155;
+
+    font-size: 11px;
+
+    line-height: 1.6;
+}
+
+@media(max-width:700px) {
+
+    .navbar {
+        padding: 0 4%;
+    }
+
+    .container {
+        width: 94%;
+    }
+
+    .header h1 {
+        font-size: 29px;
+    }
+
+    .subject {
+        padding: 18px;
+    }
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<header class="navbar">
+
+
+<div class="logo">
+
+    <div class="logo-icon">
+
+        <i class="fa-solid fa-graduation-cap"></i>
+
+    </div>
+
+    Campus<span class="accent">X</span>
+
+</div>
+
+
+<a href="/study"
+class="back">
+
+    <i class="fa-solid fa-arrow-left"></i>
+
+    Study Hub
+
+</a>
+
+
+</header>
+
+
+
+<main class="container">
+
+
+<section class="header">
+
+    <span class="badge">
+
+        <i class="fa-solid fa-star"></i>
+
+        EXAM PREPARATION
+
+    </span>
+
+
+    <h1>
+
+        Important <span>Questions</span>
+
+    </h1>
+
+
+    <p>
+
+        Exam-oriented questions for better preparation.
+
+    </p>
+
+</section>
+
+
+
+<nav class="subject-nav">
+
+    <a href="#coa">COA</a>
+
+    <a href="#c">C Programming</a>
+
+    <a href="#maths">Mathematics-II</a>
+
+    <a href="#cyber">Cyber Security</a>
+
+</nav>
+
+
+
+<!-- ==================================================
+     COA
+================================================== -->
+
+<section class="subject"
+id="coa">
+
+
+<div class="subject-head">
+
+    <div class="subject-icon">
+
+        <i class="fa-solid fa-microchip"></i>
+
+    </div>
+
+    <div>
+
+        <h2>COA</h2>
+
+        <p>
+            Computer Organization & Architecture
+        </p>
+
+    </div>
+
+</div>
+
+
+<div class="question">
+
+<span class="question-number">1</span>
+
+<span class="question-text">
+
+Explain the basic organization of a computer
+with a neat diagram.
+
+</span>
+
+<div class="type">
+7 MARKS
+</div>
+
+</div>
+
+
+<div class="question">
+
+<span class="question-number">2</span>
+
+<span class="question-text">
+
+Explain different types of registers
+and their functions.
+
+</span>
+
+<div class="type">
+7 MARKS
+</div>
+
+</div>
+
+
+<div class="question">
+
+<span class="question-number">3</span>
+
+<span class="question-text">
+
+Explain the instruction cycle with
+its different phases.
+
+</span>
+
+<div class="type">
+7 MARKS
+</div>
+
+</div>
+
+
+<div class="question">
+
+<span class="question-number">4</span>
+
+<span class="question-text">
+
+Explain memory hierarchy and cache memory.
+
+</span>
+
+<div class="type">
+7 MARKS
+</div>
+
+</div>
+
+
+<div class="question">
+
+<span class="question-number">5</span>
+
+<span class="question-text">
+
+What is stack organization? Explain
+stack operations.
+
+</span>
+
+<div class="type">
+IMPORTANT
+</div>
+
+</div>
+
+
+</section>
+
+
+
+<!-- ==================================================
+     C PROGRAMMING
+================================================== -->
+
+<section class="subject"
+id="c">
+
+
+<div class="subject-head">
+
+    <div class="subject-icon">
+
+        <i class="fa-solid fa-code"></i>
+
+    </div>
+
+    <div>
+
+        <h2>C Programming</h2>
+
+        <p>
+            Programming fundamentals
+        </p>
+
+    </div>
+
+</div>
+
+
+<div class="question">
+
+<span class="question-number">1</span>
+
+<span class="question-text">
+
+Explain data types and variables in C
+with examples.
+
+</span>
+
+<div class="type">
+7 MARKS
+</div>
+
+</div>
+
+
+<div class="question">
+
+<span class="question-number">2</span>
+
+<span class="question-text">
+
+Explain different types of operators
+in C language.
+
+</span>
+
+<div class="type">
+7 MARKS
+</div>
+
+</div>
+
+
+<div class="question">
+
+<span class="question-number">3</span>
+
+<span class="question-text">
+
+Explain for, while and do-while loops
+with examples.
+
+</span>
+
+<div class="type">
+7 MARKS
+</div>
+
+</div>
+
+
+<div class="question">
+
+<span class="question-number">4</span>
+
+<span class="question-text">
+
+Explain one-dimensional and
+two-dimensional arrays.
+
+</span>
+
+<div class="type">
+7 MARKS
+</div>
+
+</div>
+
+
+<div class="question">
+
+<span class="question-number">5</span>
+
+<span class="question-text">
+
+What is a function? Explain function
+declaration, definition and calling.
+
+</span>
+
+<div class="type">
+IMPORTANT
+</div>
+
+</div>
+
+
+</section>
+
+
+
+<!-- ==================================================
+     MATHEMATICS
+================================================== -->
+
+<section class="subject"
+id="maths">
+
+
+<div class="subject-head">
+
+    <div class="subject-icon">
+
+        <i class="fa-solid fa-calculator"></i>
+
+    </div>
+
+    <div>
+
+        <h2>Mathematics-II</h2>
+
+        <p>
+            Engineering Mathematics-II
+        </p>
+
+    </div>
+
+</div>
+
+
+<div class="question">
+
+<span class="question-number">1</span>
+
+<span class="question-text">
+
+Solve a differential equation using
+appropriate methods.
+
+</span>
+
+<div class="type">
+7 MARKS
+</div>
+
+</div>
+
+
+<div class="question">
+
+<span class="question-number">2</span>
+
+<span class="question-text">
+
+Define Laplace Transform and explain
+its important properties.
+
+</span>
+
+<div class="type">
+7 MARKS
+</div>
+
+</div>
+
+
+<div class="question">
+
+<span class="question-number">3</span>
+
+<span class="question-text">
+
+Find the Laplace Transform of
+standard functions.
+
+</span>
+
+<div class="type">
+IMPORTANT
+</div>
+
+</div>
+
+
+<div class="question">
+
+<span class="question-number">4</span>
+
+<span class="question-text">
+
+Explain Fourier series and derive
+the required coefficients.
+
+</span>
+
+<div class="type">
+7 MARKS
+</div>
+
+</div>
+
+
+<div class="question">
+
+<span class="question-number">5</span>
+
+<span class="question-text">
+
+Explain complex variables and
+basic properties of complex numbers.
+
+</span>
+
+<div class="type">
+IMPORTANT
+</div>
+
+</div>
+
+
+</section>
+
+
+
+<!-- ==================================================
+     CYBER SECURITY
+================================================== -->
+
+<section class="subject"
+id="cyber">
+
+
+<div class="subject-head">
+
+    <div class="subject-icon">
+
+        <i class="fa-solid fa-shield-halved"></i>
+
+    </div>
+
+    <div>
+
+        <h2>Cyber Security</h2>
+
+        <p>
+            Cyber security and cyber crime
+        </p>
+
+    </div>
+
+</div>
+
+
+<div class="question">
+
+<span class="question-number">1</span>
+
+<span class="question-text">
+
+Explain the meaning and origin of
+the term Cybercrime.
+
+</span>
+
+<div class="type">
+7 MARKS
+</div>
+
+</div>
+
+
+<div class="question">
+
+<span class="question-number">2</span>
+
+<span class="question-text">
+
+Define cyber stalking. Explain its
+methods, effects and prevention.
+
+</span>
+
+<div class="type">
+7 MARKS
+</div>
+
+</div>
+
+
+<div class="question">
+
+<span class="question-number">3</span>
+
+<span class="question-text">
+
+What is phishing? Explain its types
+and prevention.
+
+</span>
+
+<div class="type">
+7 MARKS
+</div>
+
+</div>
+
+
+<div class="question">
+
+<span class="question-number">4</span>
+
+<span class="question-text">
+
+Explain social engineering and
+its common methods.
+
+</span>
+
+<div class="type">
+7 MARKS
+</div>
+
+</div>
+
+
+<div class="question">
+
+<span class="question-number">5</span>
+
+<span class="question-text">
+
+Explain malware and its major types.
+
+</span>
+
+<div class="type">
+IMPORTANT
+</div>
+
+</div>
+
+
+<div class="tip">
+
+<strong>📌 Exam Tip:</strong>
+
+इन questions को prepare करते समय
+definition + explanation + examples +
+prevention/diagram जहाँ applicable हो,
+ज़रूर तैयार करना।
+
+</div>
+
+
+</section>
+
+
+</main>
+
+
+</body>
+
+</html>

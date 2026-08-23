@@ -1,0 +1,1112 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>
+    CampusX | {{ topic_title }}
+</title>
+
+<link rel="preconnect"
+href="https://fonts.googleapis.com">
+
+<link rel="preconnect"
+href="https://fonts.gstatic.com"
+crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap"
+rel="stylesheet">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+
+    font-family: "Inter", sans-serif;
+
+    background: #f5f7fb;
+
+    color: #0f172a;
+}
+
+.navbar {
+
+    height: 72px;
+
+    background: white;
+
+    border-bottom: 1px solid #e5e7eb;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    padding: 0 6%;
+}
+
+.logo {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    font-family: "Space Grotesk", sans-serif;
+
+    font-size: 24px;
+
+    font-weight: 700;
+}
+
+.logo-icon {
+
+    width: 40px;
+
+    height: 40px;
+
+    border-radius: 12px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    background: linear-gradient(
+        135deg,
+        #2563eb,
+        #7c3aed
+    );
+
+    color: white;
+}
+
+.accent {
+    color: #2563eb;
+}
+
+.back {
+
+    text-decoration: none;
+
+    color: #64748b;
+
+    font-size: 12px;
+
+    font-weight: 600;
+}
+
+.back:hover {
+    color: #2563eb;
+}
+
+.container {
+
+    width: min(900px, 92%);
+
+    margin: 40px auto 70px;
+}
+
+.topic-header {
+
+    background: white;
+
+    border: 1px solid #e5e7eb;
+
+    border-radius: 20px;
+
+    padding: 30px;
+
+    margin-bottom: 20px;
+}
+
+.badge {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 7px;
+
+    padding: 7px 12px;
+
+    border-radius: 50px;
+
+    background: #eff6ff;
+
+    color: #2563eb;
+
+    font-size: 10px;
+
+    font-weight: 700;
+
+    margin-bottom: 12px;
+}
+
+.topic-header h1 {
+
+    font-family: "Space Grotesk", sans-serif;
+
+    font-size: 32px;
+
+    margin-bottom: 8px;
+}
+
+.topic-header p {
+
+    color: #64748b;
+
+    font-size: 12px;
+}
+
+.notes-card {
+
+    background: white;
+
+    border: 1px solid #e5e7eb;
+
+    border-radius: 20px;
+
+    padding: 30px;
+}
+
+.notes-card h2 {
+
+    font-family: "Space Grotesk", sans-serif;
+
+    font-size: 21px;
+
+    margin: 25px 0 10px;
+}
+
+.notes-card h2:first-child {
+    margin-top: 0;
+}
+
+.notes-card h3 {
+
+    font-size: 15px;
+
+    margin: 20px 0 8px;
+}
+
+.notes-card p,
+.notes-card li {
+
+    color: #475569;
+
+    font-size: 13px;
+
+    line-height: 1.8;
+}
+
+.notes-card ul,
+.notes-card ol {
+
+    padding-left: 22px;
+}
+
+.definition {
+
+    background: #eff6ff;
+
+    border-left: 4px solid #2563eb;
+
+    padding: 15px;
+
+    border-radius: 8px;
+
+    margin: 15px 0;
+
+    color: #334155;
+
+    font-size: 13px;
+
+    line-height: 1.7;
+}
+
+.code {
+
+    background: #0f172a;
+
+    color: white;
+
+    padding: 18px;
+
+    border-radius: 10px;
+
+    margin: 15px 0;
+
+    font-family: monospace;
+
+    font-size: 12px;
+
+    line-height: 1.7;
+
+    overflow-x: auto;
+}
+
+.exam {
+
+    background: #fefce8;
+
+    border: 1px solid #fde68a;
+
+    padding: 15px;
+
+    border-radius: 10px;
+
+    margin-top: 25px;
+
+    color: #713f12;
+
+    font-size: 12px;
+
+    line-height: 1.7;
+}
+
+.buttons {
+
+    display: flex;
+
+    gap: 10px;
+
+    margin-top: 25px;
+
+    flex-wrap: wrap;
+}
+
+.btn {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 7px;
+
+    text-decoration: none;
+
+    padding: 10px 15px;
+
+    border-radius: 9px;
+
+    font-size: 11px;
+
+    font-weight: 600;
+
+    border: 1px solid #e5e7eb;
+
+    color: #475569;
+
+    background: white;
+}
+
+.btn:hover {
+
+    color: #2563eb;
+
+    border-color: #bfdbfe;
+
+    background: #eff6ff;
+}
+
+@media(max-width:700px) {
+
+    .navbar {
+        padding: 0 4%;
+    }
+
+    .container {
+        width: 94%;
+    }
+
+    .topic-header h1 {
+        font-size: 27px;
+    }
+
+    .notes-card {
+        padding: 20px;
+    }
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<header class="navbar">
+
+
+<div class="logo">
+
+    <div class="logo-icon">
+
+        <i class="fa-solid fa-graduation-cap"></i>
+
+    </div>
+
+    Campus<span class="accent">X</span>
+
+</div>
+
+
+<a href="/notes" class="back">
+
+    <i class="fa-solid fa-arrow-left"></i>
+
+    Back to Notes
+
+</a>
+
+
+</header>
+
+
+
+<main class="container">
+
+
+<section class="topic-header">
+
+    <span class="badge">
+
+        <i class="fa-solid fa-book-open"></i>
+
+        CAMPUSX NOTES
+
+    </span>
+
+
+    <h1>
+        {{ topic_title }}
+    </h1>
+
+
+    <p>
+        {{ subject_title }}
+    </p>
+
+</section>
+
+
+
+<section class="notes-card">
+
+
+{% if topic == "basic-computer" %}
+
+<h2>Basic Computer Organization</h2>
+
+<div class="definition">
+
+<strong>Definition:</strong>
+
+Basic computer organization explains
+how CPU, memory and input-output units
+work together.
+
+</div>
+
+<h2>Main Components</h2>
+
+<ul>
+
+<li>Central Processing Unit</li>
+
+<li>Memory Unit</li>
+
+<li>Input Unit</li>
+
+<li>Output Unit</li>
+
+<li>System Bus</li>
+
+</ul>
+
+<h2>CPU</h2>
+
+<p>
+
+CPU is the main processing unit of a
+computer. It performs arithmetic,
+logical and control operations.
+
+</p>
+
+<h3>Main Parts</h3>
+
+<ul>
+
+<li>ALU</li>
+
+<li>Control Unit</li>
+
+<li>Registers</li>
+
+</ul>
+
+
+{% elif topic == "register-organization" %}
+
+<h2>Register Organization</h2>
+
+<div class="definition">
+
+Registers are small and fast storage
+locations inside the CPU.
+
+</div>
+
+<h2>Important Registers</h2>
+
+<ul>
+
+<li>Program Counter</li>
+
+<li>Instruction Register</li>
+
+<li>Memory Address Register</li>
+
+<li>Memory Data Register</li>
+
+<li>Accumulator</li>
+
+</ul>
+
+<h3>Program Counter</h3>
+
+<p>
+
+It stores the address of the next
+instruction to be executed.
+
+</p>
+
+
+{% elif topic == "instruction-cycle" %}
+
+<h2>Instruction Cycle</h2>
+
+<div class="definition">
+
+Instruction cycle is the complete process
+of fetching, decoding and executing an
+instruction.
+
+</div>
+
+<h2>Steps</h2>
+
+<ol>
+
+<li>Fetch</li>
+
+<li>Decode</li>
+
+<li>Execute</li>
+
+<li>Store Result</li>
+
+</ol>
+
+
+{% elif topic == "memory-organization" %}
+
+<h2>Memory Organization</h2>
+
+<div class="definition">
+
+Memory organization explains how data and
+instructions are stored and accessed.
+
+</div>
+
+<h2>Memory Hierarchy</h2>
+
+<ol>
+
+<li>Registers</li>
+
+<li>Cache</li>
+
+<li>Main Memory</li>
+
+<li>Secondary Memory</li>
+
+</ol>
+
+
+{% elif topic == "introduction" %}
+
+<h2>Introduction to C</h2>
+
+<div class="definition">
+
+C is a general-purpose programming
+language used for developing efficient
+programs and system software.
+
+</div>
+
+<h2>Features</h2>
+
+<ul>
+
+<li>Simple</li>
+
+<li>Fast</li>
+
+<li>Portable</li>
+
+<li>Structured</li>
+
+<li>Efficient</li>
+
+</ul>
+
+<h2>Basic C Program</h2>
+
+<div class="code">
+
+#include &lt;stdio.h&gt;
+
+<br><br>
+
+int main()
+<br>
+{
+<br>
+&nbsp;&nbsp;printf("Hello World");
+<br>
+&nbsp;&nbsp;return 0;
+<br>
+}
+
+</div>
+
+
+{% elif topic == "data-types" %}
+
+<h2>Variables & Data Types</h2>
+
+<div class="definition">
+
+A variable is a named memory location
+used to store a value.
+
+</div>
+
+<h2>Basic Data Types</h2>
+
+<ul>
+
+<li>int</li>
+
+<li>float</li>
+
+<li>char</li>
+
+<li>double</li>
+
+</ul>
+
+<h2>Example</h2>
+
+<div class="code">
+
+int age = 20;
+<br>
+float marks = 85.5;
+<br>
+char grade = 'A';
+
+</div>
+
+
+{% elif topic == "operators" %}
+
+<h2>Operators in C</h2>
+
+<div class="definition">
+
+Operators are symbols used to perform
+operations on values and variables.
+
+</div>
+
+<h2>Types</h2>
+
+<ul>
+
+<li>Arithmetic</li>
+
+<li>Relational</li>
+
+<li>Logical</li>
+
+<li>Assignment</li>
+
+<li>Increment and Decrement</li>
+
+</ul>
+
+
+{% elif topic == "loops" %}
+
+<h2>Loops in C</h2>
+
+<div class="definition">
+
+Loops are used to execute a block of
+statements repeatedly.
+
+</div>
+
+<h2>Types of Loops</h2>
+
+<ul>
+
+<li>for loop</li>
+
+<li>while loop</li>
+
+<li>do-while loop</li>
+
+</ul>
+
+<h2>Example</h2>
+
+<div class="code">
+
+for(int i = 1; i &lt;= 5; i++)
+<br>
+{
+<br>
+&nbsp;&nbsp;printf("%d", i);
+<br>
+}
+
+</div>
+
+
+{% elif topic == "arrays" %}
+
+<h2>Arrays</h2>
+
+<div class="definition">
+
+An array is a collection of elements of
+the same data type stored under one name.
+
+</div>
+
+<h2>Example</h2>
+
+<div class="code">
+
+int marks[5];
+
+</div>
+
+<h2>Types</h2>
+
+<ul>
+
+<li>One-dimensional</li>
+
+<li>Two-dimensional</li>
+
+<li>Multidimensional</li>
+
+</ul>
+
+
+{% elif topic == "functions" %}
+
+<h2>Functions</h2>
+
+<div class="definition">
+
+A function is a block of code that
+performs a particular task.
+
+</div>
+
+<h2>Advantages</h2>
+
+<ul>
+
+<li>Code reusability</li>
+
+<li>Easy debugging</li>
+
+<li>Better structure</li>
+
+<li>Less repetition</li>
+
+</ul>
+
+
+{% elif topic == "differential-equations" %}
+
+<h2>Differential Equations</h2>
+
+<div class="definition">
+
+A differential equation contains
+derivatives of a dependent variable.
+
+</div>
+
+<h2>Types</h2>
+
+<ul>
+
+<li>Ordinary Differential Equation</li>
+
+<li>Partial Differential Equation</li>
+
+</ul>
+
+<h2>Order</h2>
+
+<p>
+
+The highest derivative present in an
+equation determines its order.
+
+</p>
+
+
+{% elif topic == "laplace-transform" %}
+
+<h2>Laplace Transform</h2>
+
+<div class="definition">
+
+Laplace transform converts a time-domain
+function into a frequency-domain function.
+
+</div>
+
+<h2>Formula</h2>
+
+<div class="code">
+
+L{f(t)} = ∫₀∞ e⁻ˢᵗ f(t) dt
+
+</div>
+
+<h2>Applications</h2>
+
+<ul>
+
+<li>Differential equations</li>
+
+<li>Electrical circuits</li>
+
+<li>Control systems</li>
+
+</ul>
+
+
+{% elif topic == "fourier-series" %}
+
+<h2>Fourier Series</h2>
+
+<div class="definition">
+
+Fourier series represents a periodic
+function using sine and cosine terms.
+
+</div>
+
+<h2>Applications</h2>
+
+<ul>
+
+<li>Signal processing</li>
+
+<li>Communication systems</li>
+
+<li>Electrical engineering</li>
+
+</ul>
+
+
+{% elif topic == "complex-variables" %}
+
+<h2>Complex Variables</h2>
+
+<div class="definition">
+
+A complex number is written as:
+
+<strong>z = x + iy</strong>
+
+where i² = -1.
+
+</div>
+
+<h2>Parts</h2>
+
+<ul>
+
+<li>Real Part</li>
+
+<li>Imaginary Part</li>
+
+</ul>
+
+
+{% elif topic == "cyber-introduction" %}
+
+<h2>Introduction to Cyber Security</h2>
+
+<div class="definition">
+
+Cyber security is the practice of
+protecting computers, networks,
+applications and data from digital threats.
+
+</div>
+
+<h2>Main Goals</h2>
+
+<ul>
+
+<li>Confidentiality</li>
+
+<li>Integrity</li>
+
+<li>Availability</li>
+
+</ul>
+
+
+{% elif topic == "cyber-crime" %}
+
+<h2>Cyber Crime</h2>
+
+<div class="definition">
+
+Cyber crime refers to illegal activities
+performed using computers, networks or
+digital devices.
+
+</div>
+
+<h2>Examples</h2>
+
+<ul>
+
+<li>Online fraud</li>
+
+<li>Identity theft</li>
+
+<li>Phishing</li>
+
+<li>Unauthorized access</li>
+
+<li>Cyber stalking</li>
+
+</ul>
+
+
+{% elif topic == "phishing" %}
+
+<h2>Phishing</h2>
+
+<div class="definition">
+
+Phishing is a fraudulent technique used
+to trick people into revealing sensitive
+information.
+
+</div>
+
+<h2>Prevention</h2>
+
+<ul>
+
+<li>Check the sender carefully.</li>
+
+<li>Avoid suspicious links.</li>
+
+<li>Never share passwords.</li>
+
+<li>Use multi-factor authentication.</li>
+
+</ul>
+
+
+{% elif topic == "social-engineering" %}
+
+<h2>Social Engineering</h2>
+
+<div class="definition">
+
+Social engineering uses psychological
+manipulation to trick people into
+revealing information or taking unsafe actions.
+
+</div>
+
+<h2>Prevention</h2>
+
+<ul>
+
+<li>Verify unusual requests.</li>
+
+<li>Never share passwords.</li>
+
+<li>Be careful with unknown messages.</li>
+
+</ul>
+
+
+{% elif topic == "malware" %}
+
+<h2>Malware</h2>
+
+<div class="definition">
+
+Malware is malicious software designed
+to damage systems, steal information or
+perform unauthorized activities.
+
+</div>
+
+<h2>Types</h2>
+
+<ul>
+
+<li>Virus</li>
+
+<li>Worm</li>
+
+<li>Trojan</li>
+
+<li>Ransomware</li>
+
+</ul>
+
+
+{% elif topic == "prevention" %}
+
+<h2>Cyber Safety & Prevention</h2>
+
+<div class="definition">
+
+Cyber safety means following safe practices
+while using computers, mobile devices and
+the internet.
+
+</div>
+
+<h2>Important Practices</h2>
+
+<ul>
+
+<li>Use strong passwords.</li>
+
+<li>Keep software updated.</li>
+
+<li>Use multi-factor authentication.</li>
+
+<li>Avoid suspicious links.</li>
+
+<li>Do not share sensitive information.</li>
+
+</ul>
+
+
+{% else %}
+
+<h2>Topic Not Available</h2>
+
+<p>
+
+Notes for this topic are not available yet.
+
+</p>
+
+{% endif %}
+
+
+
+<div class="exam">
+
+<strong>📌 Exam Tip:</strong>
+
+Definition + key points + examples +
+diagram/formula wherever applicable
+exam mein zaroor prepare karo.
+
+</div>
+
+
+
+<div class="buttons">
+
+<a href="/notes"
+class="btn">
+
+<i class="fa-solid fa-arrow-left"></i>
+
+All Notes
+
+</a>
+
+
+<a href="/study"
+class="btn">
+
+<i class="fa-solid fa-book-open"></i>
+
+Study Hub
+
+</a>
+
+
+<a href="/dashboard"
+class="btn">
+
+<i class="fa-solid fa-house"></i>
+
+Dashboard
+
+</a>
+
+</div>
+
+
+</section>
+
+
+</main>
+
+
+</body>
+
+</html>

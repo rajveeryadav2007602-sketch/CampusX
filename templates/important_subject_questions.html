@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>{{ subject }} | Important Questions | CampusX</title>
+
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+
+        body {
+
+            font-family: "Inter", sans-serif;
+
+            background: #f5f7fb;
+
+            color: #0f172a;
+
+            min-height: 100vh;
+        }
+
+
+        /* =========================
+           NAVBAR
+        ========================= */
+
+        .navbar {
+
+            height: 72px;
+
+            background: white;
+
+            border-bottom: 1px solid #e5e7eb;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            padding: 0 6%;
+
+            position: sticky;
+
+            top: 0;
+
+            z-index: 1000;
+
+            box-shadow:
+                0 3px 15px rgba(
+                    15,
+                    23,
+                    42,
+                    .04
+                );
+        }
+
+
+        .logo {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 10px;
+
+            font-family: "Space Grotesk",
+                         sans-serif;
+
+            font-size: 24px;
+
+            font-weight: 700;
+        }
+
+
+        .logo-icon {
+
+            width: 40px;
+
+            height: 40px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            border-radius: 12px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #2563eb,
+                    #7c3aed
+                );
+
+            color: white;
+        }
+
+
+        .accent {
+
+            color: #2563eb;
+        }
+
+
+        .back-btn {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 8px;
+
+            color: #64748b;
+
+            text-decoration: none;
+
+            font-size: 12px;
+
+            font-weight: 600;
+
+            transition: .25s ease;
+        }
+
+
+        .back-btn:hover {
+
+            color: #2563eb;
+        }
+
+
+        /* =========================
+           CONTAINER
+        ========================= */
+
+        .container {
+
+            width: min(
+                1050px,
+                92%
+            );
+
+            margin: 45px auto 80px;
+        }
+
+
+        /* =========================
+           HEADER
+        ========================= */
+
+        .header {
+
+            text-align: center;
+
+            margin-bottom: 30px;
+        }
+
+
+        .badge {
+
+            display: inline-flex;
+
+            align-items: center;
+
+            gap: 7px;
+
+            padding: 8px 14px;
+
+            border-radius: 50px;
+
+            background: #eff6ff;
+
+            color: #2563eb;
+
+            font-size: 10px;
+
+            font-weight: 700;
+
+            margin-bottom: 14px;
+        }
+
+
+        .header h1 {
+
+            font-family:
+                "Space Grotesk",
+                sans-serif;
+
+            font-size: 38px;
+
+            margin-bottom: 9px;
+        }
+
+
+        .header h1 span {
+
+            color: #2563eb;
+        }
+
+
+        .header p {
+
+            color: #64748b;
+
+            font-size: 13px;
+
+            line-height: 1.6;
+        }
+
+
+        /* =========================
+           SEARCH
+        ========================= */
+
+        .search-box {
+
+            max-width: 650px;
+
+            margin: 0 auto 30px;
+
+            position: relative;
+        }
+
+
+        .search-box i {
+
+            position: absolute;
+
+            left: 18px;
+
+            top: 50%;
+
+            transform:
+                translateY(-50%);
+
+            color: #94a3b8;
+        }
+
+
+        .search-box input {
+
+            width: 100%;
+
+            padding:
+                15px
+                18px
+                15px
+                48px;
+
+            border:
+                1px solid
+                #e2e8f0;
+
+            border-radius: 14px;
+
+            outline: none;
+
+            background: white;
+
+            font-family:
+                "Inter",
+                sans-serif;
+
+            font-size: 13px;
+
+            transition: .25s ease;
+        }
+
+
+        .search-box input:focus {
+
+            border-color: #93c5fd;
+
+            box-shadow:
+                0 0 0 4px #eff6ff;
+        }
+
+
+        /* =========================
+           INFO CARD
+        ========================= */
+
+        .info-card {
+
+            background: white;
+
+            border:
+                1px solid
+                #e5e7eb;
+
+            border-radius: 18px;
+
+            padding: 20px;
+
+            margin-bottom: 22px;
+
+            box-shadow:
+                0 8px 25px
+                rgba(
+                    15,
+                    23,
+                    42,
+                    .04
+                );
+        }
+
+
+        .subject-code {
+
+            display: inline-block;
+
+            padding: 5px 9px;
+
+            border-radius: 7px;
+
+            background: #f1f5f9;
+
+            color: #475569;
+
+            font-size: 9px;
+
+            font-weight: 800;
+
+            margin-bottom: 8px;
+        }
+
+
+        .info-card h2 {
+
+            font-family:
+                "Space Grotesk",
+                sans-serif;
+
+            font-size: 20px;
+
+            margin-bottom: 7px;
+        }
+
+
+        .info-card p {
+
+            color: #64748b;
+
+            font-size: 12px;
+
+            line-height: 1.6;
+        }
+
+
+        /* =========================
+           QUESTION GRID
+        ========================= */
+
+        .questions-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(2, 1fr);
+
+            gap: 15px;
+        }
+
+
+        .question-card {
+
+            background: white;
+
+            border:
+                1px solid
+                #e5e7eb;
+
+            border-radius: 16px;
+
+            padding: 18px;
+
+            display: flex;
+
+            gap: 13px;
+
+            transition: .25s ease;
+
+            box-shadow:
+                0 6px 20px
+                rgba(
+                    15,
+                    23,
+                    42,
+                    .035
+                );
+        }
+
+
+        .question-card:hover {
+
+            transform:
+                translateY(-3px);
+
+            border-color:
+                #bfdbfe;
+
+            box-shadow:
+                0 12px 30px
+                rgba(
+                    15,
+                    23,
+                    42,
+                    .08
+                );
+        }
+
+
+        .question-number {
+
+            min-width: 32px;
+
+            width: 32px;
+
+            height: 32px;
+
+            border-radius: 10px;
+
+            background: #eff6ff;
+
+            color: #2563eb;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            font-size: 11px;
+
+            font-weight: 800;
+        }
+
+
+        .question-text {
+
+            font-size: 12px;
+
+            line-height: 1.65;
+
+            font-weight: 600;
+
+            color: #334155;
+        }
+
+
+        /* =========================
+           FOOTER INFO
+        ========================= */
+
+        .exam-tip {
+
+            margin-top: 25px;
+
+            background: white;
+
+            border:
+                1px dashed
+                #cbd5e1;
+
+            border-radius: 18px;
+
+            padding: 20px;
+
+            text-align: center;
+
+            color: #64748b;
+        }
+
+
+        .exam-tip i {
+
+            color: #2563eb;
+
+            margin-right: 7px;
+        }
+
+
+        .exam-tip p {
+
+            margin-top: 7px;
+
+            font-size: 11px;
+
+            line-height: 1.6;
+        }
+
+
+        /* =========================
+           MOBILE
+        ========================= */
+
+        @media (max-width: 700px) {
+
+            .navbar {
+
+                padding: 0 4%;
+            }
+
+
+            .questions-grid {
+
+                grid-template-columns: 1fr;
+            }
+
+
+            .header h1 {
+
+                font-size: 31px;
+            }
+
+
+            .container {
+
+                width: 94%;
+            }
+        }
+
+
+        @media (max-width: 450px) {
+
+            .logo {
+
+                font-size: 20px;
+            }
+
+
+            .logo-icon {
+
+                width: 36px;
+
+                height: 36px;
+            }
+
+
+            .back-btn {
+
+                font-size: 10px;
+            }
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<header class="navbar">
+
+    <div class="logo">
+
+        <div class="logo-icon">
+
+            <i class="fa-solid fa-graduation-cap"></i>
+
+        </div>
+
+        Campus<span class="accent">X</span>
+
+    </div>
+
+
+    <a href="/study"
+       class="back-btn">
+
+        <i class="fa-solid fa-arrow-left"></i>
+
+        Back to Study Hub
+
+    </a>
+
+</header>
+
+
+
+<main class="container">
+
+
+    <!-- =========================
+         HEADER
+    ========================= -->
+
+    <section class="header">
+
+        <span class="badge">
+
+            <i class="fa-solid fa-star"></i>
+
+            IMPORTANT QUESTIONS
+
+        </span>
+
+
+        <h1>
+
+            {{ subject }}
+
+            <span>Questions</span>
+
+        </h1>
+
+
+        <p>
+
+            Exam-oriented important questions
+            prepared for CampusX students.
+
+        </p>
+
+    </section>
+
+
+
+    <!-- =========================
+         SEARCH
+    ========================= -->
+
+    <div class="search-box">
+
+        <i class="fa-solid fa-magnifying-glass"></i>
+
+        <input
+            type="text"
+            id="questionSearch"
+            placeholder="Search important question..."
+            onkeyup="searchQuestions()">
+
+    </div>
+
+
+
+    <!-- =========================
+         SUBJECT INFO
+    ========================= -->
+
+    <div class="info-card">
+
+        <span class="subject-code">
+
+            {{ code }}
+
+        </span>
+
+
+        <h2>
+
+            {{ subject }}
+
+        </h2>
+
+
+        <p>
+
+            ⭐ Focus on these questions first
+            during exam preparation.
+
+            Practice the concepts properly and
+            revise the important definitions,
+            diagrams, derivations and examples
+            wherever applicable.
+
+        </p>
+
+    </div>
+
+
+
+    <!-- =========================
+         QUESTIONS
+    ========================= -->
+
+    <section
+        class="questions-grid"
+        id="questionsGrid">
+
+
+        {% for question in questions %}
+
+        <div class="question-card">
+
+            <div class="question-number">
+
+                {{ loop.index }}
+
+            </div>
+
+
+            <div class="question-text">
+
+                {{ question }}
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+
+    </section>
+
+
+
+    <!-- =========================
+         EXAM TIP
+    ========================= -->
+
+    <section class="exam-tip">
+
+        <div>
+
+            <i class="fa-solid fa-lightbulb"></i>
+
+            <strong>
+                Exam Preparation Tip
+            </strong>
+
+        </div>
+
+
+        <p>
+
+            पहले इन questions को अच्छी तरह
+            prepare करो, फिर पूरे syllabus
+            की revision करो. जहाँ diagram,
+            formula या example जरूरी हो,
+            उसे answer में जरूर include करना.
+
+        </p>
+
+    </section>
+
+
+</main>
+
+
+
+<script>
+
+function searchQuestions() {
+
+    let input =
+        document
+        .getElementById(
+            "questionSearch"
+        )
+        .value
+        .toLowerCase()
+        .trim();
+
+
+    let cards =
+        document.querySelectorAll(
+            ".question-card"
+        );
+
+
+    cards.forEach(function(card) {
+
+        let text =
+            card.innerText
+            .toLowerCase();
+
+
+        if (text.includes(input)) {
+
+            card.style.display =
+                "flex";
+
+        } else {
+
+            card.style.display =
+                "none";
+        }
+
+    });
+
+}
+
+</script>
+
+
+</body>
+
+</html>

@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>COA | Important Questions | CampusX</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Inter", sans-serif;
+            background: #f5f7fb;
+            color: #0f172a;
+            min-height: 100vh;
+        }
+
+        /* NAVBAR */
+
+        .navbar {
+            height: 72px;
+            background: white;
+            border-bottom: 1px solid #e5e7eb;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            padding: 0 6%;
+
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+
+            box-shadow: 0 3px 15px rgba(15, 23, 42, .04);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 12px;
+
+            background: linear-gradient(
+                135deg,
+                #2563eb,
+                #7c3aed
+            );
+
+            color: white;
+        }
+
+        .accent {
+            color: #2563eb;
+        }
+
+        .back-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+
+            color: #64748b;
+            text-decoration: none;
+
+            font-size: 12px;
+            font-weight: 600;
+
+            transition: .25s ease;
+        }
+
+        .back-btn:hover {
+            color: #2563eb;
+        }
+
+        /* CONTAINER */
+
+        .container {
+            width: min(1100px, 92%);
+            margin: 45px auto 80px;
+        }
+
+        /* HEADER */
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+
+            padding: 8px 14px;
+
+            border-radius: 50px;
+
+            background: #eff6ff;
+            color: #2563eb;
+
+            font-size: 10px;
+            font-weight: 700;
+
+            margin-bottom: 14px;
+        }
+
+        .header h1 {
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 40px;
+            margin-bottom: 9px;
+        }
+
+        .header h1 span {
+            color: #2563eb;
+        }
+
+        .header p {
+            color: #64748b;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        /* SEARCH */
+
+        .search-box {
+            max-width: 680px;
+            margin: 0 auto 30px;
+            position: relative;
+        }
+
+        .search-box i {
+            position: absolute;
+
+            left: 18px;
+            top: 50%;
+
+            transform: translateY(-50%);
+
+            color: #94a3b8;
+        }
+
+        .search-box input {
+            width: 100%;
+
+            padding: 15px 18px 15px 48px;
+
+            border: 1px solid #e2e8f0;
+            border-radius: 14px;
+
+            outline: none;
+
+            background: white;
+
+            font-family: "Inter", sans-serif;
+            font-size: 13px;
+
+            transition: .25s ease;
+        }
+
+        .search-box input:focus {
+            border-color: #93c5fd;
+
+            box-shadow:
+                0 0 0 4px #eff6ff;
+        }
+
+        /* INFO */
+
+        .info-card {
+            background: white;
+
+            border: 1px solid #e5e7eb;
+            border-radius: 18px;
+
+            padding: 22px;
+
+            margin-bottom: 22px;
+
+            box-shadow:
+                0 8px 25px
+                rgba(15, 23, 42, .04);
+        }
+
+        .subject-code {
+            display: inline-block;
+
+            padding: 6px 10px;
+
+            border-radius: 7px;
+
+            background: #f1f5f9;
+            color: #475569;
+
+            font-size: 10px;
+            font-weight: 800;
+
+            margin-bottom: 9px;
+        }
+
+        .info-card h2 {
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 21px;
+
+            margin-bottom: 8px;
+        }
+
+        .info-card p {
+            color: #64748b;
+            font-size: 12px;
+            line-height: 1.7;
+        }
+
+        /* QUESTIONS */
+
+        .questions-grid {
+            display: grid;
+
+            grid-template-columns:
+                repeat(2, 1fr);
+
+            gap: 15px;
+        }
+
+        .question-card {
+            background: white;
+
+            border: 1px solid #e5e7eb;
+            border-radius: 16px;
+
+            padding: 18px;
+
+            display: flex;
+            gap: 13px;
+
+            transition: .25s ease;
+
+            box-shadow:
+                0 6px 20px
+                rgba(15, 23, 42, .035);
+        }
+
+        .question-card:hover {
+            transform: translateY(-3px);
+
+            border-color: #bfdbfe;
+
+            box-shadow:
+                0 12px 30px
+                rgba(15, 23, 42, .08);
+        }
+
+        .question-number {
+            min-width: 34px;
+            width: 34px;
+            height: 34px;
+
+            border-radius: 10px;
+
+            background: #eff6ff;
+            color: #2563eb;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            font-size: 11px;
+            font-weight: 800;
+        }
+
+        .question-text {
+            font-size: 12px;
+
+            line-height: 1.7;
+
+            font-weight: 600;
+
+            color: #334155;
+        }
+
+        /* EXAM TIP */
+
+        .exam-tip {
+            margin-top: 25px;
+
+            background: white;
+
+            border: 1px dashed #cbd5e1;
+
+            border-radius: 18px;
+
+            padding: 22px;
+
+            text-align: center;
+
+            color: #64748b;
+        }
+
+        .exam-tip i {
+            color: #2563eb;
+            margin-right: 7px;
+        }
+
+        .exam-tip p {
+            margin-top: 8px;
+
+            font-size: 11px;
+            line-height: 1.7;
+        }
+
+        /* MOBILE */
+
+        @media (max-width: 700px) {
+
+            .navbar {
+                padding: 0 4%;
+            }
+
+            .questions-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .header h1 {
+                font-size: 31px;
+            }
+
+            .container {
+                width: 94%;
+            }
+        }
+
+        @media (max-width: 450px) {
+
+            .logo {
+                font-size: 20px;
+            }
+
+            .logo-icon {
+                width: 36px;
+                height: 36px;
+            }
+
+            .back-btn {
+                font-size: 10px;
+            }
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<header class="navbar">
+
+    <div class="logo">
+
+        <div class="logo-icon">
+            <i class="fa-solid fa-graduation-cap"></i>
+        </div>
+
+        Campus<span class="accent">X</span>
+
+    </div>
+
+    <a href="/study" class="back-btn">
+
+        <i class="fa-solid fa-arrow-left"></i>
+
+        Back to Study Hub
+
+    </a>
+
+</header>
+
+
+<main class="container">
+
+    <!-- HEADER -->
+
+    <section class="header">
+
+        <span class="badge">
+
+            <i class="fa-solid fa-star"></i>
+
+            IMPORTANT QUESTIONS
+
+        </span>
+
+        <h1>
+            Computer Organization
+            <span>Questions</span>
+        </h1>
+
+        <p>
+            Exam-oriented important questions for
+            Computer Organization & Architecture.
+        </p>
+
+    </section>
+
+
+    <!-- SEARCH -->
+
+    <div class="search-box">
+
+        <i class="fa-solid fa-magnifying-glass"></i>
+
+        <input
+            type="text"
+            id="questionSearch"
+            placeholder="Search COA important question..."
+            onkeyup="searchQuestions()">
+
+    </div>
+
+
+    <!-- INFO -->
+
+    <div class="info-card">
+
+        <span class="subject-code">
+            COA
+        </span>
+
+        <h2>
+            Computer Organization & Architecture
+        </h2>
+
+        <p>
+            ⭐ These are high-priority exam questions.
+            Prepare definitions, diagrams, architecture,
+            instruction formats, memory concepts,
+            CPU organization and numerical problems
+            properly.
+        </p>
+
+    </div>
+
+
+    <!-- QUESTIONS -->
+
+    <section class="questions-grid"
+             id="questionsGrid">
+
+
+        <div class="question-card">
+            <div class="question-number">1</div>
+            <div class="question-text">
+                Explain the basic organization of a computer
+                system with a neat block diagram.
+            </div>
+        </div>
+
+
+        <div class="question-card">
+            <div class="question-number">2</div>
+            <div class="question-text">
+                Explain the functional units of a digital computer
+                and their functions.
+            </div>
+        </div>
+
+
+        <div class="question-card">
+            <div class="question-number">3</div>
+            <div class="question-text">
+                What is the role of CPU? Explain ALU, Control Unit
+                and registers.
+            </div>
+        </div>
+
+
+        <div class="question-card">
+            <div class="question-number">4</div>
+            <div class="question-text">
+                Explain the register transfer language (RTL)
+                with suitable examples.
+            </div>
+        </div>
+
+
+        <div class="question-card">
+            <div class="question-number">5</div>
+            <div class="question-text">
+                Explain common bus system in computer organization
+                with a suitable diagram.
+            </div>
+        </div>
+
+
+        <div class="question-card">
+            <div class="question-number">6</div>
+            <div class="question-text">
+                Explain arithmetic micro-operations with examples.
+            </div>
+        </div>
+
+
+        <div class="question-card">
+            <div class="question-number">7</div>
+            <div class="question-text">
+                Explain logic micro-operations and list different
+                types of logic micro-operations.
+            </div>
+        </div>
+
+
+        <div class="question-card">
+            <div class="question-number">8</div>
+            <div class="question-text">
+                Explain shift micro-operations. Differentiate
+                logical, circular and arithmetic shifts.
+            </div>
+        </div>
+
+
+        <div class="question-card">
+            <div class="question-number">9</div>
+            <div class="question-text">
+                Explain instruction cycle with its different
+                phases using a suitable flow diagram.
+            </div>
+        </div>
+
+
+        <div class="question-card">
+            <div class="question-number">10</div>
+            <div class="question-text">
+                Explain instruction format and different types
+                of instructions.
+            </div>
+        </div>
+
+
+        <div class="question-card">
+            <div class="question-number">11</div>
+            <div class="question-text">
+                What are addressing modes? Explain different
+                addressing modes with examples.
+            </div>
+        </div>
+
+
+        <div class="question-card">
+            <div class="question-number">12</div>
+            <div class="question-text">
+                Explain stack organization and stack operations
+                in detail.
+            </div>
+        </div>
+
+
+        <div class="question-card">
+            <div class="question-number">13</div>
+            <div class="question-text">
+                Explain different types of CPU organization:
+                accumulator, general register and stack organization.
+            </div>
+        </div>
+
+
+        <div class="question-card">
+            <div class="question-number">14</div>
+            <div class="question-text">
+                Explain memory hierarchy with a neat diagram.
+            </div>
+        </div>
+
+
+        <div class="question-card">
+            <div class="question-number">15</div>
+            <div class="question-text">
+                Differentiate between RAM and ROM. Explain
+                different types of RAM and ROM.
+            </div>
+        </div>
+
+
+        <div class="question-card">
+            <div class="question-number">16</div>
+            <div class="question-text">
+                What is cache memory? Explain cache mapping
+                techniques.
+            </div>
+        </div>
+
+
+        <div class="question-card">
+            <div class="question-number">17</div>
+            <div class="question-text">
+                Explain direct mapping, associative mapping and
+                set-associative mapping of cache memory.
+            </div>
+        </div>
+
+
+        <div class="question-card">
+            <div class="question-number">18</div>
+            <div class="question-text">
+                Explain virtual memory and its importance in
+                modern computer systems.
+            </div>
+        </div>
+
+
+        <div class="question-card">
+            <div class="question-number">19</div>
+            <div class="question-text">
+                Explain input-output organization and different
+                methods of data transfer.
+            </div>
+        </div>
+
+
+        <div class="question-card">
+            <div class="question-number">20</div>
+            <div class="question-text">
+                Explain programmed I/O, interrupt-driven I/O
+                and DMA.
+            </div>
+        </div>
+
+
+        <div class="question-card">
+            <div class="question-number">21</div>
+            <div class="question-text">
+                What is DMA? Explain DMA controller and
+                DMA transfer operation.
+            </div>
+        </div>
+
+
+        <div class="question-card">
+            <div class="question-number">22</div>
+            <div class="question-text">
+                Explain interrupt cycle and different types
+                of interrupts.
+            </div>
+        </div>
+
+
+        <div class="question-card">
+            <div class="question-number">23</div>
+            <div class="question-text">
+                Explain RISC and CISC architectures.
+                Compare their major characteristics.
+            </div>
+        </div>
+
+
+        <div class="question-card">
+            <div class="question-number">24</div>
+            <div class="question-text">
+                Explain pipelining in CPU and discuss its
+                advantages and limitations.
+            </div>
+        </div>
+
+
+        <div class="question-card">
+            <div class="question-number">25</div>
+            <div class="question-text">
+                What are pipeline hazards? Explain structural,
+                data and control hazards.
+            </div>
+        </div>
+
+
+        <div class="question-card">
+            <div class="question-number">26</div>
+            <div class="question-text">
+                Explain instruction-level parallelism and
+                its significance.
+            </div>
+        </div>
+
+
+        <div class="question-card">
+            <div class="question-number">27</div>
+            <div class="question-text">
+                Explain hardwired and microprogrammed control
+                unit with comparison.
+            </div>
+        </div>
+
+
+        <div class="question-card">
+            <div class="question-number">28</div>
+            <div class="question-text">
+                Explain microprogram sequencing and
+                microinstruction format.
+            </div>
+        </div>
+
+
+        <div class="question-card">
+            <div class="question-number">29</div>
+            <div class="question-text">
+                Explain Booth's algorithm for signed binary
+                multiplication with a suitable example.
+            </div>
+        </div>
+
+
+        <div class="question-card">
+            <div class="question-number">30</div>
+            <div class="question-text">
+                Explain binary addition and subtraction using
+                2's complement method.
+            </div>
+        </div>
+
+
+        <div class="question-card">
+            <div class="question-number">31</div>
+            <div class="question-text">
+                Explain fixed-point and floating-point
+                number representation.
+            </div>
+        </div>
+
+
+        <div class="question-card">
+            <div class="question-number">32</div>
+            <div class="question-text">
+                Explain IEEE floating-point representation
+                and its fields.
+            </div>
+        </div>
+
+
+        <div class="question-card">
+            <div class="question-number">33</div>
+            <div class="question-text">
+                Explain instruction pipelining with a suitable
+                example and timing diagram.
+            </div>
+        </div>
+
+
+        <div class="question-card">
+            <div class="question-number">34</div>
+            <div class="question-text">
+                What is Flynn's classification? Explain SISD,
+                SIMD, MISD and MIMD architectures.
+            </div>
+        </div>
+
+
+        <div class="question-card">
+            <div class="question-number">35</div>
+            <div class="question-text">
+                Explain multiprocessor systems and discuss
+                their advantages.
+            </div>
+        </div>
+
+
+        <div class="question-card">
+            <div class="question-number">36</div>
+            <div class="question-text">
+                Explain interconnection structures used in
+                multiprocessor systems.
+            </div>
+        </div>
+
+
+        <div class="question-card">
+            <div class="question-number">37</div>
+            <div class="question-text">
+                Explain memory interleaving and its advantages
+                in improving memory performance.
+            </div>
+        </div>
+
+
+        <div class="question-card">
+            <div class="question-number">38</div>
+            <div class="question-text">
+                Explain associative memory and its working
+                with a suitable example.
+            </div>
+        </div>
+
+
+        <div class="question-card">
+            <div class="question-number">39</div>
+            <div class="question-text">
+                Explain the difference between serial and
+                parallel data transfer.
+            </div>
+        </div>
+
+
+        <div class="question-card">
+            <div class="question-number">40</div>
+            <div class="question-text">
+                Explain CPU performance factors and discuss
+                methods for improving processor performance.
+            </div>
+        </div>
+
+
+    </section>
+
+
+    <!-- EXAM TIP -->
+
+    <section class="exam-tip">
+
+        <div>
+
+            <i class="fa-solid fa-lightbulb"></i>
+
+            <strong>
+                COA Exam Preparation Tip
+            </strong>
+
+        </div>
+
+        <p>
+            ⭐ सबसे पहले Instruction Cycle, Addressing Modes,
+            Memory Hierarchy, Cache Mapping, I/O, DMA,
+            Pipelining, RISC vs CISC और CPU Organization
+            जरूर तैयार करो। जहाँ diagram पूछा जा सकता है,
+            वहाँ neat labelled diagram practice करो।
+        </p>
+
+    </section>
+
+</main>
+
+
+<script>
+
+function searchQuestions() {
+
+    let input =
+        document
+        .getElementById("questionSearch")
+        .value
+        .toLowerCase()
+        .trim();
+
+    let cards =
+        document.querySelectorAll(".question-card");
+
+    cards.forEach(function(card) {
+
+        let text =
+            card.innerText.toLowerCase();
+
+        if (text.includes(input)) {
+
+            card.style.display = "flex";
+
+        } else {
+
+            card.style.display = "none";
+
+        }
+
+    });
+
+}
+
+</script>
+
+</body>
+</html>

@@ -5,18 +5,13 @@ import os
 app = Flask(__name__)
 app.secret_key = "campusx_secret_key"
 
-
 # ==========================================================
-# DATABASE PATH
+# DATABASE
 # ==========================================================
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 DATABASE = os.path.join(BASE_DIR, "campusx.db")
 
-
-# ==========================================================
-# DATABASE INITIALIZATION
-# ==========================================================
 
 def init_db():
     conn = sqlite3.connect(DATABASE)
@@ -79,7 +74,6 @@ def login():
         )
 
         student = cursor.fetchone()
-
         conn.close()
 
         if student:
@@ -208,7 +202,7 @@ def study():
 
 
 # ==========================================================
-# NOTES MAIN PAGE
+# NOTES
 # ==========================================================
 
 @app.route("/notes")
@@ -247,13 +241,8 @@ def programs():
 
 
 # ==========================================================
+# COA
 # ==========================================================
-# OLD SUBJECT ROUTES
-# ==========================================================
-# ==========================================================
-
-
-# -------------------- COA --------------------
 
 @app.route("/coa-notes")
 def coa_notes():
@@ -273,7 +262,62 @@ def coa_basic():
     return render_template("coa_basic.html")
 
 
-# -------------------- C PROGRAMMING --------------------
+@app.route("/coa-questions")
+def coa_questions():
+
+    if not login_required():
+        return redirect(url_for("login"))
+
+    return render_template("coa_questions.html")
+
+
+# ==========================================================
+# MATHEMATICS-II
+# ==========================================================
+
+@app.route("/maths-notes")
+def maths_notes():
+
+    if not login_required():
+        return redirect(url_for("login"))
+
+    return render_template("maths_notes.html")
+
+
+@app.route("/maths-questions")
+def maths_questions():
+
+    if not login_required():
+        return redirect(url_for("login"))
+
+    return render_template("maths2_questions.html")
+
+
+# ==========================================================
+# CYBER SECURITY
+# ==========================================================
+
+@app.route("/cyber-notes")
+def cyber_notes():
+
+    if not login_required():
+        return redirect(url_for("login"))
+
+    return render_template("cyber_notes.html")
+
+
+@app.route("/cyber-questions")
+def cyber_questions():
+
+    if not login_required():
+        return redirect(url_for("login"))
+
+    return render_template("cyber_questions.html")
+
+
+# ==========================================================
+# C PROGRAMMING
+# ==========================================================
 
 @app.route("/c-notes")
 def c_notes():
@@ -293,66 +337,6 @@ def c_programs():
     return render_template("c_programs.html")
 
 
-# -------------------- PYTHON --------------------
-
-@app.route("/python-notes")
-def python_notes():
-
-    if not login_required():
-        return redirect(url_for("login"))
-
-    return render_template("python_notes.html")
-
-
-@app.route("/python-programs")
-def python_programs():
-
-    if not login_required():
-        return redirect(url_for("login"))
-
-    return render_template("python_programs.html")
-
-
-@app.route("/python-questions")
-def python_questions():
-
-    if not login_required():
-        return redirect(url_for("login"))
-
-    return render_template("python_questions.html")
-
-
-# -------------------- DIGITAL ELECTRONICS --------------------
-
-@app.route("/digital-notes")
-def digital_notes():
-
-    if not login_required():
-        return redirect(url_for("login"))
-
-    return render_template("digital_notes.html")
-
-
-@app.route("/digital-circuits")
-def digital_circuits():
-
-    if not login_required():
-        return redirect(url_for("login"))
-
-    return render_template("digital_circuits.html")
-
-
-@app.route("/digital-questions")
-def digital_questions():
-
-    if not login_required():
-        return redirect(url_for("login"))
-
-    return render_template("digital_questions.html")
-
-
-# -------------------- C QUESTIONS --------------------
-
 @app.route("/c-questions")
 def c_questions():
 
@@ -363,18 +347,7 @@ def c_questions():
 
 
 # ==========================================================
-# ==========================================================
-# NEW SUBJECTS
-# BOE309
-# BAS301
-# BCS301
-# BCS303
-# ==========================================================
-# ==========================================================
-
-
-# ==========================================================
-# BOE309 - ELECTRONICS ENGINEERING
+# BOE309 — ELECTRONICS ENGINEERING
 # ==========================================================
 
 @app.route("/boe309-notes")
@@ -383,26 +356,7 @@ def boe309_notes():
     if not login_required():
         return redirect(url_for("login"))
 
-    return render_template(
-        "subject_resource.html",
-        subject="Electronics Engineering",
-        code="BOE309",
-        resource="Notes"
-    )
-
-
-@app.route("/boe309-questions")
-def boe309_questions():
-
-    if not login_required():
-        return redirect(url_for("login"))
-
-    return render_template(
-        "subject_resource.html",
-        subject="Electronics Engineering",
-        code="BOE309",
-        resource="Important Questions"
-    )
+    return render_template("boe309_notes.html")
 
 
 @app.route("/boe309-formulas")
@@ -411,16 +365,20 @@ def boe309_formulas():
     if not login_required():
         return redirect(url_for("login"))
 
-    return render_template(
-        "subject_resource.html",
-        subject="Electronics Engineering",
-        code="BOE309",
-        resource="Formulas"
-    )
+    return render_template("boe309_questions.html")
+
+
+@app.route("/boe309-questions")
+def boe309_questions():
+
+    if not login_required():
+        return redirect(url_for("login"))
+
+    return render_template("boe309_questions.html")
 
 
 # ==========================================================
-# BAS301 - TECHNICAL COMMUNICATION
+# BAS301 — TECHNICAL COMMUNICATION
 # ==========================================================
 
 @app.route("/bas301-notes")
@@ -429,26 +387,7 @@ def bas301_notes():
     if not login_required():
         return redirect(url_for("login"))
 
-    return render_template(
-        "subject_resource.html",
-        subject="Technical Communication",
-        code="BAS301",
-        resource="Notes"
-    )
-
-
-@app.route("/bas301-questions")
-def bas301_questions():
-
-    if not login_required():
-        return redirect(url_for("login"))
-
-    return render_template(
-        "subject_resource.html",
-        subject="Technical Communication",
-        code="BAS301",
-        resource="Important Questions"
-    )
+    return render_template("bas301_notes.html")
 
 
 @app.route("/bas301-formulas")
@@ -465,8 +404,17 @@ def bas301_formulas():
     )
 
 
+@app.route("/bas301-questions")
+def bas301_questions():
+
+    if not login_required():
+        return redirect(url_for("login"))
+
+    return render_template("bas301_questions.html")
+
+
 # ==========================================================
-# BCS301 - DATA STRUCTURE
+# BCS301 — DATA STRUCTURE
 # ==========================================================
 
 @app.route("/bcs301-notes")
@@ -475,12 +423,7 @@ def bcs301_notes():
     if not login_required():
         return redirect(url_for("login"))
 
-    return render_template(
-        "subject_resource.html",
-        subject="Data Structure",
-        code="BCS301",
-        resource="Notes"
-    )
+    return render_template("bcs301_notes.html")
 
 
 @app.route("/bcs301-programs")
@@ -489,26 +432,7 @@ def bcs301_programs():
     if not login_required():
         return redirect(url_for("login"))
 
-    return render_template(
-        "subject_resource.html",
-        subject="Data Structure",
-        code="BCS301",
-        resource="Programs"
-    )
-
-
-@app.route("/bcs301-questions")
-def bcs301_questions():
-
-    if not login_required():
-        return redirect(url_for("login"))
-
-    return render_template(
-        "subject_resource.html",
-        subject="Data Structure",
-        code="BCS301",
-        resource="Important Questions"
-    )
+    return render_template("bcs301_programs.html")
 
 
 @app.route("/bcs301-formulas")
@@ -525,8 +449,17 @@ def bcs301_formulas():
     )
 
 
+@app.route("/bcs301-questions")
+def bcs301_questions():
+
+    if not login_required():
+        return redirect(url_for("login"))
+
+    return render_template("bcs301_questions.html")
+
+
 # ==========================================================
-# BCS303 - DISCRETE STRUCTURES & THEORY OF LOGIC
+# BCS303 — DISCRETE STRUCTURES
 # ==========================================================
 
 @app.route("/bcs303-notes")
@@ -535,26 +468,7 @@ def bcs303_notes():
     if not login_required():
         return redirect(url_for("login"))
 
-    return render_template(
-        "subject_resource.html",
-        subject="Discrete Structures & Theory of Logic",
-        code="BCS303",
-        resource="Notes"
-    )
-
-
-@app.route("/bcs303-questions")
-def bcs303_questions():
-
-    if not login_required():
-        return redirect(url_for("login"))
-
-    return render_template(
-        "subject_resource.html",
-        subject="Discrete Structures & Theory of Logic",
-        code="BCS303",
-        resource="Important Questions"
-    )
+    return render_template("bcs303_notes.html")
 
 
 @app.route("/bcs303-formulas")
@@ -571,27 +485,18 @@ def bcs303_formulas():
     )
 
 
-# ==========================================================
-# OTHER EXISTING PAGES
-# ==========================================================
-
-@app.route("/maths-notes")
-def maths_notes():
+@app.route("/bcs303-questions")
+def bcs303_questions():
 
     if not login_required():
         return redirect(url_for("login"))
 
-    return render_template("maths_notes.html")
+    return render_template("bcs303_questions.html")
 
 
-@app.route("/cyber-notes")
-def cyber_notes():
-
-    if not login_required():
-        return redirect(url_for("login"))
-
-    return render_template("cyber_notes.html")
-
+# ==========================================================
+# OLD / OTHER PAGES
+# ==========================================================
 
 @app.route("/topic")
 def topic():

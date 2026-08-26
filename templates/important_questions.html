@@ -3,403 +3,688 @@
 
 <head>
 
-<meta charset="UTF-8">
+    <meta charset="UTF-8">
 
-<meta name="viewport"
-content="width=device-width, initial-scale=1.0">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
 
-<title>CampusX | Important Questions</title>
+    <title>CampusX | Important Questions</title>
 
-<link rel="preconnect"
-href="https://fonts.googleapis.com">
+    <!-- Google Fonts -->
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
 
-<link rel="preconnect"
-href="https://fonts.gstatic.com"
-crossorigin>
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
 
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap"
-rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap"
+          rel="stylesheet">
 
-<link rel="stylesheet"
-href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
 
-<style>
+    <style>
 
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
+        /* ==================================================
+           RESET
+        ================================================== */
 
-html {
-    scroll-behavior: smooth;
-}
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
-body {
 
-    font-family: "Inter", sans-serif;
+        html {
+            scroll-behavior: smooth;
+        }
 
-    background: #f5f7fb;
 
-    color: #0f172a;
-}
+        body {
+            font-family: "Inter", sans-serif;
+            background: #f5f7fb;
+            color: #0f172a;
+        }
 
-.navbar {
 
-    height: 72px;
+        /* ==================================================
+           NAVBAR
+        ================================================== */
 
-    background: white;
+        .navbar {
 
-    border-bottom: 1px solid #e5e7eb;
+            height: 72px;
 
-    display: flex;
+            background: white;
 
-    align-items: center;
+            border-bottom: 1px solid #e5e7eb;
 
-    justify-content: space-between;
+            display: flex;
 
-    padding: 0 6%;
-}
+            align-items: center;
 
-.logo {
+            justify-content: space-between;
 
-    display: flex;
+            padding: 0 6%;
 
-    align-items: center;
+            position: sticky;
 
-    gap: 10px;
+            top: 0;
 
-    font-family: "Space Grotesk", sans-serif;
+            z-index: 1000;
 
-    font-size: 24px;
+            box-shadow: 0 3px 15px rgba(15, 23, 42, 0.04);
+        }
 
-    font-weight: 700;
-}
 
-.logo-icon {
+        .logo {
 
-    width: 40px;
+            display: flex;
 
-    height: 40px;
+            align-items: center;
 
-    display: flex;
+            gap: 10px;
 
-    align-items: center;
+            font-family: "Space Grotesk", sans-serif;
 
-    justify-content: center;
+            font-size: 24px;
 
-    border-radius: 12px;
+            font-weight: 700;
+        }
 
-    background: linear-gradient(
-        135deg,
-        #2563eb,
-        #7c3aed
-    );
 
-    color: white;
-}
+        .logo-icon {
 
-.accent {
-    color: #2563eb;
-}
+            width: 40px;
 
-.back {
+            height: 40px;
 
-    text-decoration: none;
+            display: flex;
 
-    color: #64748b;
+            align-items: center;
 
-    font-size: 12px;
+            justify-content: center;
 
-    font-weight: 600;
-}
+            border-radius: 12px;
 
-.back:hover {
-    color: #2563eb;
-}
+            background: linear-gradient(
+                135deg,
+                #2563eb,
+                #7c3aed
+            );
 
-.container {
+            color: white;
+        }
 
-    width: min(1000px, 92%);
 
-    margin: 40px auto 70px;
-}
+        .accent {
+            color: #2563eb;
+        }
 
-.header {
 
-    text-align: center;
+        .back {
 
-    margin-bottom: 30px;
-}
+            text-decoration: none;
 
-.badge {
+            color: #64748b;
 
-    display: inline-flex;
+            font-size: 12px;
 
-    align-items: center;
+            font-weight: 600;
 
-    gap: 7px;
+            transition: .2s;
+        }
 
-    padding: 7px 13px;
 
-    border-radius: 50px;
+        .back:hover {
+            color: #2563eb;
+        }
 
-    background: #fff7ed;
 
-    color: #ea580c;
+        /* ==================================================
+           MAIN CONTAINER
+        ================================================== */
 
-    font-size: 10px;
+        .container {
 
-    font-weight: 700;
+            width: min(1050px, 92%);
 
-    margin-bottom: 12px;
-}
+            margin: 45px auto 80px;
+        }
 
-.header h1 {
 
-    font-family: "Space Grotesk", sans-serif;
+        /* ==================================================
+           HEADER
+        ================================================== */
 
-    font-size: 36px;
+        .header {
 
-    margin-bottom: 8px;
-}
+            text-align: center;
 
-.header h1 span {
-    color: #ea580c;
-}
+            margin-bottom: 32px;
+        }
 
-.header p {
 
-    color: #64748b;
+        .badge {
 
-    font-size: 13px;
-}
+            display: inline-flex;
 
-.subject-nav {
+            align-items: center;
 
-    display: flex;
+            gap: 7px;
 
-    justify-content: center;
+            padding: 8px 14px;
 
-    flex-wrap: wrap;
+            border-radius: 50px;
 
-    gap: 9px;
+            background: #fff7ed;
 
-    margin-bottom: 30px;
-}
+            color: #ea580c;
 
-.subject-nav a {
+            font-size: 10px;
 
-    text-decoration: none;
+            font-weight: 700;
 
-    padding: 9px 13px;
+            margin-bottom: 14px;
+        }
 
-    background: white;
 
-    border: 1px solid #e5e7eb;
+        .header h1 {
 
-    border-radius: 9px;
+            font-family: "Space Grotesk", sans-serif;
 
-    color: #475569;
+            font-size: 38px;
 
-    font-size: 11px;
+            margin-bottom: 9px;
+        }
 
-    font-weight: 600;
-}
 
-.subject-nav a:hover {
+        .header h1 span {
+            color: #ea580c;
+        }
 
-    background: #fff7ed;
 
-    color: #ea580c;
+        .header p {
 
-    border-color: #fed7aa;
-}
+            color: #64748b;
 
-.subject {
+            font-size: 13px;
+        }
 
-    background: white;
 
-    border: 1px solid #e5e7eb;
+        /* ==================================================
+           SUBJECT NAVIGATION
+        ================================================== */
 
-    border-radius: 20px;
+        .subject-nav {
 
-    padding: 25px;
+            display: flex;
 
-    margin-bottom: 25px;
+            justify-content: center;
 
-    box-shadow:
-        0 8px 25px rgba(
-            15,
-            23,
-            42,
-            .04
-        );
-}
+            flex-wrap: wrap;
 
-.subject-head {
+            gap: 10px;
 
-    display: flex;
+            margin-bottom: 35px;
+        }
 
-    align-items: center;
 
-    gap: 13px;
+        .subject-nav a {
 
-    margin-bottom: 20px;
-}
+            text-decoration: none;
 
-.subject-icon {
+            padding: 10px 15px;
 
-    width: 48px;
+            background: white;
 
-    height: 48px;
+            border: 1px solid #e5e7eb;
 
-    border-radius: 13px;
+            border-radius: 10px;
 
-    display: flex;
+            color: #475569;
 
-    align-items: center;
+            font-size: 11px;
 
-    justify-content: center;
+            font-weight: 700;
 
-    background: #fff7ed;
+            transition: .2s;
+        }
 
-    color: #ea580c;
-}
 
-.subject-head h2 {
+        .subject-nav a:hover {
 
-    font-family: "Space Grotesk", sans-serif;
+            background: #fff7ed;
 
-    font-size: 21px;
-}
+            color: #ea580c;
 
-.subject-head p {
+            border-color: #fed7aa;
 
-    color: #64748b;
+            transform: translateY(-2px);
+        }
 
-    font-size: 11px;
 
-    margin-top: 3px;
-}
+        /* ==================================================
+           SUBJECT CARD
+        ================================================== */
 
-.question {
+        .subject {
 
-    border: 1px solid #e5e7eb;
+            background: white;
 
-    border-radius: 12px;
+            border: 1px solid #e5e7eb;
 
-    padding: 15px;
+            border-radius: 20px;
 
-    margin-bottom: 10px;
+            padding: 25px;
 
-    background: #f8fafc;
+            margin-bottom: 28px;
 
-    transition: .2s;
-}
+            box-shadow:
+                0 8px 25px rgba(15, 23, 42, .05);
+        }
 
-.question:hover {
 
-    background: #fff7ed;
+        .subject-head {
 
-    border-color: #fed7aa;
-}
+            display: flex;
 
-.question-number {
+            align-items: center;
 
-    display: inline-block;
+            gap: 14px;
 
-    min-width: 25px;
+            margin-bottom: 22px;
 
-    height: 25px;
+            padding-bottom: 17px;
 
-    line-height: 25px;
+            border-bottom: 1px solid #eef2f7;
+        }
 
-    text-align: center;
 
-    border-radius: 7px;
+        .subject-icon {
 
-    background: #ea580c;
+            width: 50px;
 
-    color: white;
+            height: 50px;
 
-    font-size: 10px;
+            flex-shrink: 0;
 
-    font-weight: 700;
+            border-radius: 14px;
 
-    margin-right: 8px;
-}
+            display: flex;
 
-.question-text {
+            align-items: center;
 
-    font-size: 12px;
+            justify-content: center;
 
-    font-weight: 600;
+            background: #fff7ed;
 
-    color: #334155;
+            color: #ea580c;
 
-    line-height: 1.6;
-}
+            font-size: 19px;
+        }
 
-.type {
 
-    display: inline-block;
+        .subject-head h2 {
 
-    margin-top: 8px;
+            font-family: "Space Grotesk", sans-serif;
 
-    margin-left: 33px;
+            font-size: 22px;
+        }
 
-    padding: 4px 8px;
 
-    border-radius: 5px;
+        .subject-head p {
 
-    background: #ffedd5;
+            color: #64748b;
 
-    color: #c2410c;
+            font-size: 11px;
 
-    font-size: 9px;
+            margin-top: 4px;
+        }
 
-    font-weight: 700;
-}
 
-.tip {
+        /* ==================================================
+           QUESTION CARD
+        ================================================== */
 
-    margin-top: 15px;
+        .question {
 
-    padding: 14px;
+            border: 1px solid #e5e7eb;
 
-    border-radius: 10px;
+            border-radius: 13px;
 
-    background: #eff6ff;
+            padding: 17px;
 
-    color: #334155;
+            margin-bottom: 12px;
 
-    font-size: 11px;
+            background: #f8fafc;
 
-    line-height: 1.6;
-}
+            transition: .2s;
+        }
 
-@media(max-width:700px) {
 
-    .navbar {
-        padding: 0 4%;
-    }
+        .question:hover {
 
-    .container {
-        width: 94%;
-    }
+            background: #fffaf5;
 
-    .header h1 {
-        font-size: 29px;
-    }
+            border-color: #fed7aa;
 
-    .subject {
-        padding: 18px;
-    }
-}
+            transform: translateY(-1px);
+        }
 
-</style>
+
+        .question-top {
+
+            display: flex;
+
+            align-items: flex-start;
+
+            gap: 10px;
+        }
+
+
+        .question-number {
+
+            min-width: 28px;
+
+            height: 28px;
+
+            line-height: 28px;
+
+            text-align: center;
+
+            border-radius: 8px;
+
+            background: #ea580c;
+
+            color: white;
+
+            font-size: 10px;
+
+            font-weight: 800;
+
+            flex-shrink: 0;
+        }
+
+
+        .question-text {
+
+            font-size: 13px;
+
+            font-weight: 650;
+
+            color: #334155;
+
+            line-height: 1.6;
+
+            padding-top: 3px;
+        }
+
+
+        .question-meta {
+
+            margin-left: 38px;
+
+            margin-top: 10px;
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 8px;
+
+            flex-wrap: wrap;
+        }
+
+
+        .type {
+
+            display: inline-block;
+
+            padding: 5px 9px;
+
+            border-radius: 6px;
+
+            background: #ffedd5;
+
+            color: #c2410c;
+
+            font-size: 9px;
+
+            font-weight: 800;
+        }
+
+
+        .important {
+
+            display: inline-block;
+
+            padding: 5px 9px;
+
+            border-radius: 6px;
+
+            background: #fee2e2;
+
+            color: #dc2626;
+
+            font-size: 9px;
+
+            font-weight: 800;
+        }
+
+
+        .solution-btn {
+
+            border: none;
+
+            padding: 7px 11px;
+
+            border-radius: 7px;
+
+            background: #eff6ff;
+
+            color: #2563eb;
+
+            font-size: 9px;
+
+            font-weight: 800;
+
+            cursor: pointer;
+
+            transition: .2s;
+        }
+
+
+        .solution-btn:hover {
+
+            background: #dbeafe;
+
+            transform: translateY(-1px);
+        }
+
+
+        /* ==================================================
+           SOLUTION
+        ================================================== */
+
+        .solution {
+
+            display: none;
+
+            margin-top: 14px;
+
+            padding: 17px;
+
+            border-radius: 11px;
+
+            background: white;
+
+            border: 1px solid #dbeafe;
+
+            line-height: 1.7;
+
+            font-size: 12px;
+
+            color: #334155;
+        }
+
+
+        .solution.show {
+            display: block;
+        }
+
+
+        .solution-title {
+
+            font-weight: 800;
+
+            color: #2563eb;
+
+            margin-bottom: 8px;
+        }
+
+
+        .solution ul {
+
+            padding-left: 20px;
+
+            margin-top: 6px;
+        }
+
+
+        .solution li {
+            margin-bottom: 4px;
+        }
+
+
+        .formula {
+
+            margin-top: 10px;
+
+            padding: 11px;
+
+            border-radius: 8px;
+
+            background: #f1f5f9;
+
+            font-family: monospace;
+
+            color: #0f172a;
+
+            font-weight: 600;
+        }
+
+
+        /* ==================================================
+           EXAM TIP
+        ================================================== */
+
+        .tip {
+
+            margin-top: 18px;
+
+            padding: 16px;
+
+            border-radius: 11px;
+
+            background: #eff6ff;
+
+            color: #334155;
+
+            font-size: 11px;
+
+            line-height: 1.7;
+
+            border: 1px solid #dbeafe;
+        }
+
+
+        /* ==================================================
+           FOOTER
+        ================================================== */
+
+        .footer {
+
+            text-align: center;
+
+            color: #94a3b8;
+
+            font-size: 10px;
+
+            margin-top: 35px;
+        }
+
+
+        /* ==================================================
+           MOBILE
+        ================================================== */
+
+        @media(max-width: 700px) {
+
+            .navbar {
+                padding: 0 4%;
+                height: 65px;
+            }
+
+
+            .logo {
+                font-size: 20px;
+            }
+
+
+            .logo-icon {
+                width: 35px;
+                height: 35px;
+            }
+
+
+            .container {
+                width: 94%;
+                margin-top: 30px;
+            }
+
+
+            .header h1 {
+                font-size: 29px;
+            }
+
+
+            .subject {
+                padding: 17px;
+                border-radius: 16px;
+            }
+
+
+            .subject-head h2 {
+                font-size: 19px;
+            }
+
+
+            .question {
+                padding: 14px;
+            }
+
+
+            .question-text {
+                font-size: 12px;
+            }
+
+
+            .question-meta {
+                margin-left: 38px;
+            }
+
+
+            .back {
+                font-size: 10px;
+            }
+        }
+
+    </style>
 
 </head>
 
@@ -407,583 +692,1635 @@ body {
 <body>
 
 
+<!-- ==================================================
+     NAVBAR
+================================================== -->
+
 <header class="navbar">
 
+    <div class="logo">
 
-<div class="logo">
+        <div class="logo-icon">
+            <i class="fa-solid fa-graduation-cap"></i>
+        </div>
 
-    <div class="logo-icon">
-
-        <i class="fa-solid fa-graduation-cap"></i>
+        Campus<span class="accent">X</span>
 
     </div>
 
-    Campus<span class="accent">X</span>
 
-</div>
+    <a href="/study" class="back">
 
+        <i class="fa-solid fa-arrow-left"></i>
 
-<a href="/study"
-class="back">
+        Study Hub
 
-    <i class="fa-solid fa-arrow-left"></i>
-
-    Study Hub
-
-</a>
-
+    </a>
 
 </header>
 
 
 
+<!-- ==================================================
+     MAIN
+================================================== -->
+
 <main class="container">
 
 
-<section class="header">
+    <!-- HEADER -->
 
-    <span class="badge">
+    <section class="header">
 
-        <i class="fa-solid fa-star"></i>
+        <span class="badge">
 
-        EXAM PREPARATION
+            <i class="fa-solid fa-star"></i>
 
-    </span>
+            EXAM PREPARATION
 
-
-    <h1>
-
-        Important <span>Questions</span>
-
-    </h1>
+        </span>
 
 
-    <p>
+        <h1>
+            Important <span>Questions</span>
+        </h1>
 
-        Exam-oriented questions for better preparation.
-
-    </p>
-
-</section>
-
-
-
-<nav class="subject-nav">
-
-    <a href="#coa">COA</a>
-
-    <a href="#c">C Programming</a>
-
-    <a href="#maths">Mathematics-II</a>
-
-    <a href="#cyber">Cyber Security</a>
-
-</nav>
-
-
-
-<!-- ==================================================
-     COA
-================================================== -->
-
-<section class="subject"
-id="coa">
-
-
-<div class="subject-head">
-
-    <div class="subject-icon">
-
-        <i class="fa-solid fa-microchip"></i>
-
-    </div>
-
-    <div>
-
-        <h2>COA</h2>
 
         <p>
-            Computer Organization & Architecture
+            Exam-oriented questions with easy solutions
+            for better preparation.
         </p>
 
+    </section>
+
+
+
+    <!-- ==================================================
+         SUBJECT NAVIGATION
+    ================================================== -->
+
+    <nav class="subject-nav">
+
+        <a href="#coa">
+            <i class="fa-solid fa-microchip"></i>
+            COA
+        </a>
+
+        <a href="#c">
+            <i class="fa-solid fa-code"></i>
+            C Programming
+        </a>
+
+        <a href="#maths">
+            <i class="fa-solid fa-calculator"></i>
+            Mathematics-II
+        </a>
+
+        <a href="#cyber">
+            <i class="fa-solid fa-shield-halved"></i>
+            Cyber Security
+        </a>
+
+    </nav>
+
+
+
+    <!-- ==================================================
+         COA
+    ================================================== -->
+
+    <section class="subject" id="coa">
+
+
+        <div class="subject-head">
+
+            <div class="subject-icon">
+
+                <i class="fa-solid fa-microchip"></i>
+
+            </div>
+
+            <div>
+
+                <h2>COA</h2>
+
+                <p>
+                    Computer Organization & Architecture
+                </p>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- Q1 -->
+
+        <div class="question">
+
+            <div class="question-top">
+
+                <span class="question-number">1</span>
+
+                <span class="question-text">
+                    Explain the basic organization of a computer
+                    with a neat block diagram.
+                </span>
+
+            </div>
+
+            <div class="question-meta">
+
+                <span class="type">7 MARKS</span>
+
+                <span class="important">IMPORTANT</span>
+
+                <button class="solution-btn"
+                        onclick="toggleSolution('coa1')">
+                    VIEW SOLUTION
+                </button>
+
+            </div>
+
+
+            <div class="solution" id="coa1">
+
+                <div class="solution-title">
+                    Answer:
+                </div>
+
+                A computer system mainly consists of
+                Input Unit, CPU, Memory Unit and Output Unit.
+
+                <ul>
+
+                    <li>
+                        <b>Input Unit:</b>
+                        Accepts data and instructions.
+                    </li>
+
+                    <li>
+                        <b>CPU:</b>
+                        Processes the data.
+                    </li>
+
+                    <li>
+                        <b>ALU:</b>
+                        Performs arithmetic and logical operations.
+                    </li>
+
+                    <li>
+                        <b>Control Unit:</b>
+                        Controls all operations.
+                    </li>
+
+                    <li>
+                        <b>Memory:</b>
+                        Stores data and instructions.
+                    </li>
+
+                    <li>
+                        <b>Output Unit:</b>
+                        Displays the result.
+                    </li>
+
+                </ul>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- Q2 -->
+
+        <div class="question">
+
+            <div class="question-top">
+
+                <span class="question-number">2</span>
+
+                <span class="question-text">
+                    Explain different types of registers
+                    and their functions.
+                </span>
+
+            </div>
+
+            <div class="question-meta">
+
+                <span class="type">7 MARKS</span>
+
+                <button class="solution-btn"
+                        onclick="toggleSolution('coa2')">
+                    VIEW SOLUTION
+                </button>
+
+            </div>
+
+
+            <div class="solution" id="coa2">
+
+                <div class="solution-title">
+                    Answer:
+                </div>
+
+                Registers are small and fast storage locations
+                inside the CPU.
+
+                <ul>
+
+                    <li><b>PC:</b> Stores address of next instruction.</li>
+
+                    <li><b>IR:</b> Stores current instruction.</li>
+
+                    <li><b>MAR:</b> Stores memory address.</li>
+
+                    <li><b>MDR:</b> Stores data being transferred.</li>
+
+                    <li><b>Accumulator:</b> Stores intermediate results.</li>
+
+                    <li><b>SP:</b> Points to top of stack.</li>
+
+                </ul>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- Q3 -->
+
+        <div class="question">
+
+            <div class="question-top">
+
+                <span class="question-number">3</span>
+
+                <span class="question-text">
+                    Explain the instruction cycle with
+                    its different phases.
+                </span>
+
+            </div>
+
+            <div class="question-meta">
+
+                <span class="type">7 MARKS</span>
+
+                <span class="important">IMPORTANT</span>
+
+                <button class="solution-btn"
+                        onclick="toggleSolution('coa3')">
+                    VIEW SOLUTION
+                </button>
+
+            </div>
+
+
+            <div class="solution" id="coa3">
+
+                <div class="solution-title">
+                    Answer:
+                </div>
+
+                Instruction cycle is the complete process
+                of executing an instruction.
+
+                <ul>
+
+                    <li><b>Fetch:</b> Instruction is fetched from memory.</li>
+
+                    <li><b>Decode:</b> Control unit decodes the instruction.</li>
+
+                    <li><b>Execute:</b> Required operation is performed.</li>
+
+                    <li><b>Memory Access:</b> Memory may be accessed if required.</li>
+
+                    <li><b>Write Back:</b> Result is stored.</li>
+
+                </ul>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- Q4 -->
+
+        <div class="question">
+
+            <div class="question-top">
+
+                <span class="question-number">4</span>
+
+                <span class="question-text">
+                    Explain memory hierarchy and cache memory.
+                </span>
+
+            </div>
+
+            <div class="question-meta">
+
+                <span class="type">7 MARKS</span>
+
+                <button class="solution-btn"
+                        onclick="toggleSolution('coa4')">
+                    VIEW SOLUTION
+                </button>
+
+            </div>
+
+
+            <div class="solution" id="coa4">
+
+                <div class="solution-title">
+                    Answer:
+                </div>
+
+                Memory hierarchy arranges storage according
+                to speed, cost and capacity.
+
+                <ul>
+
+                    <li>Registers</li>
+
+                    <li>Cache Memory</li>
+
+                    <li>Main Memory</li>
+
+                    <li>Secondary Memory</li>
+
+                </ul>
+
+                Cache is a small and fast memory placed
+                between CPU and main memory.
+
+            </div>
+
+        </div>
+
+
+
+        <!-- Q5 -->
+
+        <div class="question">
+
+            <div class="question-top">
+
+                <span class="question-number">5</span>
+
+                <span class="question-text">
+                    What is stack organization?
+                    Explain stack operations.
+                </span>
+
+            </div>
+
+            <div class="question-meta">
+
+                <span class="type">7 MARKS</span>
+
+                <span class="important">IMPORTANT</span>
+
+                <button class="solution-btn"
+                        onclick="toggleSolution('coa5')">
+                    VIEW SOLUTION
+                </button>
+
+            </div>
+
+
+            <div class="solution" id="coa5">
+
+                <div class="solution-title">
+                    Answer:
+                </div>
+
+                Stack is a memory organization that follows
+                <b>LIFO (Last In First Out)</b> principle.
+
+                <ul>
+
+                    <li>
+                        <b>PUSH:</b>
+                        Inserts an element into stack.
+                    </li>
+
+                    <li>
+                        <b>POP:</b>
+                        Removes the top element.
+                    </li>
+
+                    <li>
+                        <b>Overflow:</b>
+                        Occurs when a full stack receives
+                        another element.
+                    </li>
+
+                    <li>
+                        <b>Underflow:</b>
+                        Occurs when deletion is attempted
+                        from an empty stack.
+                    </li>
+
+                </ul>
+
+            </div>
+
+        </div>
+
+
+    </section>
+
+
+
+    <!-- ==================================================
+         C PROGRAMMING
+    ================================================== -->
+
+    <section class="subject" id="c">
+
+
+        <div class="subject-head">
+
+            <div class="subject-icon">
+
+                <i class="fa-solid fa-code"></i>
+
+            </div>
+
+            <div>
+
+                <h2>C Programming</h2>
+
+                <p>
+                    Programming Fundamentals & Problem Solving
+                </p>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- C Q1 -->
+
+        <div class="question">
+
+            <div class="question-top">
+
+                <span class="question-number">1</span>
+
+                <span class="question-text">
+                    Explain data types and variables in C
+                    with suitable examples.
+                </span>
+
+            </div>
+
+            <div class="question-meta">
+
+                <span class="type">7 MARKS</span>
+
+                <span class="important">IMPORTANT</span>
+
+                <button class="solution-btn"
+                        onclick="toggleSolution('c1')">
+                    VIEW SOLUTION
+                </button>
+
+            </div>
+
+
+            <div class="solution" id="c1">
+
+                <div class="solution-title">
+                    Answer:
+                </div>
+
+                Data type specifies the type of data stored
+                by a variable.
+
+                <ul>
+
+                    <li>int – Integer values</li>
+
+                    <li>float – Decimal values</li>
+
+                    <li>char – Character</li>
+
+                    <li>double – Double precision decimal</li>
+
+                </ul>
+
+                Example:
+
+                <div class="formula">
+                    int age = 20;<br>
+                    float marks = 85.5;<br>
+                    char grade = 'A';
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- C Q2 -->
+
+        <div class="question">
+
+            <div class="question-top">
+
+                <span class="question-number">2</span>
+
+                <span class="question-text">
+                    Explain different types of operators
+                    in C language.
+                </span>
+
+            </div>
+
+            <div class="question-meta">
+
+                <span class="type">7 MARKS</span>
+
+                <button class="solution-btn"
+                        onclick="toggleSolution('c2')">
+                    VIEW SOLUTION
+                </button>
+
+            </div>
+
+
+            <div class="solution" id="c2">
+
+                <div class="solution-title">
+                    Answer:
+                </div>
+
+                Operators are symbols used to perform
+                operations on operands.
+
+                <ul>
+
+                    <li>Arithmetic: +, -, *, /, %</li>
+
+                    <li>Relational: &lt;, &gt;, ==, !=</li>
+
+                    <li>Logical: &&, ||, !</li>
+
+                    <li>Assignment: =, +=, -=</li>
+
+                    <li>Increment/Decrement: ++, --</li>
+
+                    <li>Bitwise: &, |, ^, &lt;&lt;, &gt;&gt;</li>
+
+                </ul>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- C Q3 -->
+
+        <div class="question">
+
+            <div class="question-top">
+
+                <span class="question-number">3</span>
+
+                <span class="question-text">
+                    Explain for, while and do-while loops
+                    with examples.
+                </span>
+
+            </div>
+
+            <div class="question-meta">
+
+                <span class="type">7 MARKS</span>
+
+                <span class="important">IMPORTANT</span>
+
+                <button class="solution-btn"
+                        onclick="toggleSolution('c3')">
+                    VIEW SOLUTION
+                </button>
+
+            </div>
+
+
+            <div class="solution" id="c3">
+
+                <div class="solution-title">
+                    Answer:
+                </div>
+
+                Loops are used to execute a block of code
+                repeatedly.
+
+                <ul>
+
+                    <li>
+                        <b>for:</b>
+                        Used when number of iterations is known.
+                    </li>
+
+                    <li>
+                        <b>while:</b>
+                        Condition is checked before execution.
+                    </li>
+
+                    <li>
+                        <b>do-while:</b>
+                        Executes at least once.
+                    </li>
+
+                </ul>
+
+                Example:
+
+                <div class="formula">
+                    for(i = 1; i &lt;= 5; i++)<br>
+                    {<br>
+                    &nbsp;&nbsp;printf("%d", i);<br>
+                    }
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- C Q4 -->
+
+        <div class="question">
+
+            <div class="question-top">
+
+                <span class="question-number">4</span>
+
+                <span class="question-text">
+                    Explain one-dimensional and two-dimensional
+                    arrays with examples.
+                </span>
+
+            </div>
+
+            <div class="question-meta">
+
+                <span class="type">7 MARKS</span>
+
+                <button class="solution-btn"
+                        onclick="toggleSolution('c4')">
+                    VIEW SOLUTION
+                </button>
+
+            </div>
+
+
+            <div class="solution" id="c4">
+
+                <div class="solution-title">
+                    Answer:
+                </div>
+
+                Array is a collection of elements of the
+                same data type stored in contiguous memory.
+
+                <div class="formula">
+                    int a[5];<br><br>
+                    int matrix[3][3];
+                </div>
+
+                A one-dimensional array uses one index,
+                while a two-dimensional array uses rows
+                and columns.
+
+            </div>
+
+        </div>
+
+
+
+        <!-- C Q5 -->
+
+        <div class="question">
+
+            <div class="question-top">
+
+                <span class="question-number">5</span>
+
+                <span class="question-text">
+                    What is a function? Explain function
+                    declaration, definition and calling.
+                </span>
+
+            </div>
+
+            <div class="question-meta">
+
+                <span class="type">7 MARKS</span>
+
+                <span class="important">IMPORTANT</span>
+
+                <button class="solution-btn"
+                        onclick="toggleSolution('c5')">
+                    VIEW SOLUTION
+                </button>
+
+            </div>
+
+
+            <div class="solution" id="c5">
+
+                <div class="solution-title">
+                    Answer:
+                </div>
+
+                A function is a block of code designed to
+                perform a particular task.
+
+                <ul>
+
+                    <li>
+                        <b>Declaration:</b>
+                        Tells compiler about function.
+                    </li>
+
+                    <li>
+                        <b>Definition:</b>
+                        Contains actual function body.
+                    </li>
+
+                    <li>
+                        <b>Calling:</b>
+                        Executes the function.
+                    </li>
+
+                </ul>
+
+                Example:
+
+                <div class="formula">
+                    int add(int a, int b);<br><br>
+
+                    int add(int a, int b)<br>
+                    {<br>
+                    &nbsp;&nbsp;return a + b;<br>
+                    }
+                </div>
+
+            </div>
+
+        </div>
+
+
+    </section>
+
+
+
+    <!-- ==================================================
+         MATHEMATICS-II
+    ================================================== -->
+
+    <section class="subject" id="maths">
+
+
+        <div class="subject-head">
+
+            <div class="subject-icon">
+
+                <i class="fa-solid fa-calculator"></i>
+
+            </div>
+
+            <div>
+
+                <h2>Mathematics-II</h2>
+
+                <p>
+                    Engineering Mathematics-II
+                </p>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- Maths Q1 -->
+
+        <div class="question">
+
+            <div class="question-top">
+
+                <span class="question-number">1</span>
+
+                <span class="question-text">
+                    Define Laplace Transform and write
+                    its basic properties.
+                </span>
+
+            </div>
+
+            <div class="question-meta">
+
+                <span class="type">7 MARKS</span>
+
+                <span class="important">IMPORTANT</span>
+
+                <button class="solution-btn"
+                        onclick="toggleSolution('m1')">
+                    VIEW SOLUTION
+                </button>
+
+            </div>
+
+
+            <div class="solution" id="m1">
+
+                <div class="solution-title">
+                    Answer:
+                </div>
+
+                Laplace Transform converts a function of
+                time into a function of complex variable s.
+
+                <div class="formula">
+                    L{f(t)} = ∫₀∞ e^(-st) f(t) dt
+                </div>
+
+                Important properties include:
+
+                <ul>
+
+                    <li>Linearity</li>
+
+                    <li>First shifting property</li>
+
+                    <li>Second shifting property</li>
+
+                    <li>Differentiation property</li>
+
+                    <li>Integration property</li>
+
+                </ul>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- Maths Q2 -->
+
+        <div class="question">
+
+            <div class="question-top">
+
+                <span class="question-number">2</span>
+
+                <span class="question-text">
+                    Find Laplace Transform of standard
+                    functions.
+                </span>
+
+            </div>
+
+            <div class="question-meta">
+
+                <span class="type">7 MARKS</span>
+
+                <span class="important">IMPORTANT</span>
+
+                <button class="solution-btn"
+                        onclick="toggleSolution('m2')">
+                    VIEW SOLUTION
+                </button>
+
+            </div>
+
+
+            <div class="solution" id="m2">
+
+                <div class="solution-title">
+                    Important Formulae:
+                </div>
+
+                <div class="formula">
+                    L{1} = 1/s<br><br>
+
+                    L{t} = 1/s²<br><br>
+
+                    L{tⁿ} = n!/sⁿ⁺¹<br><br>
+
+                    L{eᵃᵗ} = 1/(s-a)<br><br>
+
+                    L{sin(at)} = a/(s²+a²)<br><br>
+
+                    L{cos(at)} = s/(s²+a²)
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- Maths Q3 -->
+
+        <div class="question">
+
+            <div class="question-top">
+
+                <span class="question-number">3</span>
+
+                <span class="question-text">
+                    Solve a differential equation using
+                    Laplace Transform.
+                </span>
+
+            </div>
+
+            <div class="question-meta">
+
+                <span class="type">7 MARKS</span>
+
+                <button class="solution-btn"
+                        onclick="toggleSolution('m3')">
+                    VIEW SOLUTION
+                </button>
+
+            </div>
+
+
+            <div class="solution" id="m3">
+
+                <div class="solution-title">
+                    General Method:
+                </div>
+
+                <ul>
+
+                    <li>Take Laplace Transform on both sides.</li>
+
+                    <li>Use initial conditions.</li>
+
+                    <li>Solve the equation in terms of s.</li>
+
+                    <li>Apply inverse Laplace Transform.</li>
+
+                    <li>Obtain the required function y(t).</li>
+
+                </ul>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- Maths Q4 -->
+
+        <div class="question">
+
+            <div class="question-top">
+
+                <span class="question-number">4</span>
+
+                <span class="question-text">
+                    Explain Fourier series and write the
+                    expressions for Fourier coefficients.
+                </span>
+
+            </div>
+
+            <div class="question-meta">
+
+                <span class="type">7 MARKS</span>
+
+                <span class="important">IMPORTANT</span>
+
+                <button class="solution-btn"
+                        onclick="toggleSolution('m4')">
+                    VIEW SOLUTION
+                </button>
+
+            </div>
+
+
+            <div class="solution" id="m4">
+
+                <div class="solution-title">
+                    Answer:
+                </div>
+
+                Fourier series represents a periodic function
+                as a sum of sine and cosine terms.
+
+                <div class="formula">
+                    f(x) = a₀/2 + Σ [aₙ cos(nx) + bₙ sin(nx)]
+                </div>
+
+                Coefficients are obtained by integration
+                over the required interval.
+
+            </div>
+
+        </div>
+
+
+
+        <!-- Maths Q5 -->
+
+        <div class="question">
+
+            <div class="question-top">
+
+                <span class="question-number">5</span>
+
+                <span class="question-text">
+                    Explain complex numbers and their
+                    basic properties.
+                </span>
+
+            </div>
+
+            <div class="question-meta">
+
+                <span class="type">7 MARKS</span>
+
+                <button class="solution-btn"
+                        onclick="toggleSolution('m5')">
+                    VIEW SOLUTION
+                </button>
+
+            </div>
+
+
+            <div class="solution" id="m5">
+
+                <div class="solution-title">
+                    Answer:
+                </div>
+
+                A complex number is written as:
+
+                <div class="formula">
+                    z = a + ib
+                </div>
+
+                where a is the real part, b is the imaginary
+                part and i² = -1.
+
+                Important concepts include:
+
+                <ul>
+
+                    <li>Real and imaginary parts</li>
+
+                    <li>Conjugate</li>
+
+                    <li>Modulus</li>
+
+                    <li>Argument</li>
+
+                    <li>Polar form</li>
+
+                </ul>
+
+            </div>
+
+        </div>
+
+
+    </section>
+
+
+
+    <!-- ==================================================
+         CYBER SECURITY
+    ================================================== -->
+
+    <section class="subject" id="cyber">
+
+
+        <div class="subject-head">
+
+            <div class="subject-icon">
+
+                <i class="fa-solid fa-shield-halved"></i>
+
+            </div>
+
+            <div>
+
+                <h2>Cyber Security</h2>
+
+                <p>
+                    Cyber Security & Cyber Crime
+                </p>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- Cyber Q1 -->
+
+        <div class="question">
+
+            <div class="question-top">
+
+                <span class="question-number">1</span>
+
+                <span class="question-text">
+                    Explain the meaning and origin of
+                    the term Cybercrime.
+                </span>
+
+            </div>
+
+            <div class="question-meta">
+
+                <span class="type">7 MARKS</span>
+
+                <span class="important">IMPORTANT</span>
+
+                <button class="solution-btn"
+                        onclick="toggleSolution('cyber1')">
+                    VIEW SOLUTION
+                </button>
+
+            </div>
+
+
+            <div class="solution" id="cyber1">
+
+                <div class="solution-title">
+                    Answer:
+                </div>
+
+                Cybercrime refers to illegal activities
+                performed using computers, networks or
+                digital systems.
+
+                Examples include:
+
+                <ul>
+
+                    <li>Unauthorized access</li>
+
+                    <li>Online fraud</li>
+
+                    <li>Identity theft</li>
+
+                    <li>Phishing</li>
+
+                    <li>Data theft</li>
+
+                </ul>
+
+                Cybercrime can cause financial, personal
+                and organizational losses.
+
+            </div>
+
+        </div>
+
+
+
+        <!-- Cyber Q2 -->
+
+        <div class="question">
+
+            <div class="question-top">
+
+                <span class="question-number">2</span>
+
+                <span class="question-text">
+                    What is phishing? Explain its types
+                    and prevention.
+                </span>
+
+            </div>
+
+            <div class="question-meta">
+
+                <span class="type">7 MARKS</span>
+
+                <span class="important">IMPORTANT</span>
+
+                <button class="solution-btn"
+                        onclick="toggleSolution('cyber2')">
+                    VIEW SOLUTION
+                </button>
+
+            </div>
+
+
+            <div class="solution" id="cyber2">
+
+                <div class="solution-title">
+                    Answer:
+                </div>
+
+                Phishing is a social engineering attack in
+                which an attacker tries to trick a person
+                into revealing sensitive information.
+
+                Common forms include:
+
+                <ul>
+
+                    <li>Email phishing</li>
+
+                    <li>Smishing</li>
+
+                    <li>Vishing</li>
+
+                    <li>Fake websites</li>
+
+                </ul>
+
+                Prevention:
+
+                <ul>
+
+                    <li>Check sender and website carefully.</li>
+
+                    <li>Do not share passwords or OTPs.</li>
+
+                    <li>Use multi-factor authentication.</li>
+
+                    <li>Avoid suspicious links.</li>
+
+                </ul>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- Cyber Q3 -->
+
+        <div class="question">
+
+            <div class="question-top">
+
+                <span class="question-number">3</span>
+
+                <span class="question-text">
+                    Define cyber stalking. Explain its
+                    effects and prevention.
+                </span>
+
+            </div>
+
+            <div class="question-meta">
+
+                <span class="type">7 MARKS</span>
+
+                <button class="solution-btn"
+                        onclick="toggleSolution('cyber3')">
+                    VIEW SOLUTION
+                </button>
+
+            </div>
+
+
+            <div class="solution" id="cyber3">
+
+                <div class="solution-title">
+                    Answer:
+                </div>
+
+                Cyber stalking means repeatedly monitoring,
+                contacting or harassing a person through
+                digital platforms.
+
+                Effects may include:
+
+                <ul>
+
+                    <li>Fear and stress</li>
+
+                    <li>Privacy problems</li>
+
+                    <li>Reputation damage</li>
+
+                </ul>
+
+                Prevention includes privacy settings,
+                blocking abusive accounts, preserving
+                evidence and reporting the behavior.
+
+            </div>
+
+        </div>
+
+
+
+        <!-- Cyber Q4 -->
+
+        <div class="question">
+
+            <div class="question-top">
+
+                <span class="question-number">4</span>
+
+                <span class="question-text">
+                    Explain social engineering and
+                    its common methods.
+                </span>
+
+            </div>
+
+            <div class="question-meta">
+
+                <span class="type">7 MARKS</span>
+
+                <span class="important">IMPORTANT</span>
+
+                <button class="solution-btn"
+                        onclick="toggleSolution('cyber4')">
+                    VIEW SOLUTION
+                </button>
+
+            </div>
+
+
+            <div class="solution" id="cyber4">
+
+                <div class="solution-title">
+                    Answer:
+                </div>
+
+                Social engineering is the manipulation of
+                people into revealing information or
+                performing an unsafe action.
+
+                Common methods include:
+
+                <ul>
+
+                    <li>Phishing</li>
+
+                    <li>Pretexting</li>
+
+                    <li>Baiting</li>
+
+                    <li>Impersonation</li>
+
+                    <li>Social manipulation</li>
+
+                </ul>
+
+                Awareness and verification are important
+                methods of prevention.
+
+            </div>
+
+        </div>
+
+
+
+        <!-- Cyber Q5 -->
+
+        <div class="question">
+
+            <div class="question-top">
+
+                <span class="question-number">5</span>
+
+                <span class="question-text">
+                    Explain malware and its major types.
+                </span>
+
+            </div>
+
+            <div class="question-meta">
+
+                <span class="type">7 MARKS</span>
+
+                <span class="important">IMPORTANT</span>
+
+                <button class="solution-btn"
+                        onclick="toggleSolution('cyber5')">
+                    VIEW SOLUTION
+                </button>
+
+            </div>
+
+
+            <div class="solution" id="cyber5">
+
+                <div class="solution-title">
+                    Answer:
+                </div>
+
+                Malware means malicious software designed
+                to damage systems, steal information or
+                perform unauthorized activities.
+
+                Major types include:
+
+                <ul>
+
+                    <li><b>Virus:</b> Attaches to files and spreads.</li>
+
+                    <li><b>Worm:</b> Spreads across networks.</li>
+
+                    <li><b>Trojan:</b> Pretends to be legitimate software.</li>
+
+                    <li><b>Ransomware:</b> Restricts access to data or systems.</li>
+
+                    <li><b>Spyware:</b> Secretly collects information.</li>
+
+                </ul>
+
+            </div>
+
+        </div>
+
+
+        <!-- Cyber Q6 -->
+
+        <div class="question">
+
+            <div class="question-top">
+
+                <span class="question-number">6</span>
+
+                <span class="question-text">
+                    What is a botnet? Explain its working
+                    and prevention.
+                </span>
+
+            </div>
+
+            <div class="question-meta">
+
+                <span class="type">7 MARKS</span>
+
+                <button class="solution-btn"
+                        onclick="toggleSolution('cyber6')">
+                    VIEW SOLUTION
+                </button>
+
+            </div>
+
+
+            <div class="solution" id="cyber6">
+
+                <div class="solution-title">
+                    Answer:
+                </div>
+
+                A botnet is a group of compromised devices
+                controlled by an attacker.
+
+                It may be used for malicious activities
+                such as spam, disruption or unauthorized
+                activity.
+
+                Prevention includes keeping software
+                updated, using security tools and avoiding
+                suspicious files and links.
+
+            </div>
+
+        </div>
+
+
+        <!-- Cyber Q7 -->
+
+        <div class="question">
+
+            <div class="question-top">
+
+                <span class="question-number">7</span>
+
+                <span class="question-text">
+                    Explain identity theft and its
+                    prevention methods.
+                </span>
+
+            </div>
+
+            <div class="question-meta">
+
+                <span class="type">7 MARKS</span>
+
+                <button class="solution-btn"
+                        onclick="toggleSolution('cyber7')">
+                    VIEW SOLUTION
+                </button>
+
+            </div>
+
+
+            <div class="solution" id="cyber7">
+
+                <div class="solution-title">
+                    Answer:
+                </div>
+
+                Identity theft occurs when someone's personal
+                information is misused without permission.
+
+                Prevention:
+
+                <ul>
+
+                    <li>Use strong passwords.</li>
+
+                    <li>Enable multi-factor authentication.</li>
+
+                    <li>Do not share sensitive information.</li>
+
+                    <li>Monitor accounts regularly.</li>
+
+                    <li>Be careful with suspicious messages.</li>
+
+                </ul>
+
+            </div>
+
+        </div>
+
+
+    </section>
+
+
+
+    <!-- ==================================================
+         EXAM TIP
+    ================================================== -->
+
+    <div class="tip">
+
+        <strong>📌 Exam Tip:</strong>
+
+        Important questions ko prepare karte time
+        <b>definition + explanation + example +
+        diagram/formula/program</b> jahan applicable ho,
+        zaroor prepare karo.
+
+        <br><br>
+
+        ⭐ Pehle <b>IMPORTANT</b> marked questions karo,
+        phir baaki questions revise karo.
+
     </div>
 
-</div>
 
 
-<div class="question">
+    <div class="footer">
 
-<span class="question-number">1</span>
-
-<span class="question-text">
-
-Explain the basic organization of a computer
-with a neat diagram.
-
-</span>
-
-<div class="type">
-7 MARKS
-</div>
-
-</div>
-
-
-<div class="question">
-
-<span class="question-number">2</span>
-
-<span class="question-text">
-
-Explain different types of registers
-and their functions.
-
-</span>
-
-<div class="type">
-7 MARKS
-</div>
-
-</div>
-
-
-<div class="question">
-
-<span class="question-number">3</span>
-
-<span class="question-text">
-
-Explain the instruction cycle with
-its different phases.
-
-</span>
-
-<div class="type">
-7 MARKS
-</div>
-
-</div>
-
-
-<div class="question">
-
-<span class="question-number">4</span>
-
-<span class="question-text">
-
-Explain memory hierarchy and cache memory.
-
-</span>
-
-<div class="type">
-7 MARKS
-</div>
-
-</div>
-
-
-<div class="question">
-
-<span class="question-number">5</span>
-
-<span class="question-text">
-
-What is stack organization? Explain
-stack operations.
-
-</span>
-
-<div class="type">
-IMPORTANT
-</div>
-
-</div>
-
-
-</section>
-
-
-
-<!-- ==================================================
-     C PROGRAMMING
-================================================== -->
-
-<section class="subject"
-id="c">
-
-
-<div class="subject-head">
-
-    <div class="subject-icon">
-
-        <i class="fa-solid fa-code"></i>
+        © 2026 CampusX • Smart Study Hub
 
     </div>
-
-    <div>
-
-        <h2>C Programming</h2>
-
-        <p>
-            Programming fundamentals
-        </p>
-
-    </div>
-
-</div>
-
-
-<div class="question">
-
-<span class="question-number">1</span>
-
-<span class="question-text">
-
-Explain data types and variables in C
-with examples.
-
-</span>
-
-<div class="type">
-7 MARKS
-</div>
-
-</div>
-
-
-<div class="question">
-
-<span class="question-number">2</span>
-
-<span class="question-text">
-
-Explain different types of operators
-in C language.
-
-</span>
-
-<div class="type">
-7 MARKS
-</div>
-
-</div>
-
-
-<div class="question">
-
-<span class="question-number">3</span>
-
-<span class="question-text">
-
-Explain for, while and do-while loops
-with examples.
-
-</span>
-
-<div class="type">
-7 MARKS
-</div>
-
-</div>
-
-
-<div class="question">
-
-<span class="question-number">4</span>
-
-<span class="question-text">
-
-Explain one-dimensional and
-two-dimensional arrays.
-
-</span>
-
-<div class="type">
-7 MARKS
-</div>
-
-</div>
-
-
-<div class="question">
-
-<span class="question-number">5</span>
-
-<span class="question-text">
-
-What is a function? Explain function
-declaration, definition and calling.
-
-</span>
-
-<div class="type">
-IMPORTANT
-</div>
-
-</div>
-
-
-</section>
-
-
-
-<!-- ==================================================
-     MATHEMATICS
-================================================== -->
-
-<section class="subject"
-id="maths">
-
-
-<div class="subject-head">
-
-    <div class="subject-icon">
-
-        <i class="fa-solid fa-calculator"></i>
-
-    </div>
-
-    <div>
-
-        <h2>Mathematics-II</h2>
-
-        <p>
-            Engineering Mathematics-II
-        </p>
-
-    </div>
-
-</div>
-
-
-<div class="question">
-
-<span class="question-number">1</span>
-
-<span class="question-text">
-
-Solve a differential equation using
-appropriate methods.
-
-</span>
-
-<div class="type">
-7 MARKS
-</div>
-
-</div>
-
-
-<div class="question">
-
-<span class="question-number">2</span>
-
-<span class="question-text">
-
-Define Laplace Transform and explain
-its important properties.
-
-</span>
-
-<div class="type">
-7 MARKS
-</div>
-
-</div>
-
-
-<div class="question">
-
-<span class="question-number">3</span>
-
-<span class="question-text">
-
-Find the Laplace Transform of
-standard functions.
-
-</span>
-
-<div class="type">
-IMPORTANT
-</div>
-
-</div>
-
-
-<div class="question">
-
-<span class="question-number">4</span>
-
-<span class="question-text">
-
-Explain Fourier series and derive
-the required coefficients.
-
-</span>
-
-<div class="type">
-7 MARKS
-</div>
-
-</div>
-
-
-<div class="question">
-
-<span class="question-number">5</span>
-
-<span class="question-text">
-
-Explain complex variables and
-basic properties of complex numbers.
-
-</span>
-
-<div class="type">
-IMPORTANT
-</div>
-
-</div>
-
-
-</section>
-
-
-
-<!-- ==================================================
-     CYBER SECURITY
-================================================== -->
-
-<section class="subject"
-id="cyber">
-
-
-<div class="subject-head">
-
-    <div class="subject-icon">
-
-        <i class="fa-solid fa-shield-halved"></i>
-
-    </div>
-
-    <div>
-
-        <h2>Cyber Security</h2>
-
-        <p>
-            Cyber security and cyber crime
-        </p>
-
-    </div>
-
-</div>
-
-
-<div class="question">
-
-<span class="question-number">1</span>
-
-<span class="question-text">
-
-Explain the meaning and origin of
-the term Cybercrime.
-
-</span>
-
-<div class="type">
-7 MARKS
-</div>
-
-</div>
-
-
-<div class="question">
-
-<span class="question-number">2</span>
-
-<span class="question-text">
-
-Define cyber stalking. Explain its
-methods, effects and prevention.
-
-</span>
-
-<div class="type">
-7 MARKS
-</div>
-
-</div>
-
-
-<div class="question">
-
-<span class="question-number">3</span>
-
-<span class="question-text">
-
-What is phishing? Explain its types
-and prevention.
-
-</span>
-
-<div class="type">
-7 MARKS
-</div>
-
-</div>
-
-
-<div class="question">
-
-<span class="question-number">4</span>
-
-<span class="question-text">
-
-Explain social engineering and
-its common methods.
-
-</span>
-
-<div class="type">
-7 MARKS
-</div>
-
-</div>
-
-
-<div class="question">
-
-<span class="question-number">5</span>
-
-<span class="question-text">
-
-Explain malware and its major types.
-
-</span>
-
-<div class="type">
-IMPORTANT
-</div>
-
-</div>
-
-
-<div class="tip">
-
-<strong>📌 Exam Tip:</strong>
-
-इन questions को prepare करते समय
-definition + explanation + examples +
-prevention/diagram जहाँ applicable हो,
-ज़रूर तैयार करना।
-
-</div>
-
-
-</section>
 
 
 </main>
+
+
+
+<!-- ==================================================
+     JAVASCRIPT
+================================================== -->
+
+<script>
+
+    function toggleSolution(id) {
+
+        const solution = document.getElementById(id);
+
+        if (solution.classList.contains("show")) {
+
+            solution.classList.remove("show");
+
+        } else {
+
+            solution.classList.add("show");
+
+        }
+
+    }
+
+</script>
 
 
 </body>

@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CampusX | BCS301 Complexity</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Inter", sans-serif;
+            background: #f5f7fb;
+            color: #0f172a;
+            min-height: 100vh;
+        }
+
+        /* NAVBAR */
+
+        .navbar {
+            height: 72px;
+            background: white;
+            border-bottom: 1px solid #e5e7eb;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            padding: 0 6%;
+
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 12px;
+
+            background: linear-gradient(
+                135deg,
+                #2563eb,
+                #7c3aed
+            );
+
+            color: white;
+        }
+
+        .accent {
+            color: #2563eb;
+        }
+
+        .back-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+
+            color: #64748b;
+            text-decoration: none;
+
+            font-size: 12px;
+            font-weight: 600;
+
+            transition: .25s ease;
+        }
+
+        .back-btn:hover {
+            color: #2563eb;
+        }
+
+        /* CONTAINER */
+
+        .container {
+            width: min(1100px, 92%);
+            margin: 40px auto 60px;
+        }
+
+        /* HEADER */
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .page-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+
+            padding: 7px 13px;
+
+            border-radius: 50px;
+
+            background: #ecfdf5;
+            color: #059669;
+
+            font-size: 10px;
+            font-weight: 700;
+
+            margin-bottom: 12px;
+        }
+
+        .page-header h1 {
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 36px;
+            margin-bottom: 8px;
+        }
+
+        .page-header h1 span {
+            background: linear-gradient(
+                90deg,
+                #2563eb,
+                #7c3aed
+            );
+
+            -webkit-background-clip: text;
+            background-clip: text;
+
+            color: transparent;
+        }
+
+        .page-header p {
+            color: #64748b;
+            font-size: 13px;
+        }
+
+        /* SEARCH */
+
+        .search-box {
+            max-width: 650px;
+            margin: 0 auto 30px;
+            position: relative;
+        }
+
+        .search-box i {
+            position: absolute;
+
+            left: 18px;
+            top: 50%;
+
+            transform: translateY(-50%);
+
+            color: #94a3b8;
+        }
+
+        .search-box input {
+            width: 100%;
+
+            padding: 14px 18px 14px 48px;
+
+            border: 1px solid #e2e8f0;
+            border-radius: 14px;
+
+            outline: none;
+
+            background: white;
+
+            font-family: "Inter", sans-serif;
+            font-size: 13px;
+        }
+
+        .search-box input:focus {
+            border-color: #93c5fd;
+
+            box-shadow:
+                0 0 0 4px #eff6ff;
+        }
+
+        /* FORMULA GRID */
+
+        .formula-grid {
+            display: grid;
+
+            grid-template-columns:
+                repeat(2, 1fr);
+
+            gap: 18px;
+        }
+
+        .formula-card {
+            background: white;
+
+            border: 1px solid #e5e7eb;
+            border-radius: 18px;
+
+            padding: 22px;
+
+            box-shadow:
+                0 8px 25px rgba(
+                    15,
+                    23,
+                    42,
+                    .04
+                );
+
+            transition: .25s ease;
+        }
+
+        .formula-card:hover {
+            transform: translateY(-4px);
+
+            box-shadow:
+                0 16px 35px rgba(
+                    15,
+                    23,
+                    42,
+                    .08
+                );
+
+            border-color: #bfdbfe;
+        }
+
+        .unit {
+            display: inline-block;
+
+            padding: 5px 9px;
+
+            border-radius: 7px;
+
+            background: #eff6ff;
+            color: #2563eb;
+
+            font-size: 9px;
+            font-weight: 800;
+
+            margin-bottom: 12px;
+        }
+
+        .formula-card h2 {
+            font-family: "Space Grotesk", sans-serif;
+
+            font-size: 18px;
+
+            margin-bottom: 12px;
+        }
+
+        .formula-card p {
+            color: #64748b;
+
+            font-size: 12px;
+
+            line-height: 1.6;
+
+            margin-bottom: 12px;
+        }
+
+        .formula-box {
+            background: #0f172a;
+
+            color: #e2e8f0;
+
+            border-radius: 12px;
+
+            padding: 16px;
+
+            font-family: Consolas, monospace;
+
+            font-size: 12px;
+
+            line-height: 1.8;
+
+            overflow-x: auto;
+        }
+
+        .formula-box strong {
+            color: white;
+        }
+
+        /* INFO */
+
+        .info-box {
+            margin-top: 25px;
+
+            background: white;
+
+            border: 1px dashed #cbd5e1;
+
+            border-radius: 18px;
+
+            padding: 20px;
+
+            text-align: center;
+
+            color: #64748b;
+        }
+
+        .info-box i {
+            color: #2563eb;
+            margin-right: 7px;
+        }
+
+        .info-box p {
+            font-size: 11px;
+            margin-top: 6px;
+        }
+
+        /* MOBILE */
+
+        @media (max-width: 700px) {
+
+            .navbar {
+                padding: 0 4%;
+            }
+
+            .formula-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .page-header h1 {
+                font-size: 30px;
+            }
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+<header class="navbar">
+
+    <div class="logo">
+
+        <div class="logo-icon">
+            <i class="fa-solid fa-graduation-cap"></i>
+        </div>
+
+        Campus<span class="accent">X</span>
+
+    </div>
+
+
+    <a href="/study" class="back-btn">
+
+        <i class="fa-solid fa-arrow-left"></i>
+
+        Back to Study Hub
+
+    </a>
+
+</header>
+
+
+<main class="container">
+
+
+    <!-- HEADER -->
+
+    <section class="page-header">
+
+        <span class="page-badge">
+
+            <i class="fa-solid fa-clock"></i>
+
+            BCS301 • COMPLEXITY
+
+        </span>
+
+
+        <h1>
+
+            Data Structure <span>Complexity</span>
+
+        </h1>
+
+
+        <p>
+
+            Important time and space complexity formulas
+            for BCS301 examination.
+
+        </p>
+
+    </section>
+
+
+    <!-- SEARCH -->
+
+    <div class="search-box">
+
+        <i class="fa-solid fa-magnifying-glass"></i>
+
+        <input
+            type="text"
+            id="formulaSearch"
+            placeholder="Search complexity, sorting, searching..."
+            onkeyup="searchFormulas()">
+
+    </div>
+
+
+    <!-- FORMULAS -->
+
+    <section class="formula-grid" id="formulaGrid">
+
+
+        <!-- BIG O -->
+
+        <div class="formula-card">
+
+            <span class="unit">
+                BASIC COMPLEXITY
+            </span>
+
+            <h2>
+                Big-O Notation
+            </h2>
+
+            <p>
+                Big-O represents the upper bound
+                of an algorithm's growth rate.
+            </p>
+
+            <div class="formula-box">
+
+                <strong>Common Complexities</strong>
+
+                <br><br>
+
+                O(1) → Constant
+
+                <br>
+
+                O(log n) → Logarithmic
+
+                <br>
+
+                O(n) → Linear
+
+                <br>
+
+                O(n log n) → Linearithmic
+
+                <br>
+
+                O(n²) → Quadratic
+
+                <br>
+
+                O(2ⁿ) → Exponential
+
+            </div>
+
+        </div>
+
+
+        <!-- LINEAR SEARCH -->
+
+        <div class="formula-card">
+
+            <span class="unit">
+                SEARCHING
+            </span>
+
+            <h2>
+                Linear Search
+            </h2>
+
+            <p>
+                Sequentially checks every element
+                until the required element is found.
+            </p>
+
+            <div class="formula-box">
+
+                <strong>Best Case:</strong> O(1)
+
+                <br>
+
+                <strong>Average Case:</strong> O(n)
+
+                <br>
+
+                <strong>Worst Case:</strong> O(n)
+
+                <br><br>
+
+                Space = O(1)
+
+            </div>
+
+        </div>
+
+
+        <!-- BINARY SEARCH -->
+
+        <div class="formula-card">
+
+            <span class="unit">
+                SEARCHING
+            </span>
+
+            <h2>
+                Binary Search
+            </h2>
+
+            <p>
+                Works on a sorted array by repeatedly
+                dividing the search space into two halves.
+            </p>
+
+            <div class="formula-box">
+
+                <strong>Best Case:</strong> O(1)
+
+                <br>
+
+                <strong>Average Case:</strong> O(log n)
+
+                <br>
+
+                <strong>Worst Case:</strong> O(log n)
+
+                <br><br>
+
+                Space = O(1)
+
+            </div>
+
+        </div>
+
+
+        <!-- BUBBLE SORT -->
+
+        <div class="formula-card">
+
+            <span class="unit">
+                SORTING
+            </span>
+
+            <h2>
+                Bubble Sort
+            </h2>
+
+            <p>
+                Repeatedly compares adjacent elements
+                and swaps them when necessary.
+            </p>
+
+            <div class="formula-box">
+
+                <strong>Best Case:</strong> O(n)
+
+                <br>
+
+                <strong>Average Case:</strong> O(n²)
+
+                <br>
+
+                <strong>Worst Case:</strong> O(n²)
+
+                <br><br>
+
+                Space = O(1)
+
+            </div>
+
+        </div>
+
+
+        <!-- SELECTION SORT -->
+
+        <div class="formula-card">
+
+            <span class="unit">
+                SORTING
+            </span>
+
+            <h2>
+                Selection Sort
+            </h2>
+
+            <p>
+                Finds the minimum element and places
+                it at the correct position.
+            </p>
+
+            <div class="formula-box">
+
+                <strong>Best Case:</strong> O(n²)
+
+                <br>
+
+                <strong>Average Case:</strong> O(n²)
+
+                <br>
+
+                <strong>Worst Case:</strong> O(n²)
+
+                <br><br>
+
+                Space = O(1)
+
+            </div>
+
+        </div>
+
+
+        <!-- INSERTION SORT -->
+
+        <div class="formula-card">
+
+            <span class="unit">
+                SORTING
+            </span>
+
+            <h2>
+                Insertion Sort
+            </h2>
+
+            <p>
+                Builds the final sorted array one element
+                at a time.
+            </p>
+
+            <div class="formula-box">
+
+                <strong>Best Case:</strong> O(n)
+
+                <br>
+
+                <strong>Average Case:</strong> O(n²)
+
+                <br>
+
+                <strong>Worst Case:</strong> O(n²)
+
+                <br><br>
+
+                Space = O(1)
+
+            </div>
+
+        </div>
+
+
+        <!-- STACK -->
+
+        <div class="formula-card">
+
+            <span class="unit">
+                STACK
+            </span>
+
+            <h2>
+                Stack Operations
+            </h2>
+
+            <p>
+                PUSH and POP operations are performed
+                from the top of the stack.
+            </p>
+
+            <div class="formula-box">
+
+                PUSH → O(1)
+
+                <br>
+
+                POP → O(1)
+
+                <br>
+
+                PEEK → O(1)
+
+                <br>
+
+                Space → O(n)
+
+            </div>
+
+        </div>
+
+
+        <!-- QUEUE -->
+
+        <div class="formula-card">
+
+            <span class="unit">
+                QUEUE
+            </span>
+
+            <h2>
+                Queue Operations
+            </h2>
+
+            <p>
+                Queue follows FIFO —
+                First In, First Out.
+            </p>
+
+            <div class="formula-box">
+
+                ENQUEUE → O(1)
+
+                <br>
+
+                DEQUEUE → O(1)
+
+                <br>
+
+                FRONT → O(1)
+
+                <br>
+
+                Space → O(n)
+
+            </div>
+
+        </div>
+
+
+        <!-- LINKED LIST -->
+
+        <div class="formula-card">
+
+            <span class="unit">
+                LINKED LIST
+            </span>
+
+            <h2>
+                Linked List Operations
+            </h2>
+
+            <p>
+                Basic complexity of common linked-list
+                operations.
+            </p>
+
+            <div class="formula-box">
+
+                Insert at Beginning → O(1)
+
+                <br>
+
+                Delete at Beginning → O(1)
+
+                <br>
+
+                Search → O(n)
+
+                <br>
+
+                Access by Index → O(n)
+
+            </div>
+
+        </div>
+
+
+        <!-- TREE -->
+
+        <div class="formula-card">
+
+            <span class="unit">
+                TREES
+            </span>
+
+            <h2>
+                Binary Search Tree
+            </h2>
+
+            <p>
+                Complexity depends on the height
+                of the tree.
+            </p>
+
+            <div class="formula-box">
+
+                Balanced BST:
+
+                <br>
+
+                Search → O(log n)
+
+                <br>
+
+                Insert → O(log n)
+
+                <br>
+
+                Delete → O(log n)
+
+                <br><br>
+
+                Worst Case → O(n)
+
+            </div>
+
+        </div>
+
+
+        <!-- GRAPH -->
+
+        <div class="formula-card">
+
+            <span class="unit">
+                GRAPHS
+            </span>
+
+            <h2>
+                BFS & DFS
+            </h2>
+
+            <p>
+                Graph traversal algorithms used
+                for visiting vertices and edges.
+            </p>
+
+            <div class="formula-box">
+
+                <strong>BFS:</strong> O(V + E)
+
+                <br>
+
+                <strong>DFS:</strong> O(V + E)
+
+                <br><br>
+
+                V = Vertices
+
+                <br>
+
+                E = Edges
+
+            </div>
+
+        </div>
+
+
+    </section>
+
+
+    <!-- INFO -->
+
+    <section class="info-box">
+
+        <div>
+
+            <i class="fa-solid fa-lightbulb"></i>
+
+            <strong>Exam Tip:</strong>
+
+            Learn Best, Average and Worst Case
+            complexities with examples.
+
+        </div>
+
+        <p>
+
+            These complexity values are especially
+            useful for searching, sorting, stacks,
+            queues, trees and graph questions.
+
+        </p>
+
+    </section>
+
+
+</main>
+
+
+<script>
+
+function searchFormulas() {
+
+    let input =
+        document
+        .getElementById("formulaSearch")
+        .value
+        .toLowerCase()
+        .trim();
+
+
+    let cards =
+        document.querySelectorAll(".formula-card");
+
+
+    cards.forEach(function(card) {
+
+        let text =
+            card.innerText.toLowerCase();
+
+
+        if (text.includes(input)) {
+
+            card.style.display = "";
+
+        } else {
+
+            card.style.display = "none";
+
+        }
+
+    });
+
+}
+
+</script>
+
+
+</body>
+
+</html>

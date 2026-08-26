@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CampusX | BCS301 Notes</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Inter", sans-serif;
+            background: #f5f7fb;
+            color: #0f172a;
+        }
+
+        .navbar {
+            height: 72px;
+            background: white;
+            border-bottom: 1px solid #e5e7eb;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            padding: 0 6%;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 12px;
+
+            background: linear-gradient(135deg, #2563eb, #7c3aed);
+            color: white;
+        }
+
+        .accent {
+            color: #2563eb;
+        }
+
+        .back-btn {
+            color: #64748b;
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .back-btn:hover {
+            color: #2563eb;
+        }
+
+        .container {
+            width: min(1050px, 92%);
+            margin: 40px auto 60px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+
+            padding: 7px 13px;
+            border-radius: 50px;
+
+            background: #ecfdf5;
+            color: #059669;
+
+            font-size: 10px;
+            font-weight: 700;
+
+            margin-bottom: 12px;
+        }
+
+        h1 {
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 36px;
+            margin-bottom: 8px;
+        }
+
+        h1 span {
+            background: linear-gradient(90deg, #2563eb, #7c3aed);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .header p {
+            color: #64748b;
+            font-size: 13px;
+        }
+
+        .note-card {
+            background: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 18px;
+
+            padding: 23px;
+            margin-bottom: 18px;
+
+            box-shadow: 0 8px 25px rgba(15, 23, 42, .04);
+        }
+
+        .note-card h2 {
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 19px;
+            color: #2563eb;
+            margin-bottom: 12px;
+        }
+
+        .note-card p {
+            color: #475569;
+            font-size: 13px;
+            line-height: 1.7;
+            margin-bottom: 10px;
+        }
+
+        .topic {
+            padding: 12px 15px;
+            margin-top: 8px;
+
+            background: #f8fafc;
+            border: 1px solid #e5e7eb;
+            border-radius: 10px;
+
+            font-size: 13px;
+        }
+
+        .topic i {
+            color: #2563eb;
+            margin-right: 8px;
+        }
+
+        .tip {
+            background: white;
+            border: 1px dashed #cbd5e1;
+            border-radius: 16px;
+
+            padding: 20px;
+            text-align: center;
+
+            color: #64748b;
+            font-size: 12px;
+        }
+
+        .tip i {
+            color: #2563eb;
+            margin-right: 6px;
+        }
+
+        @media (max-width: 600px) {
+            .navbar {
+                padding: 0 4%;
+            }
+
+            h1 {
+                font-size: 29px;
+            }
+
+            .container {
+                width: 94%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="navbar">
+
+    <div class="logo">
+
+        <div class="logo-icon">
+            <i class="fa-solid fa-graduation-cap"></i>
+        </div>
+
+        Campus<span class="accent">X</span>
+
+    </div>
+
+    <a href="/study" class="back-btn">
+        <i class="fa-solid fa-arrow-left"></i>
+        Back to Study Hub
+    </a>
+
+</header>
+
+
+<main class="container">
+
+    <section class="header">
+
+        <span class="badge">
+            <i class="fa-solid fa-book"></i>
+            STUDY NOTES
+        </span>
+
+        <h1>
+            BCS301 <span>Data Structure</span>
+        </h1>
+
+        <p>
+            Complete exam-oriented notes for Data Structure.
+        </p>
+
+    </section>
+
+
+    <!-- UNIT 1 -->
+
+    <div class="note-card">
+
+        <h2>
+            <i class="fa-solid fa-layer-group"></i>
+            Unit 1 — Introduction & Arrays
+        </h2>
+
+        <p>
+            Data Structure is a way of organizing and storing data so that
+            operations can be performed efficiently.
+        </p>
+
+        <div class="topic">
+            <i class="fa-solid fa-check"></i>
+            Introduction to Data Structures
+        </div>
+
+        <div class="topic">
+            <i class="fa-solid fa-check"></i>
+            Classification of Data Structures
+        </div>
+
+        <div class="topic">
+            <i class="fa-solid fa-check"></i>
+            Linear and Non-Linear Data Structures
+        </div>
+
+        <div class="topic">
+            <i class="fa-solid fa-check"></i>
+            Arrays and their operations
+        </div>
+
+        <div class="topic">
+            <i class="fa-solid fa-check"></i>
+            Time and Space Complexity
+        </div>
+
+    </div>
+
+
+    <!-- UNIT 2 -->
+
+    <div class="note-card">
+
+        <h2>
+            <i class="fa-solid fa-link"></i>
+            Unit 2 — Linked Lists
+        </h2>
+
+        <div class="topic">
+            <i class="fa-solid fa-check"></i>
+            Singly Linked List
+        </div>
+
+        <div class="topic">
+            <i class="fa-solid fa-check"></i>
+            Doubly Linked List
+        </div>
+
+        <div class="topic">
+            <i class="fa-solid fa-check"></i>
+            Circular Linked List
+        </div>
+
+        <div class="topic">
+            <i class="fa-solid fa-check"></i>
+            Insertion and Deletion
+        </div>
+
+        <div class="topic">
+            <i class="fa-solid fa-check"></i>
+            Applications of Linked Lists
+        </div>
+
+    </div>
+
+
+    <!-- UNIT 3 -->
+
+    <div class="note-card">
+
+        <h2>
+            <i class="fa-solid fa-layer-group"></i>
+            Unit 3 — Stack & Queue
+        </h2>
+
+        <div class="topic">
+            <i class="fa-solid fa-check"></i>
+            Stack and its operations
+        </div>
+
+        <div class="topic">
+            <i class="fa-solid fa-check"></i>
+            Push and Pop operations
+        </div>
+
+        <div class="topic">
+            <i class="fa-solid fa-check"></i>
+            Stack Overflow and Underflow
+        </div>
+
+        <div class="topic">
+            <i class="fa-solid fa-check"></i>
+            Queue and its operations
+        </div>
+
+        <div class="topic">
+            <i class="fa-solid fa-check"></i>
+            Circular Queue
+        </div>
+
+        <div class="topic">
+            <i class="fa-solid fa-check"></i>
+            Priority Queue
+        </div>
+
+    </div>
+
+
+    <!-- UNIT 4 -->
+
+    <div class="note-card">
+
+        <h2>
+            <i class="fa-solid fa-sitemap"></i>
+            Unit 4 — Trees
+        </h2>
+
+        <div class="topic">
+            <i class="fa-solid fa-check"></i>
+            Introduction to Trees
+        </div>
+
+        <div class="topic">
+            <i class="fa-solid fa-check"></i>
+            Binary Tree
+        </div>
+
+        <div class="topic">
+            <i class="fa-solid fa-check"></i>
+            Binary Search Tree
+        </div>
+
+        <div class="topic">
+            <i class="fa-solid fa-check"></i>
+            Tree Traversals — Inorder, Preorder and Postorder
+        </div>
+
+        <div class="topic">
+            <i class="fa-solid fa-check"></i>
+            Applications of Trees
+        </div>
+
+    </div>
+
+
+    <!-- UNIT 5 -->
+
+    <div class="note-card">
+
+        <h2>
+            <i class="fa-solid fa-diagram-project"></i>
+            Unit 5 — Graphs & Searching
+        </h2>
+
+        <div class="topic">
+            <i class="fa-solid fa-check"></i>
+            Introduction to Graphs
+        </div>
+
+        <div class="topic">
+            <i class="fa-solid fa-check"></i>
+            BFS — Breadth First Search
+        </div>
+
+        <div class="topic">
+            <i class="fa-solid fa-check"></i>
+            DFS — Depth First Search
+        </div>
+
+        <div class="topic">
+            <i class="fa-solid fa-check"></i>
+            Linear Search
+        </div>
+
+        <div class="topic">
+            <i class="fa-solid fa-check"></i>
+            Binary Search
+        </div>
+
+        <div class="topic">
+            <i class="fa-solid fa-check"></i>
+            Sorting Techniques
+        </div>
+
+    </div>
+
+
+    <section class="tip">
+
+        <i class="fa-solid fa-lightbulb"></i>
+
+        <strong>Exam Tip:</strong>
+
+        First revise definitions, algorithms, complexity,
+        diagrams and important operations.
+
+    </section>
+
+</main>
+
+</body>
+</html>

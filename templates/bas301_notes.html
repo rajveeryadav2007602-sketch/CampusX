@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CampusX | BAS301 Notes</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Inter", sans-serif;
+            background: #f5f7fb;
+            color: #0f172a;
+        }
+
+        .navbar {
+            height: 72px;
+            background: white;
+            border-bottom: 1px solid #e5e7eb;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            padding: 0 6%;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 12px;
+
+            background: linear-gradient(
+                135deg,
+                #2563eb,
+                #7c3aed
+            );
+
+            color: white;
+        }
+
+        .accent {
+            color: #2563eb;
+        }
+
+        .back {
+            text-decoration: none;
+            color: #64748b;
+
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .back:hover {
+            color: #2563eb;
+        }
+
+        .container {
+            width: min(1050px, 92%);
+            margin: 40px auto 70px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+
+            padding: 7px 13px;
+
+            border-radius: 50px;
+
+            background: #eff6ff;
+            color: #2563eb;
+
+            font-size: 10px;
+            font-weight: 700;
+
+            margin-bottom: 12px;
+        }
+
+        .header h1 {
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 36px;
+            margin-bottom: 8px;
+        }
+
+        .header h1 span {
+            color: #2563eb;
+        }
+
+        .header p {
+            color: #64748b;
+            font-size: 13px;
+        }
+
+        .note-section {
+            background: white;
+
+            border: 1px solid #e5e7eb;
+            border-radius: 20px;
+
+            padding: 25px;
+            margin-bottom: 20px;
+
+            box-shadow:
+                0 8px 25px rgba(
+                    15,
+                    23,
+                    42,
+                    .04
+                );
+        }
+
+        .section-head {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+
+            margin-bottom: 18px;
+        }
+
+        .section-icon {
+            width: 46px;
+            height: 46px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 13px;
+
+            background: #eff6ff;
+            color: #2563eb;
+        }
+
+        .section-head h2 {
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 20px;
+        }
+
+        .section-head p {
+            color: #64748b;
+            font-size: 11px;
+            margin-top: 3px;
+        }
+
+        .topic {
+            background: #f8fafc;
+
+            border: 1px solid #e5e7eb;
+            border-radius: 12px;
+
+            padding: 16px;
+            margin-bottom: 10px;
+        }
+
+        .topic:last-child {
+            margin-bottom: 0;
+        }
+
+        .topic h3 {
+            font-size: 13px;
+            color: #1e293b;
+            margin-bottom: 7px;
+        }
+
+        .topic p {
+            color: #64748b;
+            font-size: 11px;
+            line-height: 1.7;
+        }
+
+        .points {
+            margin-top: 9px;
+            padding-left: 18px;
+        }
+
+        .points li {
+            color: #475569;
+            font-size: 11px;
+            line-height: 1.8;
+        }
+
+        .important {
+            border-left: 4px solid #2563eb;
+        }
+
+        .tip {
+            margin-top: 20px;
+
+            padding: 15px;
+
+            border-radius: 12px;
+
+            background: #eff6ff;
+
+            color: #334155;
+
+            font-size: 11px;
+            line-height: 1.7;
+        }
+
+        @media(max-width:700px) {
+
+            .navbar {
+                padding: 0 4%;
+            }
+
+            .container {
+                width: 94%;
+            }
+
+            .header h1 {
+                font-size: 29px;
+            }
+
+            .note-section {
+                padding: 18px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+<header class="navbar">
+
+    <div class="logo">
+
+        <div class="logo-icon">
+            <i class="fa-solid fa-graduation-cap"></i>
+        </div>
+
+        Campus<span class="accent">X</span>
+
+    </div>
+
+    <a href="/study" class="back">
+        <i class="fa-solid fa-arrow-left"></i>
+        Study Hub
+    </a>
+
+</header>
+
+
+<main class="container">
+
+    <section class="header">
+
+        <span class="badge">
+            <i class="fa-solid fa-book-open"></i>
+            COURSE NOTES
+        </span>
+
+        <h1>
+            BAS301 <span>Notes</span>
+        </h1>
+
+        <p>
+            Technical Communication — complete
+            exam-oriented study notes.
+        </p>
+
+    </section>
+
+
+    <!-- COMMUNICATION BASICS -->
+
+    <section class="note-section">
+
+        <div class="section-head">
+
+            <div class="section-icon">
+                <i class="fa-solid fa-comments"></i>
+            </div>
+
+            <div>
+                <h2>Communication Basics</h2>
+                <p>Fundamentals of technical communication</p>
+            </div>
+
+        </div>
+
+
+        <div class="topic important">
+
+            <h3>Meaning of Communication</h3>
+
+            <p>
+                Communication is the process of exchanging
+                information, ideas, thoughts and feelings between
+                two or more people.
+            </p>
+
+            <ul class="points">
+
+                <li>Sender — person who sends the message.</li>
+
+                <li>Message — information being communicated.</li>
+
+                <li>Medium — channel used to send the message.</li>
+
+                <li>Receiver — person who receives the message.</li>
+
+                <li>Feedback — response of the receiver.</li>
+
+            </ul>
+
+        </div>
+
+
+        <div class="topic">
+
+            <h3>Elements of Communication</h3>
+
+            <p>
+                The major elements are sender, encoding,
+                message, channel, receiver, decoding,
+                feedback and noise.
+            </p>
+
+        </div>
+
+
+        <div class="topic">
+
+            <h3>Types of Communication</h3>
+
+            <ul class="points">
+
+                <li>Verbal Communication</li>
+                <li>Non-verbal Communication</li>
+                <li>Written Communication</li>
+                <li>Oral Communication</li>
+                <li>Formal Communication</li>
+                <li>Informal Communication</li>
+
+            </ul>
+
+        </div>
+
+    </section>
+
+
+    <!-- COMMUNICATION PROCESS -->
+
+    <section class="note-section">
+
+        <div class="section-head">
+
+            <div class="section-icon">
+                <i class="fa-solid fa-arrows-left-right"></i>
+            </div>
+
+            <div>
+                <h2>Communication Process</h2>
+                <p>Process and barriers</p>
+            </div>
+
+        </div>
+
+
+        <div class="topic important">
+
+            <h3>Communication Process</h3>
+
+            <p>
+                Communication starts when the sender develops
+                an idea. The idea is encoded into a message,
+                transmitted through a medium and decoded by
+                the receiver. The receiver then provides feedback.
+            </p>
+
+        </div>
+
+
+        <div class="topic">
+
+            <h3>Barriers to Communication</h3>
+
+            <ul class="points">
+
+                <li>Physical barriers</li>
+                <li>Semantic or language barriers</li>
+                <li>Psychological barriers</li>
+                <li>Cultural barriers</li>
+                <li>Organizational barriers</li>
+                <li>Technological barriers</li>
+
+            </ul>
+
+        </div>
+
+
+        <div class="topic">
+
+            <h3>How to Overcome Communication Barriers</h3>
+
+            <ul class="points">
+
+                <li>Use simple and clear language.</li>
+                <li>Listen carefully.</li>
+                <li>Provide proper feedback.</li>
+                <li>Avoid unnecessary technical words.</li>
+                <li>Choose the correct communication medium.</li>
+
+            </ul>
+
+        </div>
+
+    </section>
+
+
+    <!-- NON VERBAL -->
+
+    <section class="note-section">
+
+        <div class="section-head">
+
+            <div class="section-icon">
+                <i class="fa-solid fa-person"></i>
+            </div>
+
+            <div>
+                <h2>Non-Verbal Communication</h2>
+                <p>Communication without words</p>
+            </div>
+
+        </div>
+
+
+        <div class="topic">
+
+            <h3>Meaning</h3>
+
+            <p>
+                Non-verbal communication means exchanging
+                information without using spoken or written words.
+            </p>
+
+        </div>
+
+
+        <div class="topic">
+
+            <h3>Types</h3>
+
+            <ul class="points">
+
+                <li>Facial expressions</li>
+                <li>Eye contact</li>
+                <li>Gestures</li>
+                <li>Posture</li>
+                <li>Body movement</li>
+                <li>Personal appearance</li>
+
+            </ul>
+
+        </div>
+
+    </section>
+
+
+    <!-- LISTENING -->
+
+    <section class="note-section">
+
+        <div class="section-head">
+
+            <div class="section-icon">
+                <i class="fa-solid fa-ear-listen"></i>
+            </div>
+
+            <div>
+                <h2>Listening Skills</h2>
+                <p>Effective listening techniques</p>
+            </div>
+
+        </div>
+
+
+        <div class="topic important">
+
+            <h3>Effective Listening</h3>
+
+            <p>
+                Effective listening is the ability to understand,
+                interpret and respond correctly to the message
+                being communicated.
+            </p>
+
+        </div>
+
+
+        <div class="topic">
+
+            <h3>Types of Listening</h3>
+
+            <ul class="points">
+
+                <li>Active Listening</li>
+                <li>Critical Listening</li>
+                <li>Appreciative Listening</li>
+                <li>Selective Listening</li>
+
+            </ul>
+
+        </div>
+
+    </section>
+
+
+    <!-- WRITTEN COMMUNICATION -->
+
+    <section class="note-section">
+
+        <div class="section-head">
+
+            <div class="section-icon">
+                <i class="fa-solid fa-file-lines"></i>
+            </div>
+
+            <div>
+                <h2>Written Communication</h2>
+                <p>Professional writing skills</p>
+            </div>
+
+        </div>
+
+
+        <div class="topic important">
+
+            <h3>Principles of Good Writing</h3>
+
+            <ul class="points">
+
+                <li>Clarity</li>
+                <li>Correctness</li>
+                <li>Conciseness</li>
+                <li>Completeness</li>
+                <li>Coherence</li>
+                <li>Proper grammar</li>
+
+            </ul>
+
+        </div>
+
+
+        <div class="topic">
+
+            <h3>Common Forms of Written Communication</h3>
+
+            <ul class="points">
+
+                <li>Letters</li>
+                <li>Emails</li>
+                <li>Reports</li>
+                <li>Notices</li>
+                <li>Applications</li>
+                <li>Technical documents</li>
+
+            </ul>
+
+        </div>
+
+    </section>
+
+
+    <!-- TECHNICAL COMMUNICATION -->
+
+    <section class="note-section">
+
+        <div class="section-head">
+
+            <div class="section-icon">
+                <i class="fa-solid fa-briefcase"></i>
+            </div>
+
+            <div>
+                <h2>Technical Communication</h2>
+                <p>Professional and workplace communication</p>
+            </div>
+
+        </div>
+
+
+        <div class="topic important">
+
+            <h3>Technical Communication</h3>
+
+            <p>
+                Technical communication is the process of
+                presenting technical information in a clear,
+                accurate and understandable form for a specific
+                audience.
+            </p>
+
+        </div>
+
+
+        <div class="topic">
+
+            <h3>Features of Technical Communication</h3>
+
+            <ul class="points">
+
+                <li>Clear and precise</li>
+                <li>Objective</li>
+                <li>Concise</li>
+                <li>Audience-oriented</li>
+                <li>Well organized</li>
+                <li>Fact-based</li>
+
+            </ul>
+
+        </div>
+
+    </section>
+
+
+    <!-- PRESENTATION -->
+
+    <section class="note-section">
+
+        <div class="section-head">
+
+            <div class="section-icon">
+                <i class="fa-solid fa-display"></i>
+            </div>
+
+            <div>
+                <h2>Presentation Skills</h2>
+                <p>Important points for professional presentations</p>
+            </div>
+
+        </div>
+
+
+        <div class="topic">
+
+            <h3>Effective Presentation</h3>
+
+            <p>
+                A good presentation should have a clear objective,
+                proper structure, understandable language and
+                confident delivery.
+            </p>
+
+            <ul class="points">
+
+                <li>Introduction</li>
+                <li>Main content</li>
+                <li>Examples or supporting information</li>
+                <li>Conclusion</li>
+                <li>Question and answer session</li>
+
+            </ul>
+
+        </div>
+
+    </section>
+
+
+    <!-- TIP -->
+
+    <div class="tip">
+
+        <strong>📌 Exam Tip:</strong>
+
+        <br><br>
+
+        ⭐ Definition + key points + examples prepare karo.
+
+        <br>
+
+        ⭐ Communication process aur barriers ko
+        diagram/flow ke saath revise karo.
+
+        <br>
+
+        ⭐ BAS301 ke long answers me headings aur
+        bullet points use karna exam me helpful rahega.
+
+    </div>
+
+
+</main>
+
+</body>
+</html>

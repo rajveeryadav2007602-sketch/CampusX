@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CampusX | BOE309 Formulas</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Inter", sans-serif;
+            background: #f5f7fb;
+            color: #0f172a;
+        }
+
+        .navbar {
+            height: 72px;
+            background: white;
+            border-bottom: 1px solid #e5e7eb;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            padding: 0 6%;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 12px;
+
+            background: linear-gradient(
+                135deg,
+                #2563eb,
+                #7c3aed
+            );
+
+            color: white;
+        }
+
+        .accent {
+            color: #2563eb;
+        }
+
+        .back {
+            text-decoration: none;
+            color: #64748b;
+
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .back:hover {
+            color: #2563eb;
+        }
+
+        .container {
+            width: min(1050px, 92%);
+            margin: 40px auto 70px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+
+            padding: 7px 13px;
+
+            border-radius: 50px;
+
+            background: #fff7ed;
+            color: #ea580c;
+
+            font-size: 10px;
+            font-weight: 700;
+
+            margin-bottom: 12px;
+        }
+
+        .header h1 {
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 36px;
+            margin-bottom: 8px;
+        }
+
+        .header h1 span {
+            color: #ea580c;
+        }
+
+        .header p {
+            color: #64748b;
+            font-size: 13px;
+        }
+
+        .formula-section {
+            background: white;
+
+            border: 1px solid #e5e7eb;
+            border-radius: 20px;
+
+            padding: 25px;
+            margin-bottom: 20px;
+
+            box-shadow:
+                0 8px 25px rgba(
+                    15,
+                    23,
+                    42,
+                    .04
+                );
+        }
+
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+
+            margin-bottom: 18px;
+        }
+
+        .section-icon {
+            width: 45px;
+            height: 45px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 12px;
+
+            background: #fff7ed;
+            color: #ea580c;
+        }
+
+        .section-title h2 {
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 19px;
+        }
+
+        .section-title p {
+            color: #64748b;
+            font-size: 11px;
+            margin-top: 3px;
+        }
+
+        .formula {
+            background: #f8fafc;
+
+            border: 1px solid #e5e7eb;
+            border-radius: 12px;
+
+            padding: 15px;
+            margin-bottom: 10px;
+
+            line-height: 1.7;
+        }
+
+        .formula:last-child {
+            margin-bottom: 0;
+        }
+
+        .formula-name {
+            display: block;
+
+            font-size: 12px;
+            font-weight: 700;
+
+            color: #334155;
+
+            margin-bottom: 6px;
+        }
+
+        .formula-value {
+            display: block;
+
+            padding: 10px 12px;
+
+            border-radius: 8px;
+
+            background: white;
+            border: 1px solid #e2e8f0;
+
+            color: #1e293b;
+
+            font-family: "Courier New", monospace;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .important {
+            border-left: 4px solid #ea580c;
+        }
+
+        .tip {
+            margin-top: 20px;
+
+            padding: 15px;
+
+            border-radius: 12px;
+
+            background: #eff6ff;
+
+            color: #334155;
+
+            font-size: 11px;
+
+            line-height: 1.7;
+        }
+
+        @media(max-width:700px) {
+
+            .navbar {
+                padding: 0 4%;
+            }
+
+            .container {
+                width: 94%;
+            }
+
+            .header h1 {
+                font-size: 29px;
+            }
+
+            .formula-section {
+                padding: 18px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+<header class="navbar">
+
+    <div class="logo">
+
+        <div class="logo-icon">
+            <i class="fa-solid fa-graduation-cap"></i>
+        </div>
+
+        Campus<span class="accent">X</span>
+
+    </div>
+
+    <a href="/study" class="back">
+        <i class="fa-solid fa-arrow-left"></i>
+        Study Hub
+    </a>
+
+</header>
+
+
+<main class="container">
+
+    <section class="header">
+
+        <span class="badge">
+            <i class="fa-solid fa-square-root-variable"></i>
+            FORMULA SHEET
+        </span>
+
+        <h1>
+            BOE309 <span>Formulas</span>
+        </h1>
+
+        <p>
+            Electronics Engineering important formulas
+            for quick exam revision.
+        </p>
+
+    </section>
+
+
+    <!-- SEMICONDUCTOR -->
+
+    <section class="formula-section">
+
+        <div class="section-title">
+
+            <div class="section-icon">
+                <i class="fa-solid fa-microchip"></i>
+            </div>
+
+            <div>
+                <h2>Semiconductor Devices</h2>
+                <p>Important semiconductor relations</p>
+            </div>
+
+        </div>
+
+
+        <div class="formula important">
+
+            <span class="formula-name">
+                Intrinsic Semiconductor
+            </span>
+
+            <span class="formula-value">
+                n = p = ni
+            </span>
+
+        </div>
+
+
+        <div class="formula">
+
+            <span class="formula-name">
+                Conductivity
+            </span>
+
+            <span class="formula-value">
+                σ = q(nμn + pμp)
+            </span>
+
+        </div>
+
+
+        <div class="formula">
+
+            <span class="formula-name">
+                Resistivity
+            </span>
+
+            <span class="formula-value">
+                ρ = 1 / σ
+            </span>
+
+        </div>
+
+    </section>
+
+
+    <!-- PN JUNCTION -->
+
+    <section class="formula-section">
+
+        <div class="section-title">
+
+            <div class="section-icon">
+                <i class="fa-solid fa-wave-square"></i>
+            </div>
+
+            <div>
+                <h2>PN Junction Diode</h2>
+                <p>Diode and junction formulas</p>
+            </div>
+
+        </div>
+
+
+        <div class="formula important">
+
+            <span class="formula-name">
+                Diode Current Equation
+            </span>
+
+            <span class="formula-value">
+                I = Is [e^(V/ηVT) − 1]
+            </span>
+
+        </div>
+
+
+        <div class="formula">
+
+            <span class="formula-name">
+                Thermal Voltage
+            </span>
+
+            <span class="formula-value">
+                VT = kT / q
+            </span>
+
+        </div>
+
+
+        <div class="formula">
+
+            <span class="formula-name">
+                Dynamic Resistance
+            </span>
+
+            <span class="formula-value">
+                rd = ηVT / ID
+            </span>
+
+        </div>
+
+    </section>
+
+
+    <!-- RECTIFIER -->
+
+    <section class="formula-section">
+
+        <div class="section-title">
+
+            <div class="section-icon">
+                <i class="fa-solid fa-bolt"></i>
+            </div>
+
+            <div>
+                <h2>Rectifiers</h2>
+                <p>Important rectifier formulas</p>
+            </div>
+
+        </div>
+
+
+        <div class="formula important">
+
+            <span class="formula-name">
+                Half Wave Rectifier DC Output
+            </span>
+
+            <span class="formula-value">
+                Vdc = Vm / π
+            </span>
+
+        </div>
+
+
+        <div class="formula important">
+
+            <span class="formula-name">
+                Full Wave Rectifier DC Output
+            </span>
+
+            <span class="formula-value">
+                Vdc = 2Vm / π
+            </span>
+
+        </div>
+
+
+        <div class="formula">
+
+            <span class="formula-name">
+                Rectifier Efficiency — Half Wave
+            </span>
+
+            <span class="formula-value">
+                ηmax ≈ 40.6%
+            </span>
+
+        </div>
+
+
+        <div class="formula">
+
+            <span class="formula-name">
+                Rectifier Efficiency — Full Wave
+            </span>
+
+            <span class="formula-value">
+                ηmax ≈ 81.2%
+            </span>
+
+        </div>
+
+    </section>
+
+
+    <!-- TRANSISTOR -->
+
+    <section class="formula-section">
+
+        <div class="section-title">
+
+            <div class="section-icon">
+                <i class="fa-solid fa-diagram-project"></i>
+            </div>
+
+            <div>
+                <h2>BJT / Transistor</h2>
+                <p>Important transistor relations</p>
+            </div>
+
+        </div>
+
+
+        <div class="formula important">
+
+            <span class="formula-name">
+                Current Relation
+            </span>
+
+            <span class="formula-value">
+                IE = IC + IB
+            </span>
+
+        </div>
+
+
+        <div class="formula">
+
+            <span class="formula-name">
+                Common Emitter Current Gain
+            </span>
+
+            <span class="formula-value">
+                β = IC / IB
+            </span>
+
+        </div>
+
+
+        <div class="formula">
+
+            <span class="formula-name">
+                Common Base Current Gain
+            </span>
+
+            <span class="formula-value">
+                α = IC / IE
+            </span>
+
+        </div>
+
+
+        <div class="formula">
+
+            <span class="formula-name">
+                Relation Between α and β
+            </span>
+
+            <span class="formula-value">
+                β = α / (1 − α)
+            </span>
+
+        </div>
+
+    </section>
+
+
+    <!-- AMPLIFIER -->
+
+    <section class="formula-section">
+
+        <div class="section-title">
+
+            <div class="section-icon">
+                <i class="fa-solid fa-volume-high"></i>
+            </div>
+
+            <div>
+                <h2>Amplifiers</h2>
+                <p>Basic amplifier formulas</p>
+            </div>
+
+        </div>
+
+
+        <div class="formula important">
+
+            <span class="formula-name">
+                Voltage Gain
+            </span>
+
+            <span class="formula-value">
+                Av = Vo / Vi
+            </span>
+
+        </div>
+
+
+        <div class="formula">
+
+            <span class="formula-name">
+                Power Gain
+            </span>
+
+            <span class="formula-value">
+                Ap = Po / Pi
+            </span>
+
+        </div>
+
+
+        <div class="formula">
+
+            <span class="formula-name">
+                Gain in Decibel
+            </span>
+
+            <span class="formula-value">
+                Gain(dB) = 20 log10(Vo / Vi)
+            </span>
+
+        </div>
+
+    </section>
+
+
+    <!-- IMPORTANT -->
+
+    <div class="tip">
+
+        <strong>📌 Exam Tip:</strong>
+
+        <br>
+
+        ⭐ Marked formulas ko sabse pehle revise karo.
+        <br>
+        ⭐ Formula ke saath symbols aur units bhi yaad rakho.
+        <br>
+        ⭐ Numerical questions ke liye formula + substitution + final unit zaroor likho.
+
+    </div>
+
+
+</main>
+
+</body>
+</html>

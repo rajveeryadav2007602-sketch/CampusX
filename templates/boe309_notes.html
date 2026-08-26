@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CampusX | BOE309 Notes</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Inter", sans-serif;
+            background: #f5f7fb;
+            color: #0f172a;
+        }
+
+        .navbar {
+            height: 72px;
+            background: white;
+            border-bottom: 1px solid #e5e7eb;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            padding: 0 6%;
+
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 12px;
+
+            background: linear-gradient(135deg, #2563eb, #7c3aed);
+
+            color: white;
+        }
+
+        .accent {
+            color: #2563eb;
+        }
+
+        .back {
+            text-decoration: none;
+            color: #64748b;
+
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .back:hover {
+            color: #2563eb;
+        }
+
+        .container {
+            width: min(1050px, 92%);
+            margin: 40px auto 70px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+
+            padding: 7px 13px;
+
+            border-radius: 50px;
+
+            background: #fff1f2;
+            color: #e11d48;
+
+            font-size: 10px;
+            font-weight: 700;
+
+            margin-bottom: 12px;
+        }
+
+        .header h1 {
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 36px;
+            margin-bottom: 8px;
+        }
+
+        .header h1 span {
+            color: #e11d48;
+        }
+
+        .header p {
+            color: #64748b;
+            font-size: 13px;
+        }
+
+        .unit {
+            background: white;
+            border: 1px solid #e5e7eb;
+
+            border-radius: 20px;
+
+            padding: 25px;
+
+            margin-bottom: 22px;
+
+            box-shadow: 0 8px 25px rgba(15, 23, 42, .04);
+        }
+
+        .unit-head {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+
+            margin-bottom: 20px;
+        }
+
+        .unit-icon {
+            width: 48px;
+            height: 48px;
+
+            border-radius: 13px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            background: #fff1f2;
+            color: #e11d48;
+        }
+
+        .unit-head h2 {
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 21px;
+        }
+
+        .unit-head p {
+            color: #64748b;
+            font-size: 11px;
+            margin-top: 3px;
+        }
+
+        .topic {
+            border: 1px solid #e5e7eb;
+            border-radius: 12px;
+
+            padding: 17px;
+
+            margin-bottom: 12px;
+
+            background: #f8fafc;
+        }
+
+        .topic h3 {
+            font-size: 14px;
+            margin-bottom: 8px;
+            color: #1e293b;
+        }
+
+        .topic p,
+        .topic li {
+            font-size: 12px;
+            line-height: 1.7;
+            color: #475569;
+        }
+
+        .topic ul {
+            padding-left: 20px;
+        }
+
+        .formula {
+            margin-top: 10px;
+
+            padding: 12px;
+
+            background: #eff6ff;
+            border-left: 4px solid #2563eb;
+
+            border-radius: 8px;
+
+            font-size: 12px;
+            font-weight: 600;
+            color: #1e3a8a;
+        }
+
+        .important {
+            margin-top: 10px;
+
+            padding: 12px;
+
+            background: #fff7ed;
+            border-left: 4px solid #f97316;
+
+            border-radius: 8px;
+
+            font-size: 11px;
+            color: #7c2d12;
+        }
+
+        .tip {
+            background: #ecfdf5;
+            border: 1px solid #bbf7d0;
+
+            border-radius: 14px;
+
+            padding: 17px;
+
+            font-size: 12px;
+            line-height: 1.7;
+
+            color: #166534;
+        }
+
+        @media(max-width:700px) {
+
+            .navbar {
+                padding: 0 4%;
+            }
+
+            .container {
+                width: 94%;
+            }
+
+            .header h1 {
+                font-size: 29px;
+            }
+
+            .unit {
+                padding: 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="navbar">
+
+    <div class="logo">
+
+        <div class="logo-icon">
+            <i class="fa-solid fa-graduation-cap"></i>
+        </div>
+
+        Campus<span class="accent">X</span>
+
+    </div>
+
+    <a href="/study" class="back">
+
+        <i class="fa-solid fa-arrow-left"></i>
+        Study Hub
+
+    </a>
+
+</header>
+
+
+<main class="container">
+
+    <section class="header">
+
+        <span class="badge">
+            <i class="fa-solid fa-microchip"></i>
+            BOE309
+        </span>
+
+        <h1>
+            Electronics <span>Engineering</span>
+        </h1>
+
+        <p>
+            Easy notes, important concepts and exam-oriented formulas.
+        </p>
+
+    </section>
+
+
+    <!-- UNIT 1 -->
+
+    <section class="unit">
+
+        <div class="unit-head">
+
+            <div class="unit-icon">
+                <i class="fa-solid fa-diagram-project"></i>
+            </div>
+
+            <div>
+
+                <h2>Unit 1 — Semiconductor Devices</h2>
+
+                <p>
+                    Semiconductor basics, PN junction and diode
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="topic">
+
+            <h3>1. Semiconductor</h3>
+
+            <p>
+                A semiconductor is a material whose electrical
+                conductivity lies between a conductor and an insulator.
+                Silicon and Germanium are common semiconductor materials.
+            </p>
+
+            <ul>
+                <li>Intrinsic semiconductor</li>
+                <li>Extrinsic semiconductor</li>
+                <li>N-type semiconductor</li>
+                <li>P-type semiconductor</li>
+            </ul>
+
+        </div>
+
+
+        <div class="topic">
+
+            <h3>2. PN Junction Diode</h3>
+
+            <p>
+                A PN junction diode is formed by joining P-type and
+                N-type semiconductor materials. It mainly allows current
+                to flow in one direction.
+            </p>
+
+            <ul>
+                <li>Forward bias</li>
+                <li>Reverse bias</li>
+                <li>Depletion region</li>
+                <li>Barrier potential</li>
+            </ul>
+
+        </div>
+
+
+        <div class="topic">
+
+            <h3>3. Diode Applications</h3>
+
+            <ul>
+                <li>Rectification</li>
+                <li>Clipping</li>
+                <li>Clamping</li>
+                <li>Switching</li>
+                <li>Voltage regulation</li>
+            </ul>
+
+        </div>
+
+    </section>
+
+
+    <!-- UNIT 2 -->
+
+    <section class="unit">
+
+        <div class="unit-head">
+
+            <div class="unit-icon">
+                <i class="fa-solid fa-bolt"></i>
+            </div>
+
+            <div>
+
+                <h2>Unit 2 — Rectifiers & Power Supply</h2>
+
+                <p>
+                    Half-wave, full-wave and bridge rectifiers
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="topic">
+
+            <h3>1. Half Wave Rectifier</h3>
+
+            <p>
+                A half-wave rectifier converts AC into pulsating DC
+                by using only one half cycle of the input signal.
+            </p>
+
+            <div class="formula">
+                Maximum efficiency ≈ 40.6%
+                <br>
+                Ripple factor ≈ 1.21
+            </div>
+
+        </div>
+
+
+        <div class="topic">
+
+            <h3>2. Full Wave Rectifier</h3>
+
+            <p>
+                A full-wave rectifier uses both half cycles of an AC
+                signal to produce pulsating DC.
+            </p>
+
+            <div class="formula">
+                Maximum efficiency ≈ 81.2%
+                <br>
+                Ripple factor ≈ 0.482
+            </div>
+
+        </div>
+
+
+        <div class="topic">
+
+            <h3>3. Bridge Rectifier</h3>
+
+            <p>
+                A bridge rectifier uses four diodes arranged in a bridge
+                configuration. It does not require a centre-tapped
+                transformer.
+            </p>
+
+            <div class="important">
+                ⭐ Exam Focus: Compare half-wave, centre-tapped full-wave
+                and bridge rectifier.
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- UNIT 3 -->
+
+    <section class="unit">
+
+        <div class="unit-head">
+
+            <div class="unit-icon">
+                <i class="fa-solid fa-microchip"></i>
+            </div>
+
+            <div>
+
+                <h2>Unit 3 — Transistors</h2>
+
+                <p>
+                    BJT, transistor configurations and applications
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="topic">
+
+            <h3>1. BJT</h3>
+
+            <p>
+                BJT stands for Bipolar Junction Transistor. It is a
+                three-terminal semiconductor device used for amplification
+                and switching.
+            </p>
+
+            <ul>
+                <li>Emitter</li>
+                <li>Base</li>
+                <li>Collector</li>
+            </ul>
+
+        </div>
+
+
+        <div class="topic">
+
+            <h3>2. Types of BJT</h3>
+
+            <ul>
+                <li>NPN transistor</li>
+                <li>PNP transistor</li>
+            </ul>
+
+        </div>
+
+
+        <div class="topic">
+
+            <h3>3. Transistor Configurations</h3>
+
+            <ul>
+                <li>Common Base — CB</li>
+                <li>Common Emitter — CE</li>
+                <li>Common Collector — CC</li>
+            </ul>
+
+            <div class="formula">
+                α = IC / IE
+                <br><br>
+                β = IC / IB
+                <br><br>
+                β = α / (1 − α)
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- UNIT 4 -->
+
+    <section class="unit">
+
+        <div class="unit-head">
+
+            <div class="unit-icon">
+                <i class="fa-solid fa-wave-square"></i>
+            </div>
+
+            <div>
+
+                <h2>Unit 4 — FET & Amplifiers</h2>
+
+                <p>
+                    FET, MOSFET and amplifier basics
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="topic">
+
+            <h3>1. FET</h3>
+
+            <p>
+                Field Effect Transistor is a voltage-controlled device
+                in which current is controlled by an electric field.
+            </p>
+
+            <ul>
+                <li>High input impedance</li>
+                <li>Low power consumption</li>
+                <li>Voltage controlled operation</li>
+            </ul>
+
+        </div>
+
+
+        <div class="topic">
+
+            <h3>2. MOSFET</h3>
+
+            <p>
+                MOSFET stands for Metal Oxide Semiconductor Field Effect
+                Transistor. It is widely used in switching and digital
+                electronic circuits.
+            </p>
+
+        </div>
+
+
+        <div class="topic">
+
+            <h3>3. Amplifier</h3>
+
+            <p>
+                An amplifier increases the amplitude of an electrical
+                signal without changing its basic waveform.
+            </p>
+
+            <div class="formula">
+                Voltage Gain (Av) = Output Voltage / Input Voltage
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- UNIT 5 -->
+
+    <section class="unit">
+
+        <div class="unit-head">
+
+            <div class="unit-icon">
+                <i class="fa-solid fa-wave-square"></i>
+            </div>
+
+            <div>
+
+                <h2>Unit 5 — Operational Amplifier</h2>
+
+                <p>
+                    Op-Amp fundamentals and applications
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="topic">
+
+            <h3>1. Operational Amplifier</h3>
+
+            <p>
+                An operational amplifier is a high-gain electronic
+                voltage amplifier having differential inputs and
+                generally a single output.
+            </p>
+
+        </div>
+
+
+        <div class="topic">
+
+            <h3>2. Ideal Op-Amp Characteristics</h3>
+
+            <ul>
+                <li>Infinite voltage gain</li>
+                <li>Infinite input impedance</li>
+                <li>Zero output impedance</li>
+                <li>Infinite bandwidth</li>
+                <li>Zero input offset voltage</li>
+            </ul>
+
+        </div>
+
+
+        <div class="topic">
+
+            <h3>3. Important Op-Amp Circuits</h3>
+
+            <ul>
+                <li>Inverting amplifier</li>
+                <li>Non-inverting amplifier</li>
+                <li>Voltage follower</li>
+                <li>Adder</li>
+                <li>Subtractor</li>
+                <li>Integrator</li>
+                <li>Differentiator</li>
+            </ul>
+
+            <div class="formula">
+                Inverting Amplifier:
+                Av = −Rf / Rin
+                <br><br>
+                Non-Inverting Amplifier:
+                Av = 1 + (Rf / R1)
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- IMPORTANT FORMULAS -->
+
+    <section class="unit">
+
+        <div class="unit-head">
+
+            <div class="unit-icon">
+                <i class="fa-solid fa-square-root-variable"></i>
+            </div>
+
+            <div>
+
+                <h2>Important Formulas</h2>
+
+                <p>
+                    Quick revision before examination
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="topic">
+
+            <h3>Electronics Formula Sheet</h3>
+
+            <div class="formula">
+
+                Current:
+                I = V / R
+
+                <br><br>
+
+                Power:
+                P = VI
+
+                <br><br>
+
+                Voltage Gain:
+                Av = Vo / Vi
+
+                <br><br>
+
+                Current Gain:
+                Ai = Io / Ii
+
+                <br><br>
+
+                BJT:
+                β = IC / IB
+
+                <br><br>
+
+                Relation:
+                β = α / (1 − α)
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- EXAM TIP -->
+
+    <section class="tip">
+
+        <strong>📌 BOE309 Exam Tip:</strong>
+
+        Pehle PN Junction Diode, Rectifiers, BJT,
+        Transistor Configurations, FET/MOSFET aur Op-Amp
+        ko strong karo. Numerical/formula wale questions ke
+        saath diagrams bhi practice karo.
+
+    </section>
+
+
+</main>
+
+</body>
+</html>

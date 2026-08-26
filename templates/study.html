@@ -214,10 +214,7 @@
 
         .subject-grid {
             display: grid;
-
-            grid-template-columns:
-                repeat(2, 1fr);
-
+            grid-template-columns: repeat(2, 1fr);
             gap: 20px;
         }
 
@@ -299,12 +296,46 @@
             color: #0891b2;
         }
 
+        .red {
+            background: #fef2f2;
+            color: #dc2626;
+        }
+
+        .indigo {
+            background: #eef2ff;
+            color: #4f46e5;
+        }
+
+        .teal {
+            background: #f0fdfa;
+            color: #0f766e;
+        }
+
+        .yellow {
+            background: #fefce8;
+            color: #ca8a04;
+        }
+
         .subject-card h2 {
             font-family: "Space Grotesk", sans-serif;
-
             font-size: 20px;
-
             margin-bottom: 6px;
+        }
+
+        .subject-code {
+            display: inline-block;
+
+            font-size: 9px;
+            font-weight: 800;
+
+            padding: 4px 7px;
+
+            border-radius: 6px;
+
+            background: #f1f5f9;
+            color: #475569;
+
+            margin-bottom: 9px;
         }
 
         .subject-card p {
@@ -323,9 +354,7 @@
 
         .resources {
             display: flex;
-
             gap: 9px;
-
             flex-wrap: wrap;
         }
 
@@ -387,13 +416,11 @@
 
         .coming-soon i {
             color: #2563eb;
-
             margin-right: 7px;
         }
 
         .coming-soon p {
             font-size: 11px;
-
             margin-top: 6px;
         }
 
@@ -439,7 +466,6 @@
 
 <body>
 
-
 <!-- =========================
      NAVBAR
 ========================= -->
@@ -455,7 +481,6 @@
         Campus<span class="accent">X</span>
 
     </div>
-
 
     <a href="/dashboard" class="back-btn">
 
@@ -485,13 +510,11 @@
 
     </span>
 
-
     <h1>
 
         CampusX <span>Study Hub</span>
 
     </h1>
-
 
     <p>
 
@@ -514,7 +537,7 @@
     <input
         type="text"
         id="subjectSearch"
-        placeholder="Search subject, notes or resources..."
+        placeholder="Search subject, code, notes or resources..."
         onkeyup="searchSubjects()">
 
 </div>
@@ -537,7 +560,9 @@
         <i class="fa-solid fa-microchip"></i>
     </div>
 
-    <h2>COA</h2>
+    <h2>Computer Organization & Architecture</h2>
+
+    <span class="subject-code">COA</span>
 
     <p>
         Computer Organization & Architecture
@@ -578,6 +603,8 @@
 
     <h2>C Programming</h2>
 
+    <span class="subject-code">C PROGRAMMING</span>
+
     <p>
         C language concepts, programs,
         arrays, loops and practice questions.
@@ -585,33 +612,19 @@
 
     <div class="resources">
 
-        <!-- NOTES -->
         <a href="/c-notes" class="resource-btn">
-
             <i class="fa-solid fa-file-lines"></i>
-
             Notes
-
         </a>
 
-
-        <!-- PROGRAMS -->
         <a href="/c-programs" class="resource-btn">
-
             <i class="fa-solid fa-code"></i>
-
             Programs
-
         </a>
 
-
-        <!-- QUESTIONS -->
         <a href="/c-questions" class="resource-btn">
-
             <i class="fa-solid fa-star"></i>
-
             Important Questions
-
         </a>
 
     </div>
@@ -631,6 +644,8 @@
 
     <h2>Mathematics-II</h2>
 
+    <span class="subject-code">MATHEMATICS-II</span>
+
     <p>
         Engineering Mathematics-II notes,
         formulas and important exam questions.
@@ -639,29 +654,18 @@
     <div class="resources">
 
         <a href="/maths-notes" class="resource-btn">
-
             <i class="fa-solid fa-file-lines"></i>
-
             Notes
-
         </a>
-
 
         <a href="/maths-notes" class="resource-btn">
-
             <i class="fa-solid fa-square-root-variable"></i>
-
             Formulas
-
         </a>
 
-
         <a href="/maths-questions" class="resource-btn">
-
             <i class="fa-solid fa-star"></i>
-
             Important Questions
-
         </a>
 
     </div>
@@ -676,12 +680,12 @@
 <div class="subject-card">
 
     <div class="subject-icon orange">
-
         <i class="fa-solid fa-shield-halved"></i>
-
     </div>
 
     <h2>Cyber Security</h2>
+
+    <span class="subject-code">CYBER SECURITY</span>
 
     <p>
         Cyber security concepts, attacks,
@@ -691,29 +695,18 @@
     <div class="resources">
 
         <a href="/cyber-notes" class="resource-btn">
-
             <i class="fa-solid fa-file-lines"></i>
-
             Notes
-
         </a>
-
 
         <a href="/cyber-notes" class="resource-btn">
-
             <i class="fa-solid fa-shield"></i>
-
             Concepts
-
         </a>
 
-
         <a href="/cyber-questions" class="resource-btn">
-
             <i class="fa-solid fa-star"></i>
-
             Important Questions
-
         </a>
 
     </div>
@@ -728,12 +721,12 @@
 <div class="subject-card">
 
     <div class="subject-icon pink">
-
         <i class="fa-brands fa-python"></i>
-
     </div>
 
     <h2>Python</h2>
+
+    <span class="subject-code">PYTHON</span>
 
     <p>
         Python basics, variables, loops,
@@ -742,36 +735,19 @@
 
     <div class="resources">
 
-        <!-- PYTHON NOTES -->
-
         <a href="/python-notes" class="resource-btn">
-
             <i class="fa-solid fa-file-lines"></i>
-
             Notes
-
         </a>
-
-
-        <!-- PYTHON PROGRAMS -->
 
         <a href="/python-programs" class="resource-btn">
-
             <i class="fa-solid fa-code"></i>
-
             Programs
-
         </a>
 
-
-        <!-- PYTHON QUESTIONS -->
-
         <a href="/python-questions" class="resource-btn">
-
             <i class="fa-solid fa-star"></i>
-
             Questions
-
         </a>
 
     </div>
@@ -786,12 +762,12 @@
 <div class="subject-card">
 
     <div class="subject-icon cyan">
-
         <i class="fa-solid fa-bolt"></i>
-
     </div>
 
     <h2>Digital Electronics</h2>
+
+    <span class="subject-code">DIGITAL ELECTRONICS</span>
 
     <p>
         Digital logic, gates, Boolean algebra,
@@ -800,36 +776,188 @@
 
     <div class="resources">
 
-        <!-- DIGITAL NOTES -->
-
         <a href="/digital-notes" class="resource-btn">
-
             <i class="fa-solid fa-file-lines"></i>
-
             Notes
-
         </a>
-
-
-        <!-- DIGITAL CIRCUITS -->
 
         <a href="/digital-circuits" class="resource-btn">
-
             <i class="fa-solid fa-diagram-project"></i>
-
             Circuits
-
         </a>
 
-
-        <!-- DIGITAL QUESTIONS -->
-
         <a href="/digital-questions" class="resource-btn">
-
             <i class="fa-solid fa-star"></i>
-
             Questions
+        </a>
 
+    </div>
+
+</div>
+
+
+<!-- ==================================================
+     BOE309
+================================================== -->
+
+<div class="subject-card">
+
+    <div class="subject-icon red">
+        <i class="fa-solid fa-microchip"></i>
+    </div>
+
+    <h2>Electronics Engineering</h2>
+
+    <span class="subject-code">BOE309</span>
+
+    <p>
+        Semiconductor devices, diodes, transistors,
+        amplifiers, oscillators and electronic circuits.
+    </p>
+
+    <div class="resources">
+
+        <a href="/boe309-notes" class="resource-btn">
+            <i class="fa-solid fa-file-lines"></i>
+            Notes
+        </a>
+
+        <a href="/boe309-questions" class="resource-btn">
+            <i class="fa-solid fa-star"></i>
+            Important Questions
+        </a>
+
+        <a href="/boe309-formulas" class="resource-btn">
+            <i class="fa-solid fa-square-root-variable"></i>
+            Formulas
+        </a>
+
+    </div>
+
+</div>
+
+
+<!-- ==================================================
+     BAS301
+================================================== -->
+
+<div class="subject-card">
+
+    <div class="subject-icon indigo">
+        <i class="fa-solid fa-comments"></i>
+    </div>
+
+    <h2>Technical Communication</h2>
+
+    <span class="subject-code">BAS301</span>
+
+    <p>
+        Technical writing, communication skills,
+        reports, presentations and professional communication.
+    </p>
+
+    <div class="resources">
+
+        <a href="/bas301-notes" class="resource-btn">
+            <i class="fa-solid fa-file-lines"></i>
+            Notes
+        </a>
+
+        <a href="/bas301-questions" class="resource-btn">
+            <i class="fa-solid fa-star"></i>
+            Important Questions
+        </a>
+
+        <a href="/bas301-formats" class="resource-btn">
+            <i class="fa-solid fa-pen"></i>
+            Formats
+        </a>
+
+    </div>
+
+</div>
+
+
+<!-- ==================================================
+     BCS301
+================================================== -->
+
+<div class="subject-card">
+
+    <div class="subject-icon teal">
+        <i class="fa-solid fa-diagram-project"></i>
+    </div>
+
+    <h2>Data Structure</h2>
+
+    <span class="subject-code">BCS301</span>
+
+    <p>
+        Arrays, linked lists, stacks, queues,
+        trees, graphs, searching and sorting.
+    </p>
+
+    <div class="resources">
+
+        <a href="/bcs301-notes" class="resource-btn">
+            <i class="fa-solid fa-file-lines"></i>
+            Notes
+        </a>
+
+        <a href="/bcs301-programs" class="resource-btn">
+            <i class="fa-solid fa-code"></i>
+            Programs
+        </a>
+
+        <a href="/bcs301-questions" class="resource-btn">
+            <i class="fa-solid fa-star"></i>
+            Important Questions
+        </a>
+
+        <a href="/bcs301-formulas" class="resource-btn">
+            <i class="fa-solid fa-clock"></i>
+            Complexity
+        </a>
+
+    </div>
+
+</div>
+
+
+<!-- ==================================================
+     BCS303
+================================================== -->
+
+<div class="subject-card">
+
+    <div class="subject-icon yellow">
+        <i class="fa-solid fa-sitemap"></i>
+    </div>
+
+    <h2>Discrete Structures & Theory of Logic</h2>
+
+    <span class="subject-code">BCS303</span>
+
+    <p>
+        Sets, relations, functions, logic,
+        Boolean algebra, groups, graphs and combinatorics.
+    </p>
+
+    <div class="resources">
+
+        <a href="/bcs303-notes" class="resource-btn">
+            <i class="fa-solid fa-file-lines"></i>
+            Notes
+        </a>
+
+        <a href="/bcs303-questions" class="resource-btn">
+            <i class="fa-solid fa-star"></i>
+            Important Questions
+        </a>
+
+        <a href="/bcs303-formulas" class="resource-btn">
+            <i class="fa-solid fa-square-root-variable"></i>
+            Formulas
         </a>
 
     </div>
@@ -850,14 +978,14 @@
 
         <i class="fa-solid fa-circle-info"></i>
 
-        More study resources will be added soon.
+        CampusX resources are continuously expanding.
 
     </div>
 
     <p>
 
-        Notes, PDFs, previous year papers
-        and practice material.
+        Notes, important questions, programs,
+        formulas, previous year papers and practice material.
 
     </p>
 
@@ -882,16 +1010,13 @@ function searchSubjects() {
         .toLowerCase()
         .trim();
 
-
     let cards =
         document.querySelectorAll(".subject-card");
-
 
     cards.forEach(function(card) {
 
         let text =
             card.innerText.toLowerCase();
-
 
         if (text.includes(input)) {
 

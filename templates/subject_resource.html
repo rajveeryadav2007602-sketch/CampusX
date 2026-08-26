@@ -1,0 +1,1278 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>{{ code }} | {{ resource }} | CampusX</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap"
+rel="stylesheet">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Inter", sans-serif;
+    background: #f5f7fb;
+    color: #0f172a;
+}
+
+.navbar {
+    height: 70px;
+    background: white;
+    border-bottom: 1px solid #e5e7eb;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 0 6%;
+
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 23px;
+    font-weight: 700;
+}
+
+.logo-icon {
+    width: 38px;
+    height: 38px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 11px;
+
+    background: linear-gradient(
+        135deg,
+        #2563eb,
+        #7c3aed
+    );
+
+    color: white;
+}
+
+.accent {
+    color: #2563eb;
+}
+
+.back {
+    text-decoration: none;
+    color: #64748b;
+
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.back:hover {
+    color: #2563eb;
+}
+
+.container {
+    width: min(1100px, 92%);
+    margin: 35px auto 60px;
+}
+
+.header {
+    background: white;
+
+    border: 1px solid #e5e7eb;
+    border-radius: 20px;
+
+    padding: 28px;
+
+    margin-bottom: 22px;
+
+    box-shadow:
+        0 8px 30px rgba(15,23,42,.05);
+}
+
+.badge {
+    display: inline-block;
+
+    background: #eff6ff;
+    color: #2563eb;
+
+    padding: 6px 11px;
+
+    border-radius: 20px;
+
+    font-size: 10px;
+    font-weight: 800;
+
+    margin-bottom: 10px;
+}
+
+.header h1 {
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 30px;
+    margin-bottom: 5px;
+}
+
+.header p {
+    color: #64748b;
+    font-size: 13px;
+}
+
+.content {
+    background: white;
+
+    border: 1px solid #e5e7eb;
+    border-radius: 20px;
+
+    padding: 30px;
+
+    box-shadow:
+        0 8px 30px rgba(15,23,42,.05);
+}
+
+.content h2 {
+    font-family: "Space Grotesk", sans-serif;
+
+    font-size: 22px;
+
+    margin-bottom: 20px;
+
+    color: #111827;
+}
+
+.topic {
+    margin-bottom: 25px;
+
+    padding: 18px;
+
+    background: #f8fafc;
+
+    border: 1px solid #e5e7eb;
+
+    border-radius: 14px;
+}
+
+.topic h3 {
+    color: #2563eb;
+
+    font-size: 16px;
+
+    margin-bottom: 10px;
+}
+
+.topic p,
+.topic li {
+    font-size: 13px;
+
+    color: #475569;
+
+    line-height: 1.7;
+}
+
+.topic ul {
+    padding-left: 20px;
+}
+
+.question {
+    background: #f8fafc;
+
+    border: 1px solid #e5e7eb;
+
+    border-left: 4px solid #2563eb;
+
+    border-radius: 10px;
+
+    padding: 13px 15px;
+
+    margin-bottom: 10px;
+
+    font-size: 13px;
+
+    color: #334155;
+}
+
+.formula {
+    background: #f8fafc;
+
+    border: 1px solid #e2e8f0;
+
+    border-radius: 10px;
+
+    padding: 14px;
+
+    margin-bottom: 10px;
+
+    font-family: "Courier New", monospace;
+
+    font-size: 13px;
+
+    color: #334155;
+}
+
+.code-box {
+    background: #0f172a;
+
+    color: #e2e8f0;
+
+    padding: 18px;
+
+    border-radius: 12px;
+
+    margin-bottom: 18px;
+
+    overflow-x: auto;
+
+    font-family: Consolas, monospace;
+
+    font-size: 12px;
+
+    line-height: 1.7;
+}
+
+.priority {
+    display: inline-block;
+
+    background: #fef3c7;
+
+    color: #92400e;
+
+    padding: 4px 8px;
+
+    border-radius: 5px;
+
+    font-size: 9px;
+
+    font-weight: 800;
+
+    margin-left: 5px;
+}
+
+@media(max-width:700px) {
+
+    .navbar {
+        padding: 0 4%;
+    }
+
+    .container {
+        width: 94%;
+    }
+
+    .header h1 {
+        font-size: 25px;
+    }
+
+    .content {
+        padding: 20px;
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<header class="navbar">
+
+    <div class="logo">
+
+        <div class="logo-icon">
+            <i class="fa-solid fa-graduation-cap"></i>
+        </div>
+
+        Campus<span class="accent">X</span>
+
+    </div>
+
+    <a href="/study" class="back">
+        <i class="fa-solid fa-arrow-left"></i>
+        Back to Study Hub
+    </a>
+
+</header>
+
+
+<main class="container">
+
+
+<section class="header">
+
+    <span class="badge">
+        {{ code }}
+    </span>
+
+    <h1>
+        {{ subject }}
+    </h1>
+
+    <p>
+        {{ resource }} • Exam-oriented CampusX study material
+    </p>
+
+</section>
+
+
+<section class="content">
+
+
+{% if code == "BOE309" %}
+
+    <h2>
+        <i class="fa-solid fa-microchip"></i>
+        Electronics Engineering
+    </h2>
+
+
+    {% if resource == "Notes" %}
+
+    <div class="topic">
+
+        <h3>1. Semiconductor & PN Junction Diode</h3>
+
+        <p>
+            Semiconductor is a material whose electrical conductivity
+            lies between conductor and insulator. Silicon and Germanium
+            are commonly used semiconductor materials.
+        </p>
+
+        <ul>
+            <li>Intrinsic and extrinsic semiconductor</li>
+            <li>P-type and N-type semiconductor</li>
+            <li>Formation of PN junction</li>
+            <li>Forward and reverse bias</li>
+            <li>V-I characteristics of diode</li>
+        </ul>
+
+    </div>
+
+
+    <div class="topic">
+
+        <h3>2. Rectifiers</h3>
+
+        <p>
+            A rectifier converts AC voltage into DC voltage.
+        </p>
+
+        <ul>
+            <li>Half-wave rectifier</li>
+            <li>Full-wave rectifier</li>
+            <li>Bridge rectifier</li>
+            <li>PIV</li>
+            <li>Efficiency</li>
+            <li>Ripple factor</li>
+        </ul>
+
+    </div>
+
+
+    <div class="topic">
+
+        <h3>3. Transistor</h3>
+
+        <p>
+            A transistor is a semiconductor device used mainly
+            for amplification and switching.
+        </p>
+
+        <ul>
+            <li>BJT construction</li>
+            <li>NPN and PNP transistor</li>
+            <li>CE, CB and CC configurations</li>
+            <li>Current gain</li>
+            <li>Transistor as amplifier</li>
+            <li>Transistor as switch</li>
+        </ul>
+
+    </div>
+
+
+    <div class="topic">
+
+        <h3>4. Operational Amplifier</h3>
+
+        <ul>
+            <li>Ideal op-amp characteristics</li>
+            <li>Inverting amplifier</li>
+            <li>Non-inverting amplifier</li>
+            <li>Adder</li>
+            <li>Subtractor</li>
+            <li>Comparator</li>
+        </ul>
+
+    </div>
+
+
+    {% elif resource == "Important Questions" %}
+
+        <div class="question">
+            1. Explain PN junction diode with V-I characteristics.
+            <span class="priority">VERY IMPORTANT</span>
+        </div>
+
+        <div class="question">
+            2. Explain half-wave and full-wave rectifier.
+            <span class="priority">VERY IMPORTANT</span>
+        </div>
+
+        <div class="question">
+            3. Compare half-wave and full-wave rectifier.
+        </div>
+
+        <div class="question">
+            4. Define PIV and explain its importance in rectifiers.
+        </div>
+
+        <div class="question">
+            5. Explain construction and working of BJT.
+            <span class="priority">VERY IMPORTANT</span>
+        </div>
+
+        <div class="question">
+            6. Explain CE configuration of transistor.
+        </div>
+
+        <div class="question">
+            7. Explain transistor as an amplifier.
+        </div>
+
+        <div class="question">
+            8. Explain transistor as a switch.
+        </div>
+
+        <div class="question">
+            9. Explain ideal characteristics of operational amplifier.
+        </div>
+
+        <div class="question">
+            10. Explain inverting and non-inverting amplifier.
+            <span class="priority">VERY IMPORTANT</span>
+        </div>
+
+        <div class="question">
+            11. Explain Zener diode and voltage regulation.
+        </div>
+
+        <div class="question">
+            12. Explain LED, photodiode and solar cell.
+        </div>
+
+
+    {% elif resource == "Formulas" %}
+
+        <div class="formula">
+            Rectifier Efficiency = DC Output Power / AC Input Power × 100
+        </div>
+
+        <div class="formula">
+            Ripple Factor = AC component / DC component
+        </div>
+
+        <div class="formula">
+            PIV of Half Wave Rectifier = Vm
+        </div>
+
+        <div class="formula">
+            PIV of Centre-Tapped Full Wave Rectifier = 2Vm
+        </div>
+
+        <div class="formula">
+            PIV of Bridge Rectifier = Vm
+        </div>
+
+        <div class="formula">
+            Current Gain (β) = Ic / Ib
+        </div>
+
+        <div class="formula">
+            Current Gain (α) = Ic / Ie
+        </div>
+
+        <div class="formula">
+            β = α / (1 − α)
+        </div>
+
+        <div class="formula">
+            α = β / (1 + β)
+        </div>
+
+        <div class="formula">
+            Inverting Op-Amp Gain = −Rf / Rin
+        </div>
+
+        <div class="formula">
+            Non-Inverting Op-Amp Gain = 1 + (Rf / R1)
+        </div>
+
+    {% endif %}
+
+
+
+{% elif code == "BAS301" %}
+
+    <h2>
+        <i class="fa-solid fa-comments"></i>
+        Technical Communication
+    </h2>
+
+
+    {% if resource == "Notes" %}
+
+    <div class="topic">
+
+        <h3>1. Communication</h3>
+
+        <p>
+            Communication is the process of exchanging information,
+            ideas, thoughts and feelings between two or more people.
+        </p>
+
+        <ul>
+            <li>Sender</li>
+            <li>Message</li>
+            <li>Encoding</li>
+            <li>Channel</li>
+            <li>Receiver</li>
+            <li>Decoding</li>
+            <li>Feedback</li>
+        </ul>
+
+    </div>
+
+
+    <div class="topic">
+
+        <h3>2. Types of Communication</h3>
+
+        <ul>
+            <li>Verbal communication</li>
+            <li>Non-verbal communication</li>
+            <li>Written communication</li>
+            <li>Oral communication</li>
+            <li>Formal communication</li>
+            <li>Informal communication</li>
+        </ul>
+
+    </div>
+
+
+    <div class="topic">
+
+        <h3>3. Barriers of Communication</h3>
+
+        <ul>
+            <li>Language barrier</li>
+            <li>Physical barrier</li>
+            <li>Psychological barrier</li>
+            <li>Cultural barrier</li>
+            <li>Semantic barrier</li>
+            <li>Organizational barrier</li>
+        </ul>
+
+    </div>
+
+
+    <div class="topic">
+
+        <h3>4. Report Writing</h3>
+
+        <p>
+            A technical report presents information in a structured,
+            clear and objective manner.
+        </p>
+
+        <ul>
+            <li>Title</li>
+            <li>Introduction</li>
+            <li>Objective</li>
+            <li>Methodology</li>
+            <li>Results</li>
+            <li>Conclusion</li>
+            <li>Recommendations</li>
+        </ul>
+
+    </div>
+
+
+    {% elif resource == "Important Questions" %}
+
+        <div class="question">
+            1. Define communication and explain its process.
+            <span class="priority">VERY IMPORTANT</span>
+        </div>
+
+        <div class="question">
+            2. Explain different types of communication.
+        </div>
+
+        <div class="question">
+            3. Explain verbal and non-verbal communication.
+            <span class="priority">VERY IMPORTANT</span>
+        </div>
+
+        <div class="question">
+            4. Explain barriers to effective communication.
+            <span class="priority">VERY IMPORTANT</span>
+        </div>
+
+        <div class="question">
+            5. What is technical communication?
+        </div>
+
+        <div class="question">
+            6. Explain the seven C's of communication.
+            <span class="priority">VERY IMPORTANT</span>
+        </div>
+
+        <div class="question">
+            7. What is report writing? Explain its structure.
+        </div>
+
+        <div class="question">
+            8. Write the format of a formal letter.
+        </div>
+
+        <div class="question">
+            9. Explain group discussion and its importance.
+        </div>
+
+        <div class="question">
+            10. Explain interview techniques.
+        </div>
+
+        <div class="question">
+            11. What is presentation skill?
+        </div>
+
+        <div class="question">
+            12. Explain listening skills and their importance.
+        </div>
+
+
+    {% elif resource == "Formats" %}
+
+        <div class="topic">
+
+            <h3>Formal Letter Format</h3>
+
+            <p>
+                Sender Address → Date → Receiver Address →
+                Subject → Salutation → Body → Closing → Signature
+            </p>
+
+        </div>
+
+        <div class="topic">
+
+            <h3>Report Format</h3>
+
+            <p>
+                Title → Introduction → Objective → Methodology →
+                Findings → Conclusion → Recommendations
+            </p>
+
+        </div>
+
+        <div class="topic">
+
+            <h3>Seven C's of Communication</h3>
+
+            <ul>
+                <li>Clear</li>
+                <li>Concise</li>
+                <li>Concrete</li>
+                <li>Correct</li>
+                <li>Coherent</li>
+                <li>Complete</li>
+                <li>Courteous</li>
+            </ul>
+
+        </div>
+
+    {% endif %}
+
+
+
+{% elif code == "BCS301" %}
+
+    <h2>
+        <i class="fa-solid fa-diagram-project"></i>
+        Data Structure
+    </h2>
+
+
+    {% if resource == "Notes" %}
+
+    <div class="topic">
+
+        <h3>1. Array</h3>
+
+        <p>
+            An array is a collection of elements of the same data type
+            stored in contiguous memory locations.
+        </p>
+
+        <ul>
+            <li>One-dimensional array</li>
+            <li>Two-dimensional array</li>
+            <li>Traversal</li>
+            <li>Insertion</li>
+            <li>Deletion</li>
+            <li>Searching</li>
+        </ul>
+
+    </div>
+
+
+    <div class="topic">
+
+        <h3>2. Linked List</h3>
+
+        <p>
+            A linked list is a dynamic linear data structure in which
+            elements are stored in nodes.
+        </p>
+
+        <ul>
+            <li>Singly linked list</li>
+            <li>Doubly linked list</li>
+            <li>Circular linked list</li>
+            <li>Insertion</li>
+            <li>Deletion</li>
+        </ul>
+
+    </div>
+
+
+    <div class="topic">
+
+        <h3>3. Stack</h3>
+
+        <p>
+            Stack follows the LIFO principle:
+            Last In First Out.
+        </p>
+
+        <ul>
+            <li>Push</li>
+            <li>Pop</li>
+            <li>Peek</li>
+            <li>Stack overflow</li>
+            <li>Stack underflow</li>
+        </ul>
+
+    </div>
+
+
+    <div class="topic">
+
+        <h3>4. Queue</h3>
+
+        <p>
+            Queue follows FIFO:
+            First In First Out.
+        </p>
+
+        <ul>
+            <li>Enqueue</li>
+            <li>Dequeue</li>
+            <li>Circular queue</li>
+            <li>Priority queue</li>
+            <li>Deque</li>
+        </ul>
+
+    </div>
+
+
+    <div class="topic">
+
+        <h3>5. Trees</h3>
+
+        <ul>
+            <li>Binary tree</li>
+            <li>Binary search tree</li>
+            <li>Tree traversal</li>
+            <li>Preorder</li>
+            <li>Inorder</li>
+            <li>Postorder</li>
+        </ul>
+
+    </div>
+
+
+    <div class="topic">
+
+        <h3>6. Graph</h3>
+
+        <ul>
+            <li>Vertices and edges</li>
+            <li>Directed graph</li>
+            <li>Undirected graph</li>
+            <li>BFS</li>
+            <li>DFS</li>
+        </ul>
+
+    </div>
+
+
+    {% elif resource == "Programs" %}
+
+        <h2>Important C Programs</h2>
+
+        <div class="code-box">
+#include &lt;stdio.h&gt;
+
+int main()
+{
+    int a[5] = {10,20,30,40,50};
+    int i;
+
+    for(i = 0; i &lt; 5; i++)
+        printf("%d ", a[i]);
+
+    return 0;
+}
+        </div>
+
+
+        <div class="code-box">
+#include &lt;stdio.h&gt;
+
+int main()
+{
+    int stack[5];
+    int top = -1;
+
+    top++;
+    stack[top] = 10;
+
+    top++;
+    stack[top] = 20;
+
+    printf("Top element = %d", stack[top]);
+
+    return 0;
+}
+        </div>
+
+
+        <div class="code-box">
+#include &lt;stdio.h&gt;
+
+int main()
+{
+    int a[5] = {10,20,30,40,50};
+    int key = 30;
+    int i;
+
+    for(i = 0; i &lt; 5; i++)
+    {
+        if(a[i] == key)
+        {
+            printf("Element found at index %d", i);
+            return 0;
+        }
+    }
+
+    printf("Element not found");
+
+    return 0;
+}
+        </div>
+
+
+        <div class="code-box">
+#include &lt;stdio.h&gt;
+
+int main()
+{
+    int a[5] = {50,20,40,10,30};
+    int i, j, temp;
+
+    for(i = 0; i &lt; 5; i++)
+    {
+        for(j = i + 1; j &lt; 5; j++)
+        {
+            if(a[i] &gt; a[j])
+            {
+                temp = a[i];
+                a[i] = a[j];
+                a[j] = temp;
+            }
+        }
+    }
+
+    for(i = 0; i &lt; 5; i++)
+        printf("%d ", a[i]);
+
+    return 0;
+}
+        </div>
+
+
+    {% elif resource == "Important Questions" %}
+
+        <div class="question">
+            1. What is data structure? Explain its types.
+            <span class="priority">VERY IMPORTANT</span>
+        </div>
+
+        <div class="question">
+            2. Explain array and its operations.
+        </div>
+
+        <div class="question">
+            3. Explain singly linked list with insertion and deletion.
+            <span class="priority">VERY IMPORTANT</span>
+        </div>
+
+        <div class="question">
+            4. Explain stack and its operations.
+            <span class="priority">VERY IMPORTANT</span>
+        </div>
+
+        <div class="question">
+            5. Explain stack overflow and underflow.
+        </div>
+
+        <div class="question">
+            6. Explain queue and its operations.
+            <span class="priority">VERY IMPORTANT</span>
+        </div>
+
+        <div class="question">
+            7. Explain circular queue.
+        </div>
+
+        <div class="question">
+            8. Explain binary tree and its traversal.
+            <span class="priority">VERY IMPORTANT</span>
+        </div>
+
+        <div class="question">
+            9. Explain binary search tree.
+        </div>
+
+        <div class="question">
+            10. Explain BFS and DFS.
+            <span class="priority">VERY IMPORTANT</span>
+        </div>
+
+        <div class="question">
+            11. Explain linear search and binary search.
+        </div>
+
+        <div class="question">
+            12. Explain sorting techniques.
+        </div>
+
+
+    {% elif resource == "Complexity" %}
+
+        <div class="formula">
+            Array Access = O(1)
+        </div>
+
+        <div class="formula">
+            Linear Search = O(n)
+        </div>
+
+        <div class="formula">
+            Binary Search = O(log n)
+        </div>
+
+        <div class="formula">
+            Bubble Sort = O(n²)
+        </div>
+
+        <div class="formula">
+            Selection Sort = O(n²)
+        </div>
+
+        <div class="formula">
+            Insertion Sort = O(n²)
+        </div>
+
+        <div class="formula">
+            Merge Sort = O(n log n)
+        </div>
+
+        <div class="formula">
+            Quick Sort = Average O(n log n)
+        </div>
+
+        <div class="formula">
+            Stack Push = O(1)
+        </div>
+
+        <div class="formula">
+            Stack Pop = O(1)
+        </div>
+
+        <div class="formula">
+            Queue Enqueue = O(1)
+        </div>
+
+        <div class="formula">
+            Queue Dequeue = O(1)
+        </div>
+
+    {% endif %}
+
+
+
+{% elif code == "BCS303" %}
+
+    <h2>
+        <i class="fa-solid fa-sitemap"></i>
+        Discrete Structures & Theory of Logic
+    </h2>
+
+
+    {% if resource == "Notes" %}
+
+    <div class="topic">
+
+        <h3>1. Sets</h3>
+
+        <p>
+            A set is a well-defined collection of distinct objects.
+        </p>
+
+        <ul>
+            <li>Finite and infinite sets</li>
+            <li>Subset</li>
+            <li>Proper subset</li>
+            <li>Power set</li>
+            <li>Union</li>
+            <li>Intersection</li>
+            <li>Difference</li>
+            <li>Cartesian product</li>
+        </ul>
+
+    </div>
+
+
+    <div class="topic">
+
+        <h3>2. Relations</h3>
+
+        <ul>
+            <li>Reflexive relation</li>
+            <li>Symmetric relation</li>
+            <li>Antisymmetric relation</li>
+            <li>Transitive relation</li>
+            <li>Equivalence relation</li>
+            <li>Partial order relation</li>
+        </ul>
+
+    </div>
+
+
+    <div class="topic">
+
+        <h3>3. Functions</h3>
+
+        <ul>
+            <li>One-one function</li>
+            <li>Onto function</li>
+            <li>Bijective function</li>
+            <li>Composite function</li>
+            <li>Inverse function</li>
+        </ul>
+
+    </div>
+
+
+    <div class="topic">
+
+        <h3>4. Propositional Logic</h3>
+
+        <ul>
+            <li>Proposition</li>
+            <li>Logical operators</li>
+            <li>Truth table</li>
+            <li>Tautology</li>
+            <li>Contradiction</li>
+            <li>Logical equivalence</li>
+        </ul>
+
+    </div>
+
+
+    <div class="topic">
+
+        <h3>5. Graph Theory</h3>
+
+        <ul>
+            <li>Vertices and edges</li>
+            <li>Degree of vertex</li>
+            <li>Simple graph</li>
+            <li>Complete graph</li>
+            <li>Connected graph</li>
+            <li>Euler graph</li>
+            <li>Hamiltonian graph</li>
+        </ul>
+
+    </div>
+
+
+    <div class="topic">
+
+        <h3>6. Combinatorics</h3>
+
+        <ul>
+            <li>Permutation</li>
+            <li>Combination</li>
+            <li>Pigeonhole principle</li>
+            <li>Binomial theorem</li>
+        </ul>
+
+    </div>
+
+
+    {% elif resource == "Important Questions" %}
+
+        <div class="question">
+            1. Define set and explain different types of sets.
+            <span class="priority">VERY IMPORTANT</span>
+        </div>
+
+        <div class="question">
+            2. Explain union, intersection and difference of sets.
+        </div>
+
+        <div class="question">
+            3. Explain De Morgan's laws using examples.
+            <span class="priority">VERY IMPORTANT</span>
+        </div>
+
+        <div class="question">
+            4. Define relation and explain its properties.
+            <span class="priority">VERY IMPORTANT</span>
+        </div>
+
+        <div class="question">
+            5. Explain equivalence relation.
+        </div>
+
+        <div class="question">
+            6. Explain partial order relation and Hasse diagram.
+            <span class="priority">VERY IMPORTANT</span>
+        </div>
+
+        <div class="question">
+            7. Define one-one, onto and bijective functions.
+        </div>
+
+        <div class="question">
+            8. What is proposition? Explain logical operators.
+        </div>
+
+        <div class="question">
+            9. Explain tautology and contradiction using truth tables.
+            <span class="priority">VERY IMPORTANT</span>
+        </div>
+
+        <div class="question">
+            10. Prove important logical equivalences.
+        </div>
+
+        <div class="question">
+            11. Explain graph and different types of graphs.
+        </div>
+
+        <div class="question">
+            12. Explain Euler and Hamiltonian graphs.
+            <span class="priority">VERY IMPORTANT</span>
+        </div>
+
+        <div class="question">
+            13. Explain permutation and combination.
+        </div>
+
+        <div class="question">
+            14. Explain pigeonhole principle with example.
+        </div>
+
+
+    {% elif resource == "Formulas" %}
+
+        <div class="formula">
+            n(A ∪ B) = n(A) + n(B) − n(A ∩ B)
+        </div>
+
+        <div class="formula">
+            n(A × B) = n(A) × n(B)
+        </div>
+
+        <div class="formula">
+            n(P(A)) = 2ⁿ
+        </div>
+
+        <div class="formula">
+            nPr = n! / (n − r)!
+        </div>
+
+        <div class="formula">
+            nCr = n! / [r!(n − r)!]
+        </div>
+
+        <div class="formula">
+            nCr = nC(n-r)
+        </div>
+
+        <div class="formula">
+            Degree Sum Theorem: Σ deg(v) = 2E
+        </div>
+
+        <div class="formula">
+            Complete Graph Edges: E = n(n − 1) / 2
+        </div>
+
+        <div class="formula">
+            De Morgan: ¬(p ∧ q) ≡ ¬p ∨ ¬q
+        </div>
+
+        <div class="formula">
+            De Morgan: ¬(p ∨ q) ≡ ¬p ∧ ¬q
+        </div>
+
+        <div class="formula">
+            Implication: p → q ≡ ¬p ∨ q
+        </div>
+
+    {% endif %}
+
+{% endif %}
+
+
+</section>
+
+</main>
+
+</body>
+</html>

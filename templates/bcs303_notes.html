@@ -1,0 +1,1741 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CampusX | BCS303 Notes</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Inter", sans-serif;
+            background: #f5f7fb;
+            color: #0f172a;
+            line-height: 1.7;
+        }
+
+        /* =========================
+           NAVBAR
+        ========================= */
+
+        .navbar {
+            height: 72px;
+            background: white;
+            border-bottom: 1px solid #e5e7eb;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            padding: 0 6%;
+
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 12px;
+
+            background: linear-gradient(
+                135deg,
+                #2563eb,
+                #7c3aed
+            );
+
+            color: white;
+        }
+
+        .accent {
+            color: #2563eb;
+        }
+
+        .back-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+
+            color: #64748b;
+            text-decoration: none;
+
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .back-btn:hover {
+            color: #2563eb;
+        }
+
+        /* =========================
+           MAIN
+        ========================= */
+
+        .container {
+            width: min(1100px, 92%);
+            margin: 40px auto 70px;
+        }
+
+        /* =========================
+           HEADER
+        ========================= */
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+
+            padding: 7px 13px;
+
+            border-radius: 50px;
+
+            background: #eff6ff;
+            color: #2563eb;
+
+            font-size: 10px;
+            font-weight: 800;
+
+            margin-bottom: 12px;
+        }
+
+        .page-header h1 {
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 38px;
+            margin-bottom: 8px;
+        }
+
+        .page-header h1 span {
+            background: linear-gradient(
+                90deg,
+                #2563eb,
+                #7c3aed
+            );
+
+            -webkit-background-clip: text;
+            background-clip: text;
+
+            color: transparent;
+        }
+
+        .page-header p {
+            color: #64748b;
+            font-size: 13px;
+        }
+
+        /* =========================
+           SEARCH
+        ========================= */
+
+        .search-box {
+            max-width: 700px;
+            margin: 0 auto 35px;
+            position: relative;
+        }
+
+        .search-box i {
+            position: absolute;
+
+            left: 18px;
+            top: 50%;
+
+            transform: translateY(-50%);
+
+            color: #94a3b8;
+        }
+
+        .search-box input {
+            width: 100%;
+
+            padding: 15px 18px 15px 48px;
+
+            border: 1px solid #e2e8f0;
+            border-radius: 14px;
+
+            outline: none;
+
+            background: white;
+
+            font-size: 13px;
+        }
+
+        .search-box input:focus {
+            border-color: #93c5fd;
+
+            box-shadow:
+                0 0 0 4px #eff6ff;
+        }
+
+        /* =========================
+           UNIT
+        ========================= */
+
+        .unit {
+            background: white;
+
+            border: 1px solid #e5e7eb;
+
+            border-radius: 20px;
+
+            margin-bottom: 22px;
+
+            overflow: hidden;
+
+            box-shadow:
+                0 8px 25px rgba(
+                    15,
+                    23,
+                    42,
+                    .04
+                );
+        }
+
+        .unit-header {
+            padding: 20px 25px;
+
+            background: linear-gradient(
+                135deg,
+                #eff6ff,
+                #f5f3ff
+            );
+
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .unit-number {
+            display: inline-block;
+
+            padding: 5px 10px;
+
+            background: #2563eb;
+
+            color: white;
+
+            border-radius: 7px;
+
+            font-size: 9px;
+            font-weight: 800;
+
+            margin-bottom: 8px;
+        }
+
+        .unit-header h2 {
+            font-family: "Space Grotesk", sans-serif;
+
+            font-size: 22px;
+
+            margin-bottom: 4px;
+        }
+
+        .unit-header p {
+            color: #64748b;
+            font-size: 12px;
+        }
+
+        .unit-body {
+            padding: 25px;
+        }
+
+        /* =========================
+           TOPICS
+        ========================= */
+
+        .topic {
+            margin-bottom: 25px;
+        }
+
+        .topic:last-child {
+            margin-bottom: 0;
+        }
+
+        .topic h3 {
+            font-family: "Space Grotesk", sans-serif;
+
+            font-size: 17px;
+
+            color: #1e293b;
+
+            margin-bottom: 10px;
+
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .topic h3 i {
+            color: #2563eb;
+            font-size: 14px;
+        }
+
+        .topic p {
+            color: #475569;
+            font-size: 12px;
+            margin-bottom: 10px;
+        }
+
+        .topic ul {
+            padding-left: 20px;
+            color: #475569;
+            font-size: 12px;
+        }
+
+        .topic li {
+            margin-bottom: 6px;
+        }
+
+        /* =========================
+           DEFINITION BOX
+        ========================= */
+
+        .definition {
+            background: #f8fafc;
+
+            border-left: 4px solid #2563eb;
+
+            padding: 14px 16px;
+
+            border-radius: 8px;
+
+            margin: 12px 0;
+
+            font-size: 12px;
+
+            color: #334155;
+        }
+
+        .definition strong {
+            color: #0f172a;
+        }
+
+        /* =========================
+           FORMULA
+        ========================= */
+
+        .formula {
+            background: #0f172a;
+
+            color: #e2e8f0;
+
+            padding: 15px 18px;
+
+            border-radius: 10px;
+
+            margin: 12px 0;
+
+            font-family: Consolas, monospace;
+
+            font-size: 12px;
+
+            overflow-x: auto;
+        }
+
+        .formula strong {
+            color: white;
+        }
+
+        /* =========================
+           EXAMPLE
+        ========================= */
+
+        .example {
+            background: #ecfdf5;
+
+            border: 1px solid #a7f3d0;
+
+            border-radius: 10px;
+
+            padding: 14px 16px;
+
+            margin: 12px 0;
+
+            font-size: 12px;
+
+            color: #065f46;
+        }
+
+        .example-title {
+            font-weight: 800;
+            margin-bottom: 5px;
+        }
+
+        /* =========================
+           TABLE
+        ========================= */
+
+        .table-wrap {
+            overflow-x: auto;
+            margin: 12px 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+
+            font-size: 11px;
+        }
+
+        th,
+        td {
+            border: 1px solid #e2e8f0;
+
+            padding: 10px;
+
+            text-align: left;
+        }
+
+        th {
+            background: #eff6ff;
+            color: #1e40af;
+        }
+
+        td {
+            background: white;
+            color: #475569;
+        }
+
+        /* =========================
+           EXAM TIP
+        ========================= */
+
+        .exam-tip {
+            margin-top: 12px;
+
+            background: #fff7ed;
+
+            border: 1px solid #fed7aa;
+
+            border-radius: 10px;
+
+            padding: 14px 16px;
+
+            color: #9a3412;
+
+            font-size: 12px;
+        }
+
+        .exam-tip strong {
+            color: #c2410c;
+        }
+
+        /* =========================
+           FOOTER INFO
+        ========================= */
+
+        .info {
+            background: white;
+
+            border: 1px dashed #cbd5e1;
+
+            border-radius: 18px;
+
+            padding: 22px;
+
+            text-align: center;
+
+            color: #64748b;
+
+            margin-top: 25px;
+        }
+
+        .info i {
+            color: #2563eb;
+            margin-right: 6px;
+        }
+
+        .info p {
+            font-size: 11px;
+            margin-top: 5px;
+        }
+
+        /* =========================
+           MOBILE
+        ========================= */
+
+        @media (max-width: 700px) {
+
+            .navbar {
+                padding: 0 4%;
+            }
+
+            .page-header h1 {
+                font-size: 30px;
+            }
+
+            .unit-body {
+                padding: 18px;
+            }
+
+            .unit-header {
+                padding: 18px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- =========================
+     NAVBAR
+========================= -->
+
+<header class="navbar">
+
+    <div class="logo">
+
+        <div class="logo-icon">
+            <i class="fa-solid fa-graduation-cap"></i>
+        </div>
+
+        Campus<span class="accent">X</span>
+
+    </div>
+
+
+    <a href="/study" class="back-btn">
+
+        <i class="fa-solid fa-arrow-left"></i>
+
+        Back to Study Hub
+
+    </a>
+
+</header>
+
+
+<main class="container">
+
+
+<!-- =========================
+     PAGE HEADER
+========================= -->
+
+<section class="page-header">
+
+    <span class="badge">
+
+        <i class="fa-solid fa-book"></i>
+
+        BCS303 • STUDY NOTES
+
+    </span>
+
+
+    <h1>
+
+        Discrete Structures
+        <span>& Theory of Logic</span>
+
+    </h1>
+
+
+    <p>
+
+        Detailed unit-wise notes, definitions,
+        formulas and exam preparation material.
+
+    </p>
+
+</section>
+
+
+<!-- =========================
+     SEARCH
+========================= -->
+
+<div class="search-box">
+
+    <i class="fa-solid fa-magnifying-glass"></i>
+
+    <input
+        type="text"
+        id="searchInput"
+        placeholder="Search topic, set, relation, logic, graph..."
+        onkeyup="searchNotes()">
+
+</div>
+
+
+<!-- =====================================================
+     UNIT 1
+===================================================== -->
+
+<section class="unit">
+
+    <div class="unit-header">
+
+        <span class="unit-number">
+            UNIT 1
+        </span>
+
+        <h2>
+            Set Theory
+        </h2>
+
+        <p>
+            Sets, operations, Cartesian products,
+            power sets and basic set identities.
+        </p>
+
+    </div>
+
+
+    <div class="unit-body">
+
+
+        <div class="topic">
+
+            <h3>
+                <i class="fa-solid fa-circle"></i>
+                Set
+            </h3>
+
+            <p>
+                A set is a well-defined collection of
+                distinct objects. The objects are called
+                elements or members of the set.
+            </p>
+
+            <div class="definition">
+
+                <strong>Example:</strong>
+
+                A = {1, 2, 3, 4, 5}
+
+                Here 1, 2, 3, 4 and 5 are elements of A.
+
+            </div>
+
+        </div>
+
+
+        <div class="topic">
+
+            <h3>
+                <i class="fa-solid fa-circle"></i>
+                Types of Sets
+            </h3>
+
+            <ul>
+
+                <li>
+                    <strong>Empty Set:</strong>
+                    A set having no element.
+                </li>
+
+                <li>
+                    <strong>Singleton Set:</strong>
+                    A set containing exactly one element.
+                </li>
+
+                <li>
+                    <strong>Finite Set:</strong>
+                    A set having a finite number of elements.
+                </li>
+
+                <li>
+                    <strong>Infinite Set:</strong>
+                    A set having infinitely many elements.
+                </li>
+
+                <li>
+                    <strong>Universal Set:</strong>
+                    The set containing all objects under consideration.
+                </li>
+
+                <li>
+                    <strong>Subset:</strong>
+                    A is a subset of B if every element of A
+                    is also an element of B.
+                </li>
+
+            </ul>
+
+        </div>
+
+
+        <div class="topic">
+
+            <h3>
+                <i class="fa-solid fa-circle"></i>
+                Set Operations
+            </h3>
+
+            <div class="formula">
+
+                A ∪ B = Union
+
+                <br>
+
+                A ∩ B = Intersection
+
+                <br>
+
+                A − B = Difference
+
+                <br>
+
+                A' = Complement
+
+            </div>
+
+            <p>
+                Union contains elements belonging to A or B.
+                Intersection contains common elements.
+            </p>
+
+        </div>
+
+
+        <div class="topic">
+
+            <h3>
+                <i class="fa-solid fa-circle"></i>
+                Important Set Laws
+            </h3>
+
+            <div class="formula">
+
+                A ∪ A = A
+
+                <br>
+
+                A ∩ A = A
+
+                <br>
+
+                A ∪ ∅ = A
+
+                <br>
+
+                A ∩ ∅ = ∅
+
+                <br>
+
+                A ∪ U = U
+
+                <br>
+
+                A ∩ U = A
+
+                <br>
+
+                A ∪ A' = U
+
+                <br>
+
+                A ∩ A' = ∅
+
+            </div>
+
+        </div>
+
+
+        <div class="topic">
+
+            <h3>
+                <i class="fa-solid fa-circle"></i>
+                De Morgan's Laws
+            </h3>
+
+            <div class="formula">
+
+                (A ∪ B)' = A' ∩ B'
+
+                <br><br>
+
+                (A ∩ B)' = A' ∪ B'
+
+            </div>
+
+            <div class="exam-tip">
+
+                <strong>Exam Tip:</strong>
+                De Morgan's Laws are very important for
+                short-answer and proof-based questions.
+
+            </div>
+
+        </div>
+
+
+        <div class="topic">
+
+            <h3>
+                <i class="fa-solid fa-circle"></i>
+                Cartesian Product
+            </h3>
+
+            <p>
+                The Cartesian product of A and B is the
+                set of all ordered pairs (a,b), where
+                a ∈ A and b ∈ B.
+            </p>
+
+            <div class="formula">
+
+                A × B = {(a,b) | a ∈ A and b ∈ B}
+
+                <br><br>
+
+                If |A| = m and |B| = n
+
+                <br>
+
+                |A × B| = m × n
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     UNIT 2
+===================================================== -->
+
+<section class="unit">
+
+    <div class="unit-header">
+
+        <span class="unit-number">
+            UNIT 2
+        </span>
+
+        <h2>
+            Relations & Functions
+        </h2>
+
+        <p>
+            Relations, properties of relations,
+            equivalence relations and functions.
+        </p>
+
+    </div>
+
+
+    <div class="unit-body">
+
+
+        <div class="topic">
+
+            <h3>
+                <i class="fa-solid fa-circle"></i>
+                Relation
+            </h3>
+
+            <p>
+                A relation R from set A to set B is a
+                subset of A × B.
+            </p>
+
+            <div class="formula">
+
+                R ⊆ A × B
+
+            </div>
+
+        </div>
+
+
+        <div class="topic">
+
+            <h3>
+                <i class="fa-solid fa-circle"></i>
+                Properties of Relations
+            </h3>
+
+            <ul>
+
+                <li>
+                    <strong>Reflexive:</strong>
+                    (a,a) ∈ R for every a ∈ A.
+                </li>
+
+                <li>
+                    <strong>Symmetric:</strong>
+                    If (a,b) ∈ R, then (b,a) ∈ R.
+                </li>
+
+                <li>
+                    <strong>Transitive:</strong>
+                    If (a,b) ∈ R and (b,c) ∈ R,
+                    then (a,c) ∈ R.
+                </li>
+
+                <li>
+                    <strong>Antisymmetric:</strong>
+                    If (a,b) ∈ R and (b,a) ∈ R,
+                    then a = b.
+                </li>
+
+            </ul>
+
+        </div>
+
+
+        <div class="topic">
+
+            <h3>
+                <i class="fa-solid fa-circle"></i>
+                Equivalence Relation
+            </h3>
+
+            <p>
+                A relation is an equivalence relation if
+                it is reflexive, symmetric and transitive.
+            </p>
+
+            <div class="definition">
+
+                <strong>Remember:</strong>
+
+                Equivalence Relation =
+
+                Reflexive + Symmetric + Transitive
+
+            </div>
+
+        </div>
+
+
+        <div class="topic">
+
+            <h3>
+                <i class="fa-solid fa-circle"></i>
+                Function
+            </h3>
+
+            <p>
+                A function f from A to B assigns every
+                element of A exactly one element of B.
+            </p>
+
+            <div class="formula">
+
+                f : A → B
+
+            </div>
+
+        </div>
+
+
+        <div class="topic">
+
+            <h3>
+                <i class="fa-solid fa-circle"></i>
+                Types of Functions
+            </h3>
+
+            <ul>
+
+                <li>
+                    <strong>One-One:</strong>
+                    Different inputs have different outputs.
+                </li>
+
+                <li>
+                    <strong>Many-One:</strong>
+                    More than one input may have the same output.
+                </li>
+
+                <li>
+                    <strong>Onto:</strong>
+                    Every element of codomain has a pre-image.
+                </li>
+
+                <li>
+                    <strong>Into:</strong>
+                    At least one element of codomain has no pre-image.
+                </li>
+
+                <li>
+                    <strong>Bijection:</strong>
+                    A function which is both one-one and onto.
+                </li>
+
+            </ul>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     UNIT 3
+===================================================== -->
+
+<section class="unit">
+
+    <div class="unit-header">
+
+        <span class="unit-number">
+            UNIT 3
+        </span>
+
+        <h2>
+            Mathematical Logic
+        </h2>
+
+        <p>
+            Propositions, logical operators, truth tables,
+            logical equivalence and predicates.
+        </p>
+
+    </div>
+
+
+    <div class="unit-body">
+
+
+        <div class="topic">
+
+            <h3>
+                <i class="fa-solid fa-circle"></i>
+                Proposition
+            </h3>
+
+            <p>
+                A proposition is a declarative statement
+                that is either true or false, but not both.
+            </p>
+
+            <div class="example">
+
+                <div class="example-title">
+                    Example:
+                </div>
+
+                "5 is greater than 3" is a proposition
+                because it is true.
+
+            </div>
+
+        </div>
+
+
+        <div class="topic">
+
+            <h3>
+                <i class="fa-solid fa-circle"></i>
+                Logical Operators
+            </h3>
+
+            <div class="table-wrap">
+
+                <table>
+
+                    <tr>
+                        <th>Operator</th>
+                        <th>Symbol</th>
+                        <th>Meaning</th>
+                    </tr>
+
+                    <tr>
+                        <td>AND</td>
+                        <td>∧</td>
+                        <td>Both statements must be true</td>
+                    </tr>
+
+                    <tr>
+                        <td>OR</td>
+                        <td>∨</td>
+                        <td>At least one statement is true</td>
+                    </tr>
+
+                    <tr>
+                        <td>NOT</td>
+                        <td>¬</td>
+                        <td>Negation</td>
+                    </tr>
+
+                    <tr>
+                        <td>Implication</td>
+                        <td>→</td>
+                        <td>If...then</td>
+                    </tr>
+
+                    <tr>
+                        <td>Biconditional</td>
+                        <td>↔</td>
+                        <td>If and only if</td>
+                    </tr>
+
+                </table>
+
+            </div>
+
+        </div>
+
+
+        <div class="topic">
+
+            <h3>
+                <i class="fa-solid fa-circle"></i>
+                Important Logical Equivalences
+            </h3>
+
+            <div class="formula">
+
+                p ∧ T ≡ p
+
+                <br>
+
+                p ∨ F ≡ p
+
+                <br>
+
+                p ∨ T ≡ T
+
+                <br>
+
+                p ∧ F ≡ F
+
+                <br>
+
+                p ∨ ¬p ≡ T
+
+                <br>
+
+                p ∧ ¬p ≡ F
+
+                <br>
+
+                ¬(¬p) ≡ p
+
+            </div>
+
+        </div>
+
+
+        <div class="topic">
+
+            <h3>
+                <i class="fa-solid fa-circle"></i>
+                Implication
+            </h3>
+
+            <div class="formula">
+
+                p → q ≡ ¬p ∨ q
+
+            </div>
+
+            <p>
+                An implication p → q is false only when
+                p is true and q is false.
+            </p>
+
+        </div>
+
+
+        <div class="topic">
+
+            <h3>
+                <i class="fa-solid fa-circle"></i>
+                Predicate Logic
+            </h3>
+
+            <p>
+                A predicate is a statement containing variables
+                whose truth value depends on the value of
+                those variables.
+            </p>
+
+            <div class="formula">
+
+                ∀ = For All
+
+                <br>
+
+                ∃ = There Exists
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     UNIT 4
+===================================================== -->
+
+<section class="unit">
+
+    <div class="unit-header">
+
+        <span class="unit-number">
+            UNIT 4
+        </span>
+
+        <h2>
+            Algebraic Structures
+        </h2>
+
+        <p>
+            Binary operations, semigroups, monoids,
+            groups and related structures.
+        </p>
+
+    </div>
+
+
+    <div class="unit-body">
+
+
+        <div class="topic">
+
+            <h3>
+                <i class="fa-solid fa-circle"></i>
+                Binary Operation
+            </h3>
+
+            <p>
+                A binary operation on a set A combines
+                any two elements of A to produce another
+                element of A.
+            </p>
+
+            <div class="formula">
+
+                * : A × A → A
+
+            </div>
+
+        </div>
+
+
+        <div class="topic">
+
+            <h3>
+                <i class="fa-solid fa-circle"></i>
+                Properties of Binary Operations
+            </h3>
+
+            <ul>
+
+                <li>
+                    <strong>Closure:</strong>
+                    a * b ∈ A
+                </li>
+
+                <li>
+                    <strong>Associative:</strong>
+                    (a*b)*c = a*(b*c)
+                </li>
+
+                <li>
+                    <strong>Commutative:</strong>
+                    a*b = b*a
+                </li>
+
+                <li>
+                    <strong>Identity:</strong>
+                    a*e = e*a = a
+                </li>
+
+                <li>
+                    <strong>Inverse:</strong>
+                    a*a⁻¹ = e
+                </li>
+
+            </ul>
+
+        </div>
+
+
+        <div class="topic">
+
+            <h3>
+                <i class="fa-solid fa-circle"></i>
+                Group
+            </h3>
+
+            <p>
+                A non-empty set G with a binary operation *
+                is called a group if it satisfies closure,
+                associativity, identity and inverse properties.
+            </p>
+
+            <div class="definition">
+
+                <strong>Group =</strong>
+
+                Closure + Associativity + Identity + Inverse
+
+            </div>
+
+        </div>
+
+
+        <div class="topic">
+
+            <h3>
+                <i class="fa-solid fa-circle"></i>
+                Abelian Group
+            </h3>
+
+            <p>
+                A group is called an Abelian group if its
+                operation is also commutative.
+            </p>
+
+            <div class="formula">
+
+                a * b = b * a
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     UNIT 5
+===================================================== -->
+
+<section class="unit">
+
+    <div class="unit-header">
+
+        <span class="unit-number">
+            UNIT 5
+        </span>
+
+        <h2>
+            Graph Theory & Combinatorics
+        </h2>
+
+        <p>
+            Graphs, trees, paths, circuits, connectivity,
+            counting principles and combinatorics.
+        </p>
+
+    </div>
+
+
+    <div class="unit-body">
+
+
+        <div class="topic">
+
+            <h3>
+                <i class="fa-solid fa-circle"></i>
+                Graph
+            </h3>
+
+            <p>
+                A graph consists of a set of vertices and
+                a set of edges connecting these vertices.
+            </p>
+
+            <div class="formula">
+
+                G = (V, E)
+
+                <br><br>
+
+                V = Set of vertices
+
+                <br>
+
+                E = Set of edges
+
+            </div>
+
+        </div>
+
+
+        <div class="topic">
+
+            <h3>
+                <i class="fa-solid fa-circle"></i>
+                Degree of Vertex
+            </h3>
+
+            <p>
+                The degree of a vertex is the number of
+                edges incident with that vertex.
+            </p>
+
+            <div class="formula">
+
+                Sum of degrees = 2 × Number of edges
+
+                <br><br>
+
+                Σ deg(v) = 2|E|
+
+            </div>
+
+        </div>
+
+
+        <div class="topic">
+
+            <h3>
+                <i class="fa-solid fa-circle"></i>
+                Path and Cycle
+            </h3>
+
+            <ul>
+
+                <li>
+                    <strong>Path:</strong>
+                    A sequence of vertices connected by edges.
+                </li>
+
+                <li>
+                    <strong>Simple Path:</strong>
+                    A path in which no vertex is repeated.
+                </li>
+
+                <li>
+                    <strong>Cycle:</strong>
+                    A closed path whose starting and ending
+                    vertices are the same.
+                </li>
+
+            </ul>
+
+        </div>
+
+
+        <div class="topic">
+
+            <h3>
+                <i class="fa-solid fa-circle"></i>
+                Tree
+            </h3>
+
+            <p>
+                A tree is a connected graph with no cycle.
+            </p>
+
+            <div class="formula">
+
+                For a tree with n vertices:
+
+                <br>
+
+                Number of edges = n − 1
+
+            </div>
+
+        </div>
+
+
+        <div class="topic">
+
+            <h3>
+                <i class="fa-solid fa-circle"></i>
+                Complete Graph
+            </h3>
+
+            <p>
+                A complete graph is a graph in which every
+                pair of distinct vertices is connected by
+                exactly one edge.
+            </p>
+
+            <div class="formula">
+
+                Number of edges in Kₙ:
+
+                <br>
+
+                E = n(n − 1) / 2
+
+            </div>
+
+        </div>
+
+
+        <div class="topic">
+
+            <h3>
+                <i class="fa-solid fa-circle"></i>
+                Basic Counting Principle
+            </h3>
+
+            <p>
+                If one task can be performed in m ways and
+                another task can be performed in n ways,
+                then both tasks can be performed in m × n ways.
+            </p>
+
+            <div class="formula">
+
+                Total ways = m × n
+
+            </div>
+
+        </div>
+
+
+        <div class="topic">
+
+            <h3>
+                <i class="fa-solid fa-circle"></i>
+                Permutation
+            </h3>
+
+            <p>
+                Permutation means arrangement of objects
+                where order matters.
+            </p>
+
+            <div class="formula">
+
+                nPr = n! / (n-r)!
+
+            </div>
+
+        </div>
+
+
+        <div class="topic">
+
+            <h3>
+                <i class="fa-solid fa-circle"></i>
+                Combination
+            </h3>
+
+            <p>
+                Combination means selection of objects
+                where order does not matter.
+            </p>
+
+            <div class="formula">
+
+                nCr = n! / [r!(n-r)!]
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     EXAM SECTION
+========================= -->
+
+<section class="unit">
+
+    <div class="unit-header">
+
+        <span class="unit-number">
+            EXAM REVISION
+        </span>
+
+        <h2>
+            Must-Revise Topics
+        </h2>
+
+        <p>
+            Topics you should revise before the examination.
+        </p>
+
+    </div>
+
+
+    <div class="unit-body">
+
+        <div class="topic">
+
+            <ul>
+
+                <li>
+                    Set operations and De Morgan's laws
+                </li>
+
+                <li>
+                    Cartesian product and power set
+                </li>
+
+                <li>
+                    Properties of relations
+                </li>
+
+                <li>
+                    Equivalence relation
+                </li>
+
+                <li>
+                    One-one, onto and bijective functions
+                </li>
+
+                <li>
+                    Truth tables
+                </li>
+
+                <li>
+                    Logical equivalence
+                </li>
+
+                <li>
+                    Predicate and quantifiers
+                </li>
+
+                <li>
+                    Binary operations
+                </li>
+
+                <li>
+                    Group and Abelian group
+                </li>
+
+                <li>
+                    Graph terminology
+                </li>
+
+                <li>
+                    Handshaking theorem
+                </li>
+
+                <li>
+                    Trees and their properties
+                </li>
+
+                <li>
+                    Complete graphs
+                </li>
+
+                <li>
+                    Permutation and combination
+                </li>
+
+            </ul>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     INFO
+========================= -->
+
+<section class="info">
+
+    <div>
+
+        <i class="fa-solid fa-lightbulb"></i>
+
+        <strong>CampusX Exam Tip</strong>
+
+    </div>
+
+    <p>
+
+        BCS303 me definitions ke saath formulas,
+        properties, truth tables aur graph-based
+        numerical questions ki practice zaroor karo.
+
+    </p>
+
+</section>
+
+
+</main>
+
+
+<script>
+
+function searchNotes() {
+
+    let input =
+        document
+        .getElementById("searchInput")
+        .value
+        .toLowerCase()
+        .trim();
+
+
+    let units =
+        document.querySelectorAll(".unit");
+
+
+    units.forEach(function(unit) {
+
+        let text =
+            unit.innerText.toLowerCase();
+
+
+        if (text.includes(input)) {
+
+            unit.style.display = "";
+
+        } else {
+
+            unit.style.display = "none";
+
+        }
+
+    });
+
+}
+
+</script>
+
+
+</body>
+
+</html>

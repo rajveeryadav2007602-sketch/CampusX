@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CampusX | BOE309 Important Questions</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Inter", sans-serif;
+            background: #f5f7fb;
+            color: #0f172a;
+        }
+
+        .navbar {
+            height: 72px;
+            background: white;
+            border-bottom: 1px solid #e5e7eb;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            padding: 0 6%;
+
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 12px;
+
+            background: linear-gradient(135deg, #2563eb, #7c3aed);
+
+            color: white;
+        }
+
+        .accent {
+            color: #2563eb;
+        }
+
+        .back {
+            text-decoration: none;
+            color: #64748b;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .back:hover {
+            color: #2563eb;
+        }
+
+        .container {
+            width: min(1050px, 92%);
+            margin: 40px auto 70px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+
+            padding: 7px 13px;
+
+            border-radius: 50px;
+
+            background: #fff1f2;
+            color: #e11d48;
+
+            font-size: 10px;
+            font-weight: 700;
+
+            margin-bottom: 12px;
+        }
+
+        .header h1 {
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 36px;
+            margin-bottom: 8px;
+        }
+
+        .header h1 span {
+            color: #e11d48;
+        }
+
+        .header p {
+            color: #64748b;
+            font-size: 13px;
+        }
+
+        .unit {
+            background: white;
+            border: 1px solid #e5e7eb;
+
+            border-radius: 20px;
+
+            padding: 25px;
+
+            margin-bottom: 22px;
+
+            box-shadow: 0 8px 25px rgba(15, 23, 42, .04);
+        }
+
+        .unit-head {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+
+            margin-bottom: 20px;
+        }
+
+        .unit-icon {
+            width: 48px;
+            height: 48px;
+
+            border-radius: 13px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            background: #fff1f2;
+            color: #e11d48;
+        }
+
+        .unit-head h2 {
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 21px;
+        }
+
+        .unit-head p {
+            color: #64748b;
+            font-size: 11px;
+            margin-top: 3px;
+        }
+
+        .question {
+            border: 1px solid #e5e7eb;
+            border-radius: 12px;
+
+            padding: 15px;
+
+            margin-bottom: 10px;
+
+            background: #f8fafc;
+
+            transition: .2s;
+        }
+
+        .question:hover {
+            background: #fff7ed;
+            border-color: #fed7aa;
+        }
+
+        .number {
+            display: inline-flex;
+
+            width: 28px;
+            height: 28px;
+
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 8px;
+
+            background: #e11d48;
+            color: white;
+
+            font-size: 11px;
+            font-weight: 700;
+
+            margin-right: 8px;
+        }
+
+        .question-text {
+            font-size: 12px;
+            font-weight: 600;
+
+            color: #334155;
+
+            line-height: 1.6;
+        }
+
+        .tag {
+            display: inline-block;
+
+            margin-top: 9px;
+            margin-left: 37px;
+
+            padding: 4px 8px;
+
+            border-radius: 5px;
+
+            background: #ffe4e6;
+            color: #be123c;
+
+            font-size: 9px;
+            font-weight: 700;
+        }
+
+        .tip {
+            background: #eff6ff;
+
+            border: 1px solid #bfdbfe;
+
+            border-radius: 14px;
+
+            padding: 17px;
+
+            font-size: 12px;
+
+            line-height: 1.7;
+
+            color: #1e3a8a;
+        }
+
+        @media(max-width:700px) {
+
+            .navbar {
+                padding: 0 4%;
+            }
+
+            .container {
+                width: 94%;
+            }
+
+            .header h1 {
+                font-size: 29px;
+            }
+
+            .unit {
+                padding: 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="navbar">
+
+    <div class="logo">
+
+        <div class="logo-icon">
+            <i class="fa-solid fa-graduation-cap"></i>
+        </div>
+
+        Campus<span class="accent">X</span>
+
+    </div>
+
+    <a href="/study" class="back">
+
+        <i class="fa-solid fa-arrow-left"></i>
+
+        Study Hub
+
+    </a>
+
+</header>
+
+
+<main class="container">
+
+    <section class="header">
+
+        <span class="badge">
+
+            <i class="fa-solid fa-star"></i>
+
+            EXAM PREPARATION
+
+        </span>
+
+        <h1>
+
+            BOE309 <span>Important Questions</span>
+
+        </h1>
+
+        <p>
+
+            Electronics Engineering — exam-oriented important questions
+
+        </p>
+
+    </section>
+
+
+    <!-- UNIT 1 -->
+
+    <section class="unit">
+
+        <div class="unit-head">
+
+            <div class="unit-icon">
+                <i class="fa-solid fa-microchip"></i>
+            </div>
+
+            <div>
+
+                <h2>Unit 1 — Semiconductor & Diodes</h2>
+
+                <p>Most important theory questions</p>
+
+            </div>
+
+        </div>
+
+
+        <div class="question">
+
+            <span class="number">1</span>
+
+            <span class="question-text">
+                Explain intrinsic and extrinsic semiconductors.
+            </span>
+
+            <div class="tag">IMPORTANT</div>
+
+        </div>
+
+
+        <div class="question">
+
+            <span class="number">2</span>
+
+            <span class="question-text">
+                Explain N-type and P-type semiconductors with suitable diagrams.
+            </span>
+
+            <div class="tag">7 MARKS</div>
+
+        </div>
+
+
+        <div class="question">
+
+            <span class="number">3</span>
+
+            <span class="question-text">
+                Explain the formation and working of PN junction diode.
+            </span>
+
+            <div class="tag">VERY IMPORTANT</div>
+
+        </div>
+
+
+        <div class="question">
+
+            <span class="number">4</span>
+
+            <span class="question-text">
+                Explain forward bias and reverse bias of a PN junction diode.
+            </span>
+
+            <div class="tag">7 MARKS</div>
+
+        </div>
+
+
+        <div class="question">
+
+            <span class="number">5</span>
+
+            <span class="question-text">
+                Draw and explain the V-I characteristics of a PN junction diode.
+            </span>
+
+            <div class="tag">VERY IMPORTANT</div>
+
+        </div>
+
+    </section>
+
+
+    <!-- UNIT 2 -->
+
+    <section class="unit">
+
+        <div class="unit-head">
+
+            <div class="unit-icon">
+                <i class="fa-solid fa-bolt"></i>
+            </div>
+
+            <div>
+
+                <h2>Unit 2 — Rectifiers</h2>
+
+                <p>High-priority numerical and theory questions</p>
+
+            </div>
+
+        </div>
+
+
+        <div class="question">
+
+            <span class="number">1</span>
+
+            <span class="question-text">
+                Explain the working of a half-wave rectifier with circuit and waveform.
+            </span>
+
+            <div class="tag">VERY IMPORTANT</div>
+
+        </div>
+
+
+        <div class="question">
+
+            <span class="number">2</span>
+
+            <span class="question-text">
+                Explain the working of a full-wave centre-tapped rectifier.
+            </span>
+
+            <div class="tag">7 MARKS</div>
+
+        </div>
+
+
+        <div class="question">
+
+            <span class="number">3</span>
+
+            <span class="question-text">
+                Explain bridge rectifier with circuit diagram and waveform.
+            </span>
+
+            <div class="tag">VERY IMPORTANT</div>
+
+        </div>
+
+
+        <div class="question">
+
+            <span class="number">4</span>
+
+            <span class="question-text">
+                Compare half-wave and full-wave rectifiers.
+            </span>
+
+            <div class="tag">IMPORTANT</div>
+
+        </div>
+
+
+        <div class="question">
+
+            <span class="number">5</span>
+
+            <span class="question-text">
+                Define PIV, ripple factor and rectification efficiency.
+            </span>
+
+            <div class="tag">FORMULA</div>
+
+        </div>
+
+    </section>
+
+
+    <!-- UNIT 3 -->
+
+    <section class="unit">
+
+        <div class="unit-head">
+
+            <div class="unit-icon">
+                <i class="fa-solid fa-microchip"></i>
+            </div>
+
+            <div>
+
+                <h2>Unit 3 — Transistors</h2>
+
+                <p>BJT and transistor configurations</p>
+
+            </div>
+
+        </div>
+
+
+        <div class="question">
+
+            <span class="number">1</span>
+
+            <span class="question-text">
+                Explain the construction and working of BJT.
+            </span>
+
+            <div class="tag">VERY IMPORTANT</div>
+
+        </div>
+
+
+        <div class="question">
+
+            <span class="number">2</span>
+
+            <span class="question-text">
+                Explain NPN and PNP transistors with diagrams.
+            </span>
+
+            <div class="tag">7 MARKS</div>
+
+        </div>
+
+
+        <div class="question">
+
+            <span class="number">3</span>
+
+            <span class="question-text">
+                Explain CB, CE and CC transistor configurations.
+            </span>
+
+            <div class="tag">VERY IMPORTANT</div>
+
+        </div>
+
+
+        <div class="question">
+
+            <span class="number">4</span>
+
+            <span class="question-text">
+                Compare common-base, common-emitter and common-collector configurations.
+            </span>
+
+            <div class="tag">IMPORTANT</div>
+
+        </div>
+
+
+        <div class="question">
+
+            <span class="number">5</span>
+
+            <span class="question-text">
+                Derive the relation between alpha and beta of a transistor.
+            </span>
+
+            <div class="tag">NUMERICAL</div>
+
+        </div>
+
+    </section>
+
+
+    <!-- UNIT 4 -->
+
+    <section class="unit">
+
+        <div class="unit-head">
+
+            <div class="unit-icon">
+                <i class="fa-solid fa-wave-square"></i>
+            </div>
+
+            <div>
+
+                <h2>Unit 4 — FET & Amplifiers</h2>
+
+                <p>FET, MOSFET and amplifier questions</p>
+
+            </div>
+
+        </div>
+
+
+        <div class="question">
+
+            <span class="number">1</span>
+
+            <span class="question-text">
+                What is FET? Explain its construction and working.
+            </span>
+
+            <div class="tag">IMPORTANT</div>
+
+        </div>
+
+
+        <div class="question">
+
+            <span class="number">2</span>
+
+            <span class="question-text">
+                Explain the characteristics of JFET.
+            </span>
+
+            <div class="tag">7 MARKS</div>
+
+        </div>
+
+
+        <div class="question">
+
+            <span class="number">3</span>
+
+            <span class="question-text">
+                Explain MOSFET and its types.
+            </span>
+
+            <div class="tag">VERY IMPORTANT</div>
+
+        </div>
+
+
+        <div class="question">
+
+            <span class="number">4</span>
+
+            <span class="question-text">
+                What is an amplifier? Explain voltage gain and current gain.
+            </span>
+
+            <div class="tag">IMPORTANT</div>
+
+        </div>
+
+
+        <div class="question">
+
+            <span class="number">5</span>
+
+            <span class="question-text">
+                Explain different types of amplifiers.
+            </span>
+
+            <div class="tag">7 MARKS</div>
+
+        </div>
+
+    </section>
+
+
+    <!-- UNIT 5 -->
+
+    <section class="unit">
+
+        <div class="unit-head">
+
+            <div class="unit-icon">
+                <i class="fa-solid fa-square-root-variable"></i>
+            </div>
+
+            <div>
+
+                <h2>Unit 5 — Operational Amplifier</h2>
+
+                <p>Op-Amp and its applications</p>
+
+            </div>
+
+        </div>
+
+
+        <div class="question">
+
+            <span class="number">1</span>
+
+            <span class="question-text">
+                What is an operational amplifier? Explain its ideal characteristics.
+            </span>
+
+            <div class="tag">VERY IMPORTANT</div>
+
+        </div>
+
+
+        <div class="question">
+
+            <span class="number">2</span>
+
+            <span class="question-text">
+                Explain inverting amplifier using Op-Amp.
+            </span>
+
+            <div class="tag">7 MARKS</div>
+
+        </div>
+
+
+        <div class="question">
+
+            <span class="number">3</span>
+
+            <span class="question-text">
+                Explain non-inverting amplifier using Op-Amp.
+            </span>
+
+            <div class="tag">7 MARKS</div>
+
+        </div>
+
+
+        <div class="question">
+
+            <span class="number">4</span>
+
+            <span class="question-text">
+                Explain voltage follower, summing amplifier and subtractor.
+            </span>
+
+            <div class="tag">IMPORTANT</div>
+
+        </div>
+
+
+        <div class="question">
+
+            <span class="number">5</span>
+
+            <span class="question-text">
+                Explain integrator and differentiator using Op-Amp.
+            </span>
+
+            <div class="tag">VERY IMPORTANT</div>
+
+        </div>
+
+    </section>
+
+
+    <section class="tip">
+
+        <strong>📌 Exam Strategy:</strong>
+
+        Sabse pehle <b>VERY IMPORTANT</b> questions prepare karo.
+        Uske baad <b>7 MARKS</b> questions karo. Diagrams aur formulas
+        ko bhi practice karo, especially PN Junction, Rectifiers,
+        BJT configurations aur Op-Amp circuits.
+
+    </section>
+
+
+</main>
+
+</body>
+
+</html>

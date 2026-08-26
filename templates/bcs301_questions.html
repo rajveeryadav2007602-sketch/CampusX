@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CampusX | BCS301 Important Questions</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Inter", sans-serif;
+            background: #f5f7fb;
+            color: #0f172a;
+        }
+
+        .navbar {
+            height: 72px;
+            background: white;
+            border-bottom: 1px solid #e5e7eb;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 6%;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #2563eb, #7c3aed);
+            color: white;
+        }
+
+        .accent {
+            color: #2563eb;
+        }
+
+        .back-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #64748b;
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .back-btn:hover {
+            color: #2563eb;
+        }
+
+        .container {
+            width: min(1100px, 92%);
+            margin: 40px auto 60px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 7px 13px;
+            border-radius: 50px;
+            background: #fff7ed;
+            color: #ea580c;
+            font-size: 10px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .header h1 {
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 36px;
+            margin-bottom: 8px;
+        }
+
+        .header h1 span {
+            background: linear-gradient(90deg, #2563eb, #7c3aed);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .header p {
+            color: #64748b;
+            font-size: 13px;
+        }
+
+        .question-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+        }
+
+        .question-card {
+            background: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 18px;
+            padding: 22px;
+            box-shadow: 0 8px 25px rgba(15, 23, 42, .04);
+            transition: .25s ease;
+        }
+
+        .question-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 16px 35px rgba(15, 23, 42, .08);
+            border-color: #fed7aa;
+        }
+
+        .unit {
+            display: inline-block;
+            padding: 5px 9px;
+            border-radius: 7px;
+            background: #fff7ed;
+            color: #ea580c;
+            font-size: 9px;
+            font-weight: 800;
+            margin-bottom: 12px;
+        }
+
+        .question-card h2 {
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 17px;
+            margin-bottom: 13px;
+        }
+
+        .question-card ol {
+            padding-left: 20px;
+            color: #475569;
+        }
+
+        .question-card li {
+            font-size: 12px;
+            line-height: 1.7;
+            margin-bottom: 7px;
+        }
+
+        .important {
+            margin-top: 25px;
+            background: white;
+            border: 1px dashed #cbd5e1;
+            border-radius: 18px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .important i {
+            color: #f59e0b;
+            margin-right: 7px;
+        }
+
+        .important p {
+            color: #64748b;
+            font-size: 11px;
+            margin-top: 6px;
+        }
+
+        @media (max-width: 700px) {
+            .question-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .header h1 {
+                font-size: 30px;
+            }
+
+            .navbar {
+                padding: 0 4%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="navbar">
+
+    <div class="logo">
+
+        <div class="logo-icon">
+            <i class="fa-solid fa-graduation-cap"></i>
+        </div>
+
+        Campus<span class="accent">X</span>
+
+    </div>
+
+    <a href="/study" class="back-btn">
+        <i class="fa-solid fa-arrow-left"></i>
+        Back to Study Hub
+    </a>
+
+</header>
+
+
+<main class="container">
+
+    <section class="header">
+
+        <span class="badge">
+            <i class="fa-solid fa-star"></i>
+            BCS301 • IMPORTANT QUESTIONS
+        </span>
+
+        <h1>
+            Data Structure <span>Important Questions</span>
+        </h1>
+
+        <p>
+            Exam-oriented important questions for BCS301 —
+            Data Structure.
+        </p>
+
+    </section>
+
+
+    <section class="question-grid">
+
+
+        <!-- UNIT 1 -->
+
+        <div class="question-card">
+
+            <span class="unit">UNIT 1 • BASICS</span>
+
+            <h2>Introduction to Data Structures</h2>
+
+            <ol>
+                <li>What is a Data Structure? Explain its types.</li>
+                <li>Differentiate between linear and non-linear data structures.</li>
+                <li>Explain Abstract Data Type (ADT).</li>
+                <li>What is an algorithm? Explain its characteristics.</li>
+                <li>Explain time complexity and space complexity.</li>
+                <li>Explain Big-O, Big-Ω and Big-Θ notation.</li>
+            </ol>
+
+        </div>
+
+
+        <!-- UNIT 2 -->
+
+        <div class="question-card">
+
+            <span class="unit">UNIT 2 • ARRAYS & LINKED LIST</span>
+
+            <h2>Arrays and Linked Lists</h2>
+
+            <ol>
+                <li>Explain array representation and operations.</li>
+                <li>What are the advantages and disadvantages of arrays?</li>
+                <li>Explain singly linked list with diagram.</li>
+                <li>Write algorithms for insertion and deletion in linked list.</li>
+                <li>Differentiate between array and linked list.</li>
+                <li>Explain doubly linked list and circular linked list.</li>
+            </ol>
+
+        </div>
+
+
+        <!-- UNIT 3 -->
+
+        <div class="question-card">
+
+            <span class="unit">UNIT 3 • STACK & QUEUE</span>
+
+            <h2>Stack and Queue</h2>
+
+            <ol>
+                <li>Define Stack. Explain PUSH and POP operations.</li>
+                <li>Explain stack implementation using array.</li>
+                <li>What is stack overflow and underflow?</li>
+                <li>Explain applications of stack.</li>
+                <li>Define Queue and explain its operations.</li>
+                <li>Differentiate between stack and queue.</li>
+                <li>Explain circular queue.</li>
+                <li>Explain priority queue.</li>
+            </ol>
+
+        </div>
+
+
+        <!-- UNIT 4 -->
+
+        <div class="question-card">
+
+            <span class="unit">UNIT 4 • TREES</span>
+
+            <h2>Trees and Binary Trees</h2>
+
+            <ol>
+                <li>Define tree and explain basic terminology.</li>
+                <li>What is a binary tree?</li>
+                <li>Explain binary tree traversal.</li>
+                <li>Explain preorder, inorder and postorder traversal.</li>
+                <li>What is a Binary Search Tree (BST)?</li>
+                <li>Explain insertion and deletion in BST.</li>
+                <li>Differentiate between binary tree and BST.</li>
+            </ol>
+
+        </div>
+
+
+        <!-- UNIT 5 -->
+
+        <div class="question-card">
+
+            <span class="unit">UNIT 5 • GRAPHS</span>
+
+            <h2>Graphs</h2>
+
+            <ol>
+                <li>Define graph and explain its terminology.</li>
+                <li>Differentiate between directed and undirected graph.</li>
+                <li>Explain adjacency matrix and adjacency list.</li>
+                <li>Explain Breadth First Search (BFS).</li>
+                <li>Explain Depth First Search (DFS).</li>
+                <li>Differentiate between BFS and DFS.</li>
+                <li>Explain applications of graphs.</li>
+            </ol>
+
+        </div>
+
+
+        <!-- UNIT 6 -->
+
+        <div class="question-card">
+
+            <span class="unit">UNIT 6 • SEARCHING & SORTING</span>
+
+            <h2>Searching and Sorting</h2>
+
+            <ol>
+                <li>Explain linear search with algorithm.</li>
+                <li>Explain binary search with algorithm.</li>
+                <li>Differentiate between linear and binary search.</li>
+                <li>Explain bubble sort with example.</li>
+                <li>Explain selection sort.</li>
+                <li>Explain insertion sort.</li>
+                <li>Compare different sorting techniques.</li>
+            </ol>
+
+        </div>
+
+
+    </section>
+
+
+    <section class="important">
+
+        <div>
+            <i class="fa-solid fa-lightbulb"></i>
+            <strong>Exam Tip:</strong>
+            Prepare definitions, algorithms, diagrams and complexity.
+        </div>
+
+        <p>
+            Focus especially on Stack, Queue, Linked List,
+            Trees, Graphs, Searching and Sorting.
+        </p>
+
+    </section>
+
+</main>
+
+</body>
+</html>

@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CampusX | BCS301 Programs</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Inter", sans-serif;
+            background: #f5f7fb;
+            color: #0f172a;
+            min-height: 100vh;
+        }
+
+        .navbar {
+            height: 72px;
+            background: white;
+            border-bottom: 1px solid #e5e7eb;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 6%;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #2563eb, #7c3aed);
+            color: white;
+        }
+
+        .accent {
+            color: #2563eb;
+        }
+
+        .back-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #64748b;
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .back-btn:hover {
+            color: #2563eb;
+        }
+
+        .container {
+            width: min(1100px, 92%);
+            margin: 40px auto 60px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 7px 13px;
+            border-radius: 50px;
+            background: #ecfdf5;
+            color: #059669;
+            font-size: 10px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .header h1 {
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 36px;
+            margin-bottom: 8px;
+        }
+
+        .header h1 span {
+            background: linear-gradient(90deg, #2563eb, #7c3aed);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .header p {
+            color: #64748b;
+            font-size: 13px;
+        }
+
+        .program-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+        }
+
+        .program-card {
+            background: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 18px;
+            padding: 22px;
+            box-shadow: 0 8px 25px rgba(15, 23, 42, .04);
+            transition: .25s ease;
+        }
+
+        .program-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 16px 35px rgba(15, 23, 42, .08);
+            border-color: #bfdbfe;
+        }
+
+        .program-number {
+            width: 38px;
+            height: 38px;
+            border-radius: 11px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #eff6ff;
+            color: #2563eb;
+            font-weight: 800;
+            font-size: 13px;
+            margin-bottom: 14px;
+        }
+
+        .program-card h2 {
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 18px;
+            margin-bottom: 8px;
+        }
+
+        .program-card p {
+            color: #64748b;
+            font-size: 12px;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .code-box {
+            background: #0f172a;
+            color: #e2e8f0;
+            border-radius: 12px;
+            padding: 15px;
+            overflow-x: auto;
+            font-family: Consolas, monospace;
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 5px 9px;
+            border-radius: 7px;
+            background: #f1f5f9;
+            color: #475569;
+            font-size: 9px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        @media (max-width: 700px) {
+            .program-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .header h1 {
+                font-size: 30px;
+            }
+
+            .navbar {
+                padding: 0 4%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="navbar">
+
+    <div class="logo">
+        <div class="logo-icon">
+            <i class="fa-solid fa-graduation-cap"></i>
+        </div>
+
+        Campus<span class="accent">X</span>
+    </div>
+
+    <a href="/study" class="back-btn">
+        <i class="fa-solid fa-arrow-left"></i>
+        Back to Study Hub
+    </a>
+
+</header>
+
+
+<main class="container">
+
+    <section class="header">
+
+        <span class="badge">
+            <i class="fa-solid fa-code"></i>
+            BCS301 PROGRAMS
+        </span>
+
+        <h1>
+            Data Structure <span>Programs</span>
+        </h1>
+
+        <p>
+            Important programming practice for BCS301 —
+            Data Structure.
+        </p>
+
+    </section>
+
+
+    <section class="program-grid">
+
+
+        <!-- PROGRAM 1 -->
+
+        <div class="program-card">
+
+            <div class="program-number">01</div>
+
+            <h2>Array Traversal</h2>
+
+            <span class="tag">ARRAY</span>
+
+            <p>
+                Program to traverse and display elements of an array.
+            </p>
+
+            <div class="code-box">
+<pre>
+#include &lt;stdio.h&gt;
+
+int main()
+{
+    int a[5] = {10, 20, 30, 40, 50};
+    int i;
+
+    for(i = 0; i &lt; 5; i++)
+    {
+        printf("%d ", a[i]);
+    }
+
+    return 0;
+}
+</pre>
+            </div>
+
+        </div>
+
+
+        <!-- PROGRAM 2 -->
+
+        <div class="program-card">
+
+            <div class="program-number">02</div>
+
+            <h2>Linear Search</h2>
+
+            <span class="tag">SEARCHING</span>
+
+            <p>
+                Program to search an element using linear search.
+            </p>
+
+            <div class="code-box">
+<pre>
+#include &lt;stdio.h&gt;
+
+int main()
+{
+    int a[5] = {10, 20, 30, 40, 50};
+    int key, i, found = 0;
+
+    printf("Enter element: ");
+    scanf("%d", &amp;key);
+
+    for(i = 0; i &lt; 5; i++)
+    {
+        if(a[i] == key)
+        {
+            found = 1;
+            break;
+        }
+    }
+
+    if(found)
+        printf("Element Found");
+    else
+        printf("Element Not Found");
+
+    return 0;
+}
+</pre>
+            </div>
+
+        </div>
+
+
+        <!-- PROGRAM 3 -->
+
+        <div class="program-card">
+
+            <div class="program-number">03</div>
+
+            <h2>Stack Using Array</h2>
+
+            <span class="tag">STACK</span>
+
+            <p>
+                Basic stack implementation using PUSH operation.
+            </p>
+
+            <div class="code-box">
+<pre>
+#include &lt;stdio.h&gt;
+
+#define MAX 5
+
+int stack[MAX];
+int top = -1;
+
+void push(int value)
+{
+    if(top == MAX - 1)
+        printf("Stack Overflow");
+    else
+        stack[++top] = value;
+}
+
+int main()
+{
+    push(10);
+    push(20);
+    push(30);
+
+    printf("Stack elements:");
+
+    for(int i = top; i &gt;= 0; i--)
+        printf(" %d", stack[i]);
+
+    return 0;
+}
+</pre>
+            </div>
+
+        </div>
+
+
+        <!-- PROGRAM 4 -->
+
+        <div class="program-card">
+
+            <div class="program-number">04</div>
+
+            <h2>Queue Using Array</h2>
+
+            <span class="tag">QUEUE</span>
+
+            <p>
+                Basic queue implementation using insertion operation.
+            </p>
+
+            <div class="code-box">
+<pre>
+#include &lt;stdio.h&gt;
+
+#define MAX 5
+
+int queue[MAX];
+int front = -1;
+int rear = -1;
+
+int main()
+{
+    queue[++rear] = 10;
+    queue[++rear] = 20;
+    queue[++rear] = 30;
+
+    front = 0;
+
+    printf("Queue elements:");
+
+    for(int i = front; i &lt;= rear; i++)
+        printf(" %d", queue[i]);
+
+    return 0;
+}
+</pre>
+            </div>
+
+        </div>
+
+
+        <!-- PROGRAM 5 -->
+
+        <div class="program-card">
+
+            <div class="program-number">05</div>
+
+            <h2>Bubble Sort</h2>
+
+            <span class="tag">SORTING</span>
+
+            <p>
+                Program to sort array elements using Bubble Sort.
+            </p>
+
+            <div class="code-box">
+<pre>
+#include &lt;stdio.h&gt;
+
+int main()
+{
+    int a[5] = {50, 20, 40, 10, 30};
+    int i, j, temp;
+
+    for(i = 0; i &lt; 5; i++)
+    {
+        for(j = 0; j &lt; 4; j++)
+        {
+            if(a[j] &gt; a[j+1])
+            {
+                temp = a[j];
+                a[j] = a[j+1];
+                a[j+1] = temp;
+            }
+        }
+    }
+
+    printf("Sorted Array: ");
+
+    for(i = 0; i &lt; 5; i++)
+        printf("%d ", a[i]);
+
+    return 0;
+}
+</pre>
+            </div>
+
+        </div>
+
+
+        <!-- PROGRAM 6 -->
+
+        <div class="program-card">
+
+            <div class="program-number">06</div>
+
+            <h2>Binary Search</h2>
+
+            <span class="tag">SEARCHING</span>
+
+            <p>
+                Program to search an element using Binary Search.
+            </p>
+
+            <div class="code-box">
+<pre>
+#include &lt;stdio.h&gt;
+
+int main()
+{
+    int a[5] = {10, 20, 30, 40, 50};
+    int key, low = 0, high = 4, mid;
+
+    printf("Enter element: ");
+    scanf("%d", &amp;key);
+
+    while(low &lt;= high)
+    {
+        mid = (low + high) / 2;
+
+        if(a[mid] == key)
+        {
+            printf("Element Found");
+            return 0;
+        }
+
+        if(key &lt; a[mid])
+            high = mid - 1;
+        else
+            low = mid + 1;
+    }
+
+    printf("Element Not Found");
+
+    return 0;
+}
+</pre>
+            </div>
+
+        </div>
+
+
+    </section>
+
+</main>
+
+</body>
+</html>

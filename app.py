@@ -5,6 +5,7 @@ import os
 app = Flask(__name__)
 app.secret_key = "campusx_secret_key"
 
+
 # ==========================================================
 # DATABASE
 # ==========================================================
@@ -202,7 +203,7 @@ def study():
 
 
 # ==========================================================
-# NOTES
+# NOTES MAIN PAGE
 # ==========================================================
 
 @app.route("/notes")
@@ -347,6 +348,68 @@ def c_questions():
 
 
 # ==========================================================
+# PYTHON
+# ==========================================================
+
+@app.route("/python-notes")
+def python_notes():
+
+    if not login_required():
+        return redirect(url_for("login"))
+
+    return render_template("python_notes.html")
+
+
+@app.route("/python-programs")
+def python_programs():
+
+    if not login_required():
+        return redirect(url_for("login"))
+
+    return render_template("python_programs.html")
+
+
+@app.route("/python-questions")
+def python_questions():
+
+    if not login_required():
+        return redirect(url_for("login"))
+
+    return render_template("python_questions.html")
+
+
+# ==========================================================
+# DIGITAL ELECTRONICS
+# ==========================================================
+
+@app.route("/digital-notes")
+def digital_notes():
+
+    if not login_required():
+        return redirect(url_for("login"))
+
+    return render_template("digital_notes.html")
+
+
+@app.route("/digital-circuits")
+def digital_circuits():
+
+    if not login_required():
+        return redirect(url_for("login"))
+
+    return render_template("digital_circuits.html")
+
+
+@app.route("/digital-questions")
+def digital_questions():
+
+    if not login_required():
+        return redirect(url_for("login"))
+
+    return render_template("digital_questions.html")
+
+
+# ==========================================================
 # BOE309 — ELECTRONICS ENGINEERING
 # ==========================================================
 
@@ -365,7 +428,8 @@ def boe309_formulas():
     if not login_required():
         return redirect(url_for("login"))
 
-    return render_template("boe309_questions.html")
+    # Formula page
+    return render_template("boe309_formulas.html")
 
 
 @app.route("/boe309-questions")
@@ -551,4 +615,11 @@ def logout():
 # ==========================================================
 
 if __name__ == "__main__":
-    app.run(debug=True)
+
+    port = int(os.environ.get("PORT", 5000))
+
+    app.run(
+        host="0.0.0.0",
+        port=port,
+        debug=False
+    )

@@ -1,9 +1,15 @@
 from flask import Flask, render_template, request, redirect, url_for, session
 import sqlite3
 import os
+from werkzeug.security import check_password_hash, generate_password_hash
 
 app = Flask(__name__)
-app.secret_key = "campusx_secret_key"
+app.secret_key = os.environ.get("FLASK_SECRET_KEY") or os.urandom(32)
+app.config.update(
+    SESSION_COOKIE_HTTPONLY=True,
+    SESSION_COOKIE_SAMESITE="Lax",
+    SESSION_COOKIE_SECURE=os.environ.get("SESSION_COOKIE_SECURE", "false").lower() == "true",
+)
 
 
 # ==========================================================
@@ -70,19 +76,33 @@ def login():
         cursor = conn.cursor()
 
         cursor.execute(
-            "SELECT * FROM students WHERE email = ? AND password = ?",
-            (email, password)
+            "SELECT id, name, email, password FROM students WHERE email = ?",
+            (email,)
         )
 
         student = cursor.fetchone()
         conn.close()
 
         if student:
+            try:
+                password_valid = check_password_hash(student[3], password)
+            except ValueError:
+                # Upgrade accounts created before password hashing was added.
+                password_valid = student[3] == password
+                if password_valid:
+                    conn = sqlite3.connect(DATABASE)
+                    conn.execute(
+                        "UPDATE students SET password = ? WHERE id = ?",
+                        (generate_password_hash(password), student[0])
+                    )
+                    conn.commit()
+                    conn.close()
 
-            session["student_email"] = student[2]
-            session["student_name"] = student[1]
+            if password_valid:
+                session["student_email"] = student[2]
+                session["student_name"] = student[1]
 
-            return redirect(url_for("dashboard"))
+                return redirect(url_for("dashboard"))
 
         # TEST LOGIN
         if email == "test@student.com" and password == "12345":
@@ -136,7 +156,7 @@ def create_account():
                 INSERT INTO students (name, email, password)
                 VALUES (?, ?, ?)
                 """,
-                (name, email, password)
+                (name, email, generate_password_hash(password))
             )
 
             conn.commit()
